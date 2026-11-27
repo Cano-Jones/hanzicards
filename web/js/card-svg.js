@@ -1,0 +1,216 @@
+// Draws the two sides of a card as SVG. The layout follows the screen: landscape screens get the
+// 7:5 playing-card layout, portrait screens a taller card (640 wide, 820-1320 high) that fills them.
+// Colors, mountains and fixed texts come from deck.json ("theme"), written by the Python package.
+
+const FONT_CJK = "'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei','Hiragino Sans GB',sans-serif";
+const FONT_UI = "system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans',sans-serif";
+const MAX_STEPS = 12;
+const SQUARE = { '1,1': 250, '2,2': 170, '2,1': 225, '3,3': 144, '3,2': 160, '3,1': 178 };   // by (chars, distinct)
+const ROW_GAP = { 1: 8, 2: 8, 3: 6 };
+const FIELD_FONT = { 1: [30, 24], 2: [28, 24], 3: [24, 22] };
+const IPA_FONT = { 1: 20, 2: 18, 3: 15 };
+
+let C;   // theme colors of the card being drawn
+let L;   // fixed texts (labels) in the card language
+
+/* ───────────── SVG helpers ───────────── */
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const n2 = (v) => String(Math.round(v * 100) / 100);
+let clipId = 0;
+
+// CJK characters take ~1 em, other characters ~0.55 em
+const fit = (value, size, maxWidth) => {
+  let em = 0;
+  for (const ch of String(value).replace(/[{}]/g, '')) em += ch.charCodeAt(0) > 0x2e80 ? 1 : 0.55;
+  return Math.min(size, maxWidth / (em || 1));
+};
+
+// Text where {a word} between braces is red and bold
+function text(x, y, value, size, fill, anchor = 'start', font = FONT_UI) {
+  if (!value) return '';
+  const parts = String(value).split(/(\{[^}]*\})/).map((p) =>
+    p.startsWith('{') && p.endsWith('}') ? `<tspan fill="${C.red}" font-weight="700">${esc(p.slice(1, -1))}</tspan>` : esc(p)
+  ).join('');
+  return `<text x="${n2(x)}" y="${n2(y)}" font-family="${font}" font-size="${n2(size)}" fill="${fill}" ` +
+         `text-anchor="${anchor}" xml:space="preserve">${parts}</text>`;
+}
+const line = (x1, y1, x2, y2, stroke, dash = '', opacity = 1) =>
+  `<line x1="${n2(x1)}" y1="${n2(y1)}" x2="${n2(x2)}" y2="${n2(y2)}" stroke="${stroke}" stroke-opacity="${opacity}"` +
+  `${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
+const diamond = (cx, cy, r, fill, stroke = '') =>
+  `<polygon points="${cx},${cy - r} ${cx + r},${cy} ${cx},${cy + r} ${cx - r},${cy}" fill="${fill}"` +
+  `${stroke ? ` stroke="${stroke}" stroke-width="2"` : ''}/>`;
+
+function frame(W, H, background = true) {
+  const r = 12 / Math.SQRT2;
+  let s = (background ? `<rect width="${W}" height="${H}" rx="30" fill="${C.bg}"/>` : '') +
+    `<rect x="11" y="11" width="${W - 22}" height="${H - 22}" rx="21" fill="none" stroke="${C.red}" stroke-width="2"/>` +
+    `<rect x="17.5" y="17.5" width="${W - 35}" height="${H - 35}" rx="14.5" fill="none" stroke="${C.red}" stroke-opacity=".4"/>`;
+  for (const x of [16.5, W - 16.5]) for (const y of [16.5, H - 16.5]) s += diamond(x, y, r, C.red);
+  for (const y of [10, H - 10]) s += diamond(W / 2, y, 6.5, C.bg, C.red);
+  return s;
+}
+
+// Splits `count` strokes into at most 12 consecutive [start, end) steps (one box each)
+function groupSteps(count) {
+  if (count <= MAX_STEPS) return Array.from({ length: count }, (_, i) => [i, i + 1]);
+  const b = Array.from({ length: MAX_STEPS + 1 }, (_, i) => Math.floor((i * count) / MAX_STEPS));
+  return b.slice(0, -1).map((s, i) => [s, b[i + 1]]);
+}
+
+// A character from its stroke paths; with start/end, strokes in [start, end) are red and later ones omitted
+function glyph(paths, cx, cy, size, start, end) {
+  const k = size / 1024;
+  let g = `<g transform="translate(${n2(cx)},${n2(cy)}) scale(${k.toFixed(5)},${(-k).toFixed(5)}) translate(-512,-388)">`;
+  paths.forEach((d, i) => {
+    if (end === undefined || i < start) g += `<path d="${d}" fill="${C.ink}"/>`;
+    else if (i < end) g += `<path d="${d}" fill="${C.red}"/>`;
+  });
+  return g + '</g>';
+}
+
+const box = (x, y, w, h) =>
+  `<rect x="${n2(x)}" y="${n2(y)}" width="${n2(w)}" height="${n2(h)}" rx="12" fill="${C.box_fill}" stroke="${C.box_line}"/>`;
+
+function charSquare(x, y, size, paths) {
+  const cx = x + size / 2, cy = y + size / 2;
+  return `<rect x="${x + 1}" y="${y + 1}" width="${size - 2}" height="${size - 2}" fill="${C.paper}" stroke="${C.red}" stroke-width="2"/>` +
+    line(x, cy, x + size, cy, C.red, '6,6', 0.5) + line(cx, y, cx, y + size, C.red, '6,6', 0.5) +
+    line(x, y, x + size, y + size, C.red, '', 0.28) + line(x + size, y, x, y + size, C.red, '', 0.28) +
+    glyph(paths, cx, cy, size * 0.9);
+}
+
+// Box with a small label, a centered value (plus IPA below) and a writing line. `ls` = label size.
+function field(label, value, x, y, w, h, size, ls, ipa = '', ipaSize = 0) {
+  const cx = x + w / 2, top = y + 14 + ls, bottom = y + h - 10;
+  size = fit(value, size, w - 28);
+  let s = box(x, y, w, h) + text(cx, y + 9 + ls, label, ls, C.label, 'middle') + line(x + 14, bottom, x + w - 14, bottom, C.write_line);
+  if (!ipa) return s + text(cx, (top + bottom) / 2 + size * 0.35, value, size, C.ink, 'middle');
+  ipa = `[${ipa}]`;
+  ipaSize = fit(ipa, ipaSize, w - 28);
+  const base = top + (bottom - top - (size * 0.75 + 5 + ipaSize * 0.8)) / 2 + size * 0.75;
+  return s + text(cx, base, value, size, C.ink, 'middle') + text(cx, base + 5 + ipaSize * 0.8, ipa, ipaSize, C.label, 'middle');
+}
+
+// Example box: Chinese, pinyin and translated sentence on three writing lines. `sizes` = [zh, pinyin, text]
+function exampleBox(x, y, w, h, ex, ls, sizes) {
+  let s = box(x, y, w, h) + text(x + 16, y + 9 + ls, L.example, ls, C.label);
+  const rowH = (h - (ls + 38)) / 3;
+  [[ex.zh, sizes[0], C.ink, FONT_CJK], [ex.pinyin, sizes[1], C.label, FONT_UI], [ex.text, sizes[2], C.ink, FONT_UI]]
+    .forEach(([v, size, color, font], i) => {
+      const ly = y + ls + 26 + rowH * (i + 1);
+      s += line(x + 16, ly, x + w - 16, ly, C.write_line) + text(x + 16, ly - 6, v, fit(v || '', size, w - 32), color, 'start', font);
+    });
+  return s;
+}
+
+// Stroke-order boxes in a grid of `cols` columns; only as many boxes as steps (max 12)
+function stepGrid(x, y, cell, cols, paths) {
+  const steps = groupSteps(paths.length);
+  let s = '';
+  steps.forEach(([a, b], i) => {
+    const left = x + (i % cols) * (cell + 8), top = y + Math.floor(i / cols) * (cell + 8);
+    const mx = left + cell / 2, my = top + cell / 2;
+    s += `<rect x="${n2(left)}" y="${n2(top)}" width="${n2(cell)}" height="${n2(cell)}" rx="8" fill="${C.paper}" stroke="${C.box_line}"/>` +
+      line(left, my, left + cell, my, C.red, '', 0.22) + line(mx, top, mx, top + cell, C.red, '', 0.22) +
+      glyph(paths, mx, my, cell * 0.88, a, b);
+  });
+  return s;
+}
+
+const strokeLabel = (rows, i) => L.strokes + (rows > 1 ? ` · ${L.ordinals[i]} ${L.char}` : '');
+const svgWrap = (W, H, body) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${body}</svg>`;
+
+/* ───────────── Back side ───────────── */
+function backLandscape(v, glyphs) {
+  const W = 896, H = 640, PAD = 36;
+  const count = v.chars.length, unique = [...new Set(v.chars)], rows = unique.length;
+  const square = SQUARE[`${count},${rows}`], gap = ROW_GAP[count], innerW = W - 2 * PAD;
+  const cell = (innerW - 11 * 8) / 12, rowH = 16 + gap + cell;
+  const rowsY = H - PAD - (rows * rowH + (rows - 1) * gap);
+
+  let s = frame(W, H);
+  v.chars.forEach((c, i) => { s += charSquare(PAD + i * (square + 10), PAD, square, glyphs[c] || []); });
+
+  const rx = PAD + count * square + (count - 1) * 10 + 16, rw = W - PAD - rx;
+  const fieldGap = count === 3 ? 8 : 12, avail = square - fieldGap;
+  const pinH = v.ipa && count > 1 ? avail * 0.58 : avail / 2;
+  const [pinSize, trSize] = FIELD_FONT[count];
+  s += field(v.ipa ? L.pinyin_ipa : L.pinyin, v.pinyin, rx, PAD, rw, pinH, pinSize, 12, v.ipa, IPA_FONT[count]);
+  s += field(L.translation, v.translation, rx, PAD + pinH + fieldGap, rw, avail - pinH, trSize, 12);
+
+  const exY = PAD + square + 16, exH = rowsY - 16 - exY, k = Math.min(1.3, Math.max(1, exH / 200));
+  s += exampleBox(PAD, exY, innerW, exH, v.example, 12, [24 * k, 15 * k, 15 * k]);
+  unique.forEach((c, i) => {
+    const y = rowsY + i * (rowH + gap);
+    s += text(PAD, y + 12, strokeLabel(rows, i), 12, C.label) + stepGrid(PAD, y + 16 + gap, cell, 12, glyphs[c] || []);
+  });
+  return { W, H, svg: svgWrap(W, H, s) };
+}
+
+// Portrait: the height adapts to the screen (`target`); spare room goes to the gaps and the example box
+function backPortrait(v, glyphs, target) {
+  const W = 640, PAD = 32, inner = W - 2 * PAD;
+  const count = v.chars.length, unique = [...new Set(v.chars)];
+  const sq = { 1: 230, 2: 200, 3: 168 }[count];
+  const pinH = v.ipa ? 134 : 98, trH = 92, cell = (inner - 5 * 8) / 6;
+  const blocks = unique.map((c) => {   // each character: label + 1 or 2 rows of boxes
+    const rowsNeeded = Math.ceil((groupSteps((glyphs[c] || []).length).length || MAX_STEPS) / 6);
+    return 26 + rowsNeeded * cell + (rowsNeeded - 1) * 8 + 8;
+  });
+  const strokesH = blocks.reduce((a, b) => a + b, 0) + (unique.length - 1) * 10;
+  const exMin = 250, exMax = 340, baseGap = 14;
+  const fixed = PAD + sq + pinH + trH + strokesH + PAD;
+  const H = Math.max(target, fixed + exMin + 4 * baseGap);
+  const free = H - fixed - 4 * baseGap, exH = Math.min(exMax, free), gap = baseGap + (free - exH) / 4;
+
+  let s = frame(W, H), y = PAD;
+  const x0 = (W - (count * sq + (count - 1) * 10)) / 2;
+  v.chars.forEach((c, i) => { s += charSquare(x0 + i * (sq + 10), y, sq, glyphs[c] || []); });
+  y += sq + gap;
+  s += field(v.ipa ? L.pinyin_ipa : L.pinyin, v.pinyin, PAD, y, inner, pinH, 46, 18, v.ipa, 26);
+  y += pinH + gap;
+  s += field(L.translation, v.translation, PAD, y, inner, trH, 36, 18);
+  y += trH + gap;
+  s += exampleBox(PAD, y, inner, exH, v.example, 18, [34, 23, 23]);
+  y += exH + gap;
+  unique.forEach((c, i) => {
+    s += text(PAD, y + 16, strokeLabel(unique.length, i), 18, C.label) + stepGrid(PAD, y + 26, cell, 6, glyphs[c] || []);
+    y += blocks[i] + 10;
+  });
+  return { W, H, svg: svgWrap(W, H, s) };
+}
+
+/* ───────────── Front side ───────────── */
+function front(v, glyphs, theme, W, H) {
+  const count = v.chars.length, landscape = W > H, k = W / 896, id = `clip${++clipId}`;
+  const size = (landscape ? { 1: 340, 2: 260, 3: 200 } : { 1: 400, 2: 290, 3: 196 })[count];
+  const pitch = size + (landscape ? { 1: 0, 2: 24, 3: 10 } : { 1: 0, 2: 10, 3: 6 })[count];
+  const cy = landscape ? 300 : H * 0.44;
+  const cloud = (x, y, scale) =>
+    `<g transform="translate(${n2(x * k)},${n2(y * k)}) scale(${n2(scale * k)})" fill="${C.cloud}">` +
+    '<rect x="0" y="26" width="150" height="12" rx="6"/><rect x="26" y="8" width="86" height="12" rx="6"/></g>';
+  let s = `<defs><clipPath id="${id}"><rect width="${W}" height="${H}" rx="30"/></clipPath></defs>` +
+    `<rect width="${W}" height="${H}" rx="30" fill="${C.bg}"/><g clip-path="url(#${id})">` +
+    cloud(78, 78, 1) + cloud(660, 58, 1.13) + cloud(560, 128, 0.7) +
+    `<g transform="translate(0,${n2(H - 640 * k)}) scale(${n2(k)})">` +
+    theme.mountains.map(([color, d]) => `<path d="${d}" fill="${color}"/>`).join('') + '</g></g>' + frame(W, H, false);
+  v.chars.forEach((c, i) => { s += glyph(glyphs[c] || [], W / 2 + (i - (count - 1) / 2) * pitch, cy, size); });
+  return svgWrap(W, H, s);
+}
+
+/**
+ * Both sides of a card for the available area.
+ * @param v      {chars, pinyin, ipa, translation, example: {zh, pinyin, text}}
+ * @param glyphs character -> stroke paths
+ * @param theme  deck.theme ({colors, mountains, labels})
+ * @returns {W, H, back, front}  SVG markup and design size (the card is scaled to fit by the caller)
+ */
+export function renderCard(v, glyphs, theme, lang, availW, availH) {
+  C = theme.colors;
+  L = theme.labels[lang] || theme.labels.es;
+  const landscape = availW / availH >= 1.2;
+  const back = landscape ? backLandscape(v, glyphs) : backPortrait(v, glyphs, Math.min(1320, Math.max(820, 640 * availH / availW)));
+  return { W: back.W, H: back.H, back: back.svg, front: front(v, glyphs, theme, back.W, back.H) };
+}

@@ -1,0 +1,240 @@
+import { renderCard } from './card-svg.js';
+
+/* ───────────── UI texts (the card's own texts come from deck.theme) ───────────── */
+const UI = {
+  en: { ranking: 'Ranking', settings: 'Settings', right: '✓ Right', wrong: '✗ Wrong',
+        flip: 'Tap the card to flip it', swipe: '→ right · ← wrong', noCards: 'No cards with these settings.',
+        language: 'Language of translation and example', labels: 'Labels', all: 'all',
+        labelsHelp: 'Pick one or more to study only those cards. With none, all cards are used.',
+        active: (n, total) => `${n} of ${total} cards active`, rankNote: 'The cards you miss most come up more often.',
+        unseen: 'not seen', reset: 'Reset progress', resetAsk: 'Delete all progress (rights and wrongs)?',
+        loadError: 'Could not load the deck (deck.json).' },
+  es: { ranking: 'Ranking', settings: 'Ajustes', right: '✓ Acerté', wrong: '✗ Fallé',
+        flip: 'Toca la tarjeta para girarla', swipe: '→ acertada · ← fallada', noCards: 'No hay cartas con estos ajustes.',
+        language: 'Idioma de la traducción y el ejemplo', labels: 'Etiquetas', all: 'todas',
+        labelsHelp: 'Elige una o varias para estudiar solo esas cartas. Sin ninguna, salen todas.',
+        active: (n, total) => `${n} de ${total} cartas activas`, rankNote: 'Las cartas que más fallas salen más a menudo.',
+        unseen: 'sin ver', reset: 'Reiniciar progreso', resetAsk: '¿Borrar todo el progreso (aciertos y fallos)?',
+        loadError: 'No se pudo cargar el mazo (deck.json).' },
+  fr: { ranking: 'Classement', settings: 'Réglages', right: '✓ Juste', wrong: '✗ Faux',
+        flip: 'Touchez la carte pour la retourner', swipe: '→ juste · ← faux', noCards: 'Aucune carte avec ces réglages.',
+        language: 'Langue de la traduction et de l’exemple', labels: 'Étiquettes', all: 'toutes',
+        labelsHelp: 'Choisissez-en une ou plusieurs pour étudier seulement ces cartes. Sans choix, toutes sont utilisées.',
+        active: (n, total) => `${n} cartes actives sur ${total}`, rankNote: 'Les cartes que vous ratez le plus reviennent plus souvent.',
+        unseen: 'pas vue', reset: 'Réinitialiser', resetAsk: 'Effacer toute la progression ?',
+        loadError: 'Impossible de charger le paquet (deck.json).' },
+};
+
+/* ───────────── State ───────────── */
+const STATS_KEY = 'hanzicards-progress-v1';   // { cardId: {ok, ko, w} }
+const SETTINGS_KEY = 'hanzicards-settings-v1';  // { lang, labels }
+const read = (key) => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } };
+const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage unavailable */ } };
+
+let deck, stats = {}, settings = { lang: null, labels: [] };
+let current = null, flipped = false, recent = [], session = { ok: 0, ko: 0 };
+
+const $ = (id) => document.getElementById(id);
+const cardEl = $('card'), stage = $('stage');
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const uiLang = () => (UI[settings.lang] ? settings.lang : UI[navigator.language.slice(0, 2)] ? navigator.language.slice(0, 2) : 'en');
+const t = (key, ...args) => { const s = UI[uiLang()][key]; return typeof s === 'function' ? s(...args) : s; };
+
+const statOf = (id) => stats[id] || (stats[id] = { ok: 0, ko: 0, w: 2 });   // new cards weigh more
+const activeCards = () => deck.cards.filter((c) => c.lang[settings.lang] &&
+  (!settings.labels.length || c.labels.some((l) => settings.labels.includes(l))));
+const view = (c) => {
+  const d = c.lang[settings.lang] || {}, ex = d.example || {};
+  return { chars: c.chars, pinyin: c.pinyin, ipa: c.ipa, translation: d.translation || '',
+           example: { zh: ex.zh || '', pinyin: ex.pinyin || '', text: ex.text || '' } };
+};
+
+// Weighted choice: a miss doubles a card's weight (max 20), a hit cuts it by 40% (min 0.15)
+function record(id, right) {
+  const st = statOf(id);
+  if (right) { st.ok++; st.w = Math.max(st.w * 0.6, 0.15); } else { st.ko++; st.w = Math.min(st.w * 2 + 0.5, 20); }
+  write(STATS_KEY, stats);
+}
+function pickNext() {
+  const cards = activeCards();
+  if (!cards.length) return null;
+  const avoid = new Set(recent.slice(-Math.min(2, cards.length - 1)));
+  const pool = cards.filter((c) => !avoid.has(c.id));
+  let r = Math.random() * pool.reduce((sum, c) => sum + statOf(c.id).w, 0);
+  for (const c of pool) { r -= statOf(c.id).w; if (r <= 0) return c; }
+  return pool[pool.length - 1];
+}
+
+/* ───────────── Card display ───────────── */
+function applyUiTexts() {
+  document.documentElement.lang = uiLang();
+  document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  $('hint').textContent = flipped ? t('swipe') : t('flip');
+}
+
+function layout() {
+  if (!current) return;
+  const cs = getComputedStyle(stage);
+  const availW = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const availH = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  if (availW < 50 || availH < 50) return;
+  const card = renderCard(view(current), deck.glyphs, deck.theme, settings.lang, availW, availH);
+  const scale = Math.min(availW / card.W, availH / card.H);
+  cardEl.style.width = `${Math.floor(card.W * scale)}px`;
+  cardEl.style.height = `${Math.floor(card.H * scale)}px`;
+  $('face-front').innerHTML = card.front;
+  $('face-back').innerHTML = card.back;
+}
+
+function setFlipped(value) {
+  flipped = value;
+  cardEl.classList.toggle('flipped', value);
+  $('ok').disabled = $('ko').disabled = !value;
+  $('hint').textContent = value ? t('swipe') : t('flip');
+}
+
+function showCard(card, animate = true) {
+  cardEl.style.display = card ? '' : 'none';
+  current = card;
+  if (!card) { setFlipped(false); $('hint').textContent = t('noCards'); return; }
+  recent = [...recent, card.id].slice(-6);
+  cardEl.classList.remove('leaving', 'snap', 'flipped', 'entering');
+  cardEl.style.transform = '';
+  setFlipped(false);
+  layout();
+  if (animate) { void cardEl.offsetWidth; cardEl.classList.add('entering'); }
+}
+
+function answer(right) {
+  if (!flipped || !current) return;
+  record(current.id, right);
+  session[right ? 'ok' : 'ko']++;
+  $('c-ok').textContent = session.ok;
+  $('c-ko').textContent = session.ko;
+  const dir = right ? 1 : -1;
+  cardEl.classList.remove('dragging', 'snap', 'entering');
+  cardEl.classList.add('leaving');
+  cardEl.style.transform = `translateX(${dir * window.innerWidth}px) rotate(${dir * 20}deg)`;
+  setTimeout(() => showCard(pickNext()), 280);
+}
+
+/* ───────────── Gestures: tap flips; dragging a flipped card right/left answers ───────────── */
+let drag = null, dragX = 0;
+cardEl.addEventListener('pointerdown', (e) => {
+  if (cardEl.classList.contains('leaving')) return;
+  drag = { x: e.clientX, moved: false };
+  cardEl.setPointerCapture(e.pointerId);
+  cardEl.classList.remove('snap', 'entering');
+  cardEl.classList.add('dragging');
+});
+cardEl.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  dragX = e.clientX - drag.x;
+  if (Math.abs(dragX) > 8) drag.moved = true;
+  if (!drag.moved) return;
+  cardEl.style.transform = `translateX(${dragX}px) rotate(${dragX / 25}deg)`;
+  const progress = Math.min(1, Math.abs(dragX) / 90);
+  $('badge-ok').style.opacity = flipped && dragX > 0 ? progress : 0;
+  $('badge-ko').style.opacity = flipped && dragX < 0 ? progress : 0;
+});
+function endDrag() {
+  if (!drag) return;
+  const { moved } = drag;
+  drag = null;
+  cardEl.classList.remove('dragging');
+  $('badge-ok').style.opacity = $('badge-ko').style.opacity = 0;
+  if (!moved) return setFlipped(!flipped);
+  if (flipped && Math.abs(dragX) > Math.max(70, cardEl.clientWidth * 0.22)) return answer(dragX > 0);
+  cardEl.classList.add('snap');
+  cardEl.style.transform = '';
+}
+cardEl.addEventListener('pointerup', endDrag);
+cardEl.addEventListener('pointercancel', endDrag);
+$('ok').addEventListener('click', () => answer(true));
+$('ko').addEventListener('click', () => answer(false));
+
+let resizeTimer;
+window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(layout, 80); });
+window.addEventListener('orientationchange', () => setTimeout(layout, 200));
+window.addEventListener('keydown', (e) => {
+  const panel = ['rank', 'settings'].map($).find((p) => !p.hidden);
+  if (panel) { if (e.key === 'Escape') panel.hidden = true; return; }
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setFlipped(!flipped); }
+  else if (e.key === 'ArrowRight') answer(true);
+  else if (e.key === 'ArrowLeft') answer(false);
+});
+
+/* ───────────── Ranking panel ───────────── */
+function openRank() {
+  const rows = activeCards().map((c) => ({ c, st: stats[c.id] || { ok: 0, ko: 0, w: 2 } }))
+    .sort((a, b) => b.st.w - a.st.w || b.st.ko - a.st.ko);
+  $('rank-list').innerHTML = rows.map(({ c, st }) => {
+    const n = st.ok + st.ko;
+    return `<div class="row"><div class="hz">${esc(c.chars.join(''))}</div>
+      <div><div class="py">${esc(c.pinyin)}</div><div class="tr">${esc(view(c).translation)}</div>
+      <div class="bar"><i style="width:${n ? Math.round((st.ko / n) * 100) : 0}%"></i></div></div>
+      <div class="st">${n ? `<span class="g">✓ ${st.ok}</span> &nbsp;<span class="r">✗ ${st.ko}</span>` : t('unseen')}</div></div>`;
+  }).join('');
+  $('rank').hidden = false;
+}
+$('btn-rank').addEventListener('click', openRank);
+$('rank-close').addEventListener('click', () => { $('rank').hidden = true; });
+$('rank').addEventListener('click', (e) => { if (e.target === $('rank')) $('rank').hidden = true; });
+$('reset').addEventListener('click', () => {
+  if (!confirm(t('resetAsk'))) return;
+  stats = {}; write(STATS_KEY, stats); session = { ok: 0, ko: 0 };
+  $('c-ok').textContent = $('c-ko').textContent = 0;
+  openRank();
+});
+
+/* ───────────── Settings panel: card language and label filter ───────────── */
+function renderSettings() {
+  const names = new Intl.DisplayNames([uiLang()], { type: 'language' });
+  $('lang-box').hidden = deck.languages.length < 2;
+  $('lang-select').innerHTML = deck.languages.map((l) =>
+    `<option value="${esc(l)}"${l === settings.lang ? ' selected' : ''}>${esc(names.of(l) || l)}</option>`).join('');
+  $('labels-box').hidden = !deck.labels.length;
+  $('label-chips').innerHTML = deck.labels.map((l) =>
+    `<button type="button" class="chip${settings.labels.includes(l) ? ' on' : ''}" data-label="${esc(l)}">#${esc(l)}</button>`).join('');
+  $('active-count').textContent = t('active', activeCards().length, deck.cards.length);
+}
+function applySettings() {
+  write(SETTINGS_KEY, settings);
+  applyUiTexts();
+  renderSettings();
+  if (current && activeCards().some((c) => c.id === current.id)) layout();
+  else showCard(pickNext());
+}
+$('btn-settings').addEventListener('click', () => { renderSettings(); $('settings').hidden = false; });
+$('settings-close').addEventListener('click', () => { $('settings').hidden = true; });
+$('settings').addEventListener('click', (e) => { if (e.target === $('settings')) $('settings').hidden = true; });
+$('lang-select').addEventListener('change', (e) => { settings.lang = e.target.value; applySettings(); });
+$('label-chips').addEventListener('click', (e) => {
+  const label = e.target.dataset.label;
+  if (!label) return;
+  settings.labels = settings.labels.includes(label) ? settings.labels.filter((l) => l !== label) : [...settings.labels, label];
+  applySettings();
+});
+$('labels-clear').addEventListener('click', () => { settings.labels = []; applySettings(); });
+
+/* ───────────── Start ───────────── */
+async function init() {
+  try {
+    deck = await (await fetch('deck.json', { cache: 'no-cache' })).json();
+  } catch {
+    applyUiTexts();
+    $('hint').textContent = t('loadError');
+    return;
+  }
+  const saved = read(SETTINGS_KEY);
+  settings.lang = deck.languages.includes(saved.lang) ? saved.lang : deck.default_lang;
+  settings.labels = (saved.labels || []).filter((l) => deck.labels.includes(l));
+  stats = read(STATS_KEY);
+  const ids = new Set(deck.cards.map((c) => c.id));
+  for (const id of Object.keys(stats)) if (!ids.has(id)) delete stats[id];   // cards removed from the deck
+  applyUiTexts();
+  showCard(pickNext(), false);
+}
+init();
+
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

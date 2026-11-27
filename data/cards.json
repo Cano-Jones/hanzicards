@@ -1,0 +1,716 @@
+{
+ "default_lang": "en",
+ "cards": [
+  {
+   "chars": "我",
+   "pinyin": "wǒ",
+   "ipa": "wɔ˧˩˧",
+   "labels": [
+    "pronouns",
+    "hsk1"
+   ],
+   "lang": {
+    "es": {
+     "translation": "yo",
+     "example": {
+      "zh": "{我}是西班牙人。",
+      "pinyin": "{Wǒ} shì Xībānyá rén.",
+      "text": "{Yo} soy español."
+     }
+    },
+    "en": {
+     "translation": "I; me",
+     "example": {
+      "zh": "{我}是西班牙人。",
+      "pinyin": "{Wǒ} shì Xībānyá rén.",
+      "text": "{I} am Spanish."
+     }
+    }
+   }
+  },
+  {
+   "chars": "你",
+   "pinyin": "nǐ",
+   "ipa": "ni˧˩˧",
+   "labels": [
+    "pronouns",
+    "hsk1"
+   ],
+   "lang": {
+    "es": {
+     "translation": "tú; te",
+     "example": {
+      "zh": "{你}叫什么名字？",
+      "pinyin": "{Nǐ} jiào shénme míngzi?",
+      "text": "¿Cómo {te} llamas?"
+     }
+    },
+    "en": {
+     "translation": "you",
+     "example": {
+      "zh": "{你}叫什么名字？",
+      "pinyin": "{Nǐ} jiào shénme míngzi?",
+      "text": "What is {your} name?"
+     }
+    }
+   }
+  },
+  {
+   "chars": "水",
+   "pinyin": "shuǐ",
+   "ipa": "ʂweɪ˧˩˧",
+   "labels": [
+    "nouns",
+    "hsk1"
+   ],
+   "lang": {
+    "es": {
+     "translation": "agua",
+     "example": {
+      "zh": "我想喝{水}。",
+      "pinyin": "Wǒ xiǎng hē {shuǐ}.",
+      "text": "Quiero beber {agua}."
+     }
+    },
+    "en": {
+     "translation": "water",
+     "example": {
+      "zh": "我想喝{水}。",
+      "pinyin": "Wǒ xiǎng hē {shuǐ}.",
+      "text": "I want to drink {water}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "大",
+   "pinyin": "dà",
+   "ipa": "ta˥˩",
+   "labels": [
+    "adjectives",
+    "hsk1"
+   ],
+   "lang": {
+    "es": {
+     "translation": "grande",
+     "example": {
+      "zh": "这个房子很{大}。",
+      "pinyin": "Zhège fángzi hěn {dà}.",
+      "text": "Esta casa es muy {grande}."
+     }
+    },
+    "en": {
+     "translation": "big",
+     "example": {
+      "zh": "这个房子很{大}。",
+      "pinyin": "Zhège fángzi hěn {dà}.",
+      "text": "This house is very {big}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "好",
+   "pinyin": "hǎo",
+   "ipa": "xɑʊ˧˩˧",
+   "labels": [
+    "adjectives",
+    "hsk1"
+   ],
+   "lang": {
+    "es": {
+     "translation": "bueno; bien",
+     "example": {
+      "zh": "这本书很{好}。",
+      "pinyin": "Zhè běn shū hěn {hǎo}.",
+      "text": "Este libro es muy {bueno}."
+     }
+    },
+    "en": {
+     "translation": "good; well",
+     "example": {
+      "zh": "这本书很{好}。",
+      "pinyin": "Zhè běn shū hěn {hǎo}.",
+      "text": "This book is very {good}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "爱",
+   "pinyin": "ài",
+   "ipa": "aɪ˥˩",
+   "labels": [
+    "verbs",
+    "hsk2"
+   ],
+   "lang": {
+    "es": {
+     "translation": "amar; querer",
+     "example": {
+      "zh": "我{爱}我的家人。",
+      "pinyin": "Wǒ {ài} wǒ de jiārén.",
+      "text": "{Amo} a mi familia."
+     }
+    },
+    "en": {
+     "translation": "to love",
+     "example": {
+      "zh": "我{爱}我的家人。",
+      "pinyin": "Wǒ {ài} wǒ de jiārén.",
+      "text": "I {love} my family."
+     }
+    }
+   }
+  },
+  {
+   "chars": "学",
+   "pinyin": "xué",
+   "ipa": "ɕɥœ˧˥",
+   "labels": [
+    "verbs",
+    "hsk1"
+   ],
+   "lang": {
+    "es": {
+     "translation": "estudiar; aprender",
+     "example": {
+      "zh": "我在{学}中文。",
+      "pinyin": "Wǒ zài {xué} Zhōngwén.",
+      "text": "Estoy {estudiando} chino."
+     }
+    },
+    "en": {
+     "translation": "to study; to learn",
+     "example": {
+      "zh": "我在{学}中文。",
+      "pinyin": "Wǒ zài {xué} Zhōngwén.",
+      "text": "I am {studying} Chinese."
+     }
+    }
+   }
+  },
+  {
+   "chars": "火",
+   "pinyin": "huǒ",
+   "ipa": "xwɔ˧˩˧",
+   "labels": [
+    "nouns",
+    "hsk2"
+   ],
+   "lang": {
+    "es": {
+     "translation": "fuego",
+     "example": {
+      "zh": "小心{火}！",
+      "pinyin": "Xiǎoxīn {huǒ}!",
+      "text": "¡Cuidado con el {fuego}!"
+     }
+    },
+    "en": {
+     "translation": "fire",
+     "example": {
+      "zh": "小心{火}！",
+      "pinyin": "Xiǎoxīn {huǒ}!",
+      "text": "Careful with the {fire}!"
+     }
+    }
+   }
+  },
+  {
+   "chars": "山",
+   "pinyin": "shān",
+   "ipa": "ʂan˥",
+   "labels": [
+    "nouns",
+    "nature",
+    "hsk2"
+   ],
+   "lang": {
+    "es": {
+     "translation": "montaña",
+     "example": {
+      "zh": "那座{山}很高。",
+      "pinyin": "Nà zuò {shān} hěn gāo.",
+      "text": "Esa {montaña} es muy alta."
+     }
+    },
+    "en": {
+     "translation": "mountain",
+     "example": {
+      "zh": "那座{山}很高。",
+      "pinyin": "Nà zuò {shān} hěn gāo.",
+      "text": "That {mountain} is very tall."
+     }
+    }
+   }
+  },
+  {
+   "chars": "妈妈",
+   "pinyin": "māma",
+   "ipa": "ma˥ ma",
+   "labels": [
+    "family",
+    "nouns",
+    "hsk1"
+   ],
+   "lang": {
+    "es": {
+     "translation": "mamá",
+     "example": {
+      "zh": "我{妈妈}很忙。",
+      "pinyin": "Wǒ {māma} hěn máng.",
+      "text": "Mi {mamá} está muy ocupada."
+     }
+    },
+    "en": {
+     "translation": "mom",
+     "example": {
+      "zh": "我{妈妈}很忙。",
+      "pinyin": "Wǒ {māma} hěn máng.",
+      "text": "My {mom} is very busy."
+     }
+    }
+   }
+  },
+  {
+   "chars": "老师",
+   "pinyin": "lǎoshī",
+   "ipa": "lɑʊ˧˩˧ ʂɨ˥",
+   "labels": [
+    "people",
+    "nouns",
+    "hsk1"
+   ],
+   "lang": {
+    "es": {
+     "translation": "profesor/a",
+     "example": {
+      "zh": "我的{老师}很好。",
+      "pinyin": "Wǒ de {lǎoshī} hěn hǎo.",
+      "text": "Mi {profesora} es muy buena."
+     }
+    },
+    "en": {
+     "translation": "teacher",
+     "example": {
+      "zh": "我的{老师}很好。",
+      "pinyin": "Wǒ de {lǎoshī} hěn hǎo.",
+      "text": "My {teacher} is very good."
+     }
+    }
+   }
+  },
+  {
+   "chars": "朋友",
+   "pinyin": "péngyou",
+   "ipa": "pʰɤŋ˧˥ joʊ",
+   "labels": [
+    "people",
+    "nouns",
+    "hsk1"
+   ],
+   "lang": {
+    "es": {
+     "translation": "amigo/a",
+     "example": {
+      "zh": "他是我的{朋友}。",
+      "pinyin": "Tā shì wǒ de {péngyou}.",
+      "text": "Él es mi {amigo}."
+     }
+    },
+    "en": {
+     "translation": "friend",
+     "example": {
+      "zh": "他是我的{朋友}。",
+      "pinyin": "Tā shì wǒ de {péngyou}.",
+      "text": "He is my {friend}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "学习",
+   "pinyin": "xuéxí",
+   "ipa": "ɕɥœ˧˥ ɕi˧˥",
+   "labels": [
+    "verbs",
+    "hsk1"
+   ],
+   "lang": {
+    "es": {
+     "translation": "estudiar",
+     "example": {
+      "zh": "我每天{学习}中文。",
+      "pinyin": "Wǒ měitiān {xuéxí} Zhōngwén.",
+      "text": "{Estudio} chino todos los días."
+     }
+    },
+    "en": {
+     "translation": "to study",
+     "example": {
+      "zh": "我每天{学习}中文。",
+      "pinyin": "Wǒ měitiān {xuéxí} Zhōngwén.",
+      "text": "I {study} Chinese every day."
+     }
+    }
+   }
+  },
+  {
+   "chars": "谢谢",
+   "pinyin": "xièxie",
+   "ipa": "ɕjɛ˥˩ ɕjɛ",
+   "labels": [
+    "phrases",
+    "hsk1"
+   ],
+   "lang": {
+    "es": {
+     "translation": "gracias",
+     "example": {
+      "zh": "{谢谢}你的帮助。",
+      "pinyin": "{Xièxie} nǐ de bāngzhù.",
+      "text": "{Gracias} por tu ayuda."
+     }
+    },
+    "en": {
+     "translation": "thank you",
+     "example": {
+      "zh": "{谢谢}你的帮助。",
+      "pinyin": "{Xièxie} nǐ de bāngzhù.",
+      "text": "{Thank you} for your help."
+     }
+    }
+   }
+  },
+  {
+   "chars": "你好",
+   "pinyin": "nǐ hǎo",
+   "ipa": "ni˧˥ xɑʊ˧˩˧",
+   "labels": [
+    "phrases",
+    "hsk1"
+   ],
+   "lang": {
+    "es": {
+     "translation": "hola",
+     "example": {
+      "zh": "{你好}，很高兴认识你。",
+      "pinyin": "{Nǐ hǎo}, hěn gāoxìng rènshi nǐ.",
+      "text": "{Hola}, encantado de conocerte."
+     }
+    },
+    "en": {
+     "translation": "hello",
+     "example": {
+      "zh": "{你好}，很高兴认识你。",
+      "pinyin": "{Nǐ hǎo}, hěn gāoxìng rènshi nǐ.",
+      "text": "{Hello}, nice to meet you."
+     }
+    }
+   }
+  },
+  {
+   "chars": "中国",
+   "pinyin": "Zhōngguó",
+   "ipa": "ʈʂʊŋ˥ kwɔ˧˥",
+   "labels": [
+    "countries",
+    "nouns",
+    "hsk1"
+   ],
+   "lang": {
+    "es": {
+     "translation": "China",
+     "example": {
+      "zh": "我想去{中国}。",
+      "pinyin": "Wǒ xiǎng qù {Zhōngguó}.",
+      "text": "Quiero ir a {China}."
+     }
+    },
+    "en": {
+     "translation": "China",
+     "example": {
+      "zh": "我想去{中国}。",
+      "pinyin": "Wǒ xiǎng qù {Zhōngguó}.",
+      "text": "I want to go to {China}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "今天",
+   "pinyin": "jīntiān",
+   "ipa": "tɕin˥ tʰjɛn˥",
+   "labels": [
+    "time",
+    "hsk1"
+   ],
+   "lang": {
+    "es": {
+     "translation": "hoy",
+     "example": {
+      "zh": "{今天}天气很好。",
+      "pinyin": "{Jīntiān} tiānqì hěn hǎo.",
+      "text": "{Hoy} hace muy buen tiempo."
+     }
+    },
+    "en": {
+     "translation": "today",
+     "example": {
+      "zh": "{今天}天气很好。",
+      "pinyin": "{Jīntiān} tiānqì hěn hǎo.",
+      "text": "The weather is very nice {today}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "喜欢",
+   "pinyin": "xǐhuan",
+   "ipa": "ɕi˧˩˧ xwan",
+   "labels": [
+    "verbs",
+    "hsk1"
+   ],
+   "lang": {
+    "es": {
+     "translation": "gustar; que te guste",
+     "example": {
+      "zh": "我{喜欢}喝茶。",
+      "pinyin": "Wǒ {xǐhuan} hē chá.",
+      "text": "Me {gusta} beber té."
+     }
+    },
+    "en": {
+     "translation": "to like",
+     "example": {
+      "zh": "我{喜欢}喝茶。",
+      "pinyin": "Wǒ {xǐhuan} hē chá.",
+      "text": "I {like} drinking tea."
+     }
+    }
+   }
+  },
+  {
+   "chars": "电话",
+   "pinyin": "diànhuà",
+   "ipa": "tjɛn˥˩ xwa˥˩",
+   "labels": [
+    "nouns",
+    "hsk1"
+   ],
+   "lang": {
+    "es": {
+     "translation": "teléfono",
+     "example": {
+      "zh": "请给我打{电话}。",
+      "pinyin": "Qǐng gěi wǒ dǎ {diànhuà}.",
+      "text": "Llámame por {teléfono}, por favor."
+     }
+    },
+    "en": {
+     "translation": "telephone",
+     "example": {
+      "zh": "请给我打{电话}。",
+      "pinyin": "Qǐng gěi wǒ dǎ {diànhuà}.",
+      "text": "Please call me on the {phone}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "图书馆",
+   "pinyin": "túshūguǎn",
+   "ipa": "tʰu˧˥ ʂu˥ kwan˧˩˧",
+   "labels": [
+    "places",
+    "nouns",
+    "hsk3"
+   ],
+   "lang": {
+    "es": {
+     "translation": "biblioteca",
+     "example": {
+      "zh": "我们在{图书馆}学习。",
+      "pinyin": "Wǒmen zài {túshūguǎn} xuéxí.",
+      "text": "Estudiamos en la {biblioteca}."
+     }
+    },
+    "en": {
+     "translation": "library",
+     "example": {
+      "zh": "我们在{图书馆}学习。",
+      "pinyin": "Wǒmen zài {túshūguǎn} xuéxí.",
+      "text": "We study in the {library}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "不客气",
+   "pinyin": "bú kèqi",
+   "ipa": "pu˧˥ kʰɤ˥˩ tɕʰi",
+   "labels": [
+    "phrases",
+    "hsk2"
+   ],
+   "lang": {
+    "es": {
+     "translation": "de nada",
+     "example": {
+      "zh": "谢谢！——{不客气}。",
+      "pinyin": "Xièxie! — {Bú kèqi}.",
+      "text": "¡Gracias! — {De nada}."
+     }
+    },
+    "en": {
+     "translation": "you're welcome",
+     "example": {
+      "zh": "谢谢！——{不客气}。",
+      "pinyin": "Xièxie! — {Bú kèqi}.",
+      "text": "Thank you! — {You're welcome}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "对不起",
+   "pinyin": "duìbuqǐ",
+   "ipa": "tweɪ˥˩ pu tɕʰi˧˩˧",
+   "labels": [
+    "phrases",
+    "hsk1"
+   ],
+   "lang": {
+    "es": {
+     "translation": "lo siento; perdón",
+     "example": {
+      "zh": "{对不起}，我来晚了。",
+      "pinyin": "{Duìbuqǐ}, wǒ lái wǎn le.",
+      "text": "{Lo siento}, he llegado tarde."
+     }
+    },
+    "en": {
+     "translation": "I'm sorry",
+     "example": {
+      "zh": "{对不起}，我来晚了。",
+      "pinyin": "{Duìbuqǐ}, wǒ lái wǎn le.",
+      "text": "{I'm sorry}, I'm late."
+     }
+    }
+   }
+  },
+  {
+   "chars": "没关系",
+   "pinyin": "méi guānxi",
+   "ipa": "meɪ˧˥ kwan˥ ɕi",
+   "labels": [
+    "phrases",
+    "hsk2"
+   ],
+   "lang": {
+    "es": {
+     "translation": "no pasa nada",
+     "example": {
+      "zh": "{没关系}，不用担心。",
+      "pinyin": "{Méi guānxi}, bú yòng dānxīn.",
+      "text": "{No pasa nada}, no te preocupes."
+     }
+    },
+    "en": {
+     "translation": "it doesn't matter",
+     "example": {
+      "zh": "{没关系}，不用担心。",
+      "pinyin": "{Méi guānxi}, bú yòng dānxīn.",
+      "text": "{It doesn't matter}, don't worry."
+     }
+    }
+   }
+  },
+  {
+   "chars": "咖啡馆",
+   "pinyin": "kāfēiguǎn",
+   "ipa": "kʰa˥ feɪ˥ kwan˧˩˧",
+   "labels": [
+    "places",
+    "nouns",
+    "hsk3"
+   ],
+   "lang": {
+    "es": {
+     "translation": "cafetería",
+     "example": {
+      "zh": "我在{咖啡馆}工作。",
+      "pinyin": "Wǒ zài {kāfēiguǎn} gōngzuò.",
+      "text": "Trabajo en una {cafetería}."
+     }
+    },
+    "en": {
+     "translation": "café",
+     "example": {
+      "zh": "我在{咖啡馆}工作。",
+      "pinyin": "Wǒ zài {kāfēiguǎn} gōngzuò.",
+      "text": "I work in a {café}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "出租车",
+   "pinyin": "chūzūchē",
+   "ipa": "ʈʂʰu˥ tsu˥ ʈʂʰɤ˥",
+   "labels": [
+    "transport",
+    "nouns",
+    "hsk3"
+   ],
+   "lang": {
+    "es": {
+     "translation": "taxi",
+     "example": {
+      "zh": "我们坐{出租车}去。",
+      "pinyin": "Wǒmen zuò {chūzūchē} qù.",
+      "text": "Vamos en {taxi}."
+     }
+    },
+    "en": {
+     "translation": "taxi",
+     "example": {
+      "zh": "我们坐{出租车}去。",
+      "pinyin": "Wǒmen zuò {chūzūchē} qù.",
+      "text": "We are going by {taxi}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "大学生",
+   "pinyin": "dàxuéshēng",
+   "ipa": "ta˥˩ ɕɥœ˧˥ ʂɤŋ˥",
+   "labels": [
+    "people",
+    "nouns",
+    "hsk3"
+   ],
+   "lang": {
+    "es": {
+     "translation": "estudiante universitario/a",
+     "example": {
+      "zh": "他是{大学生}。",
+      "pinyin": "Tā shì {dàxuéshēng}.",
+      "text": "Él es {estudiante universitario}."
+     }
+    },
+    "en": {
+     "translation": "university student",
+     "example": {
+      "zh": "他是{大学生}。",
+      "pinyin": "Tā shì {dàxuéshēng}.",
+      "text": "He is a {university student}."
+     }
+    }
+   }
+  }
+ ]
+}
