@@ -12,7 +12,7 @@ const IPA_FONT = { 1: 20, 2: 18, 3: 15 };
 
 let C;   // theme colors of the card being drawn
 let L;   // fixed texts (labels) in the card language
-let SND = {};   // which sound buttons to draw: {back, front}
+let SND = {};   // which buttons to draw: {back, front} sound, {mark, marked} list bookmark
 
 /* ───────────── SVG helpers ───────────── */
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -81,6 +81,19 @@ const speaker = (cx, cy, size, say) => {
     `<g class="ico" transform="scale(${n2(size / 24)})" fill="none" stroke="${C.sound}" stroke-width="2" ` +
     `stroke-linecap="round" stroke-linejoin="round">${SPEAKER}</g></g>`;
 };
+// Bookmark button ("add to list"): outline, filled when the card is in some list. `class="mk"`; the app handles it.
+const BOOKMARK = '<path d="M18 7v14l-6 -4l-6 4v-14a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4z"/>';
+const bookmark = (cx, cy, size) => {
+  const hit = size * 1.7, on = SND.marked;
+  return `<g class="mk" transform="translate(${n2(cx - size / 2)},${n2(cy - size / 2)})" style="cursor:pointer">` +
+    `<rect x="${n2(-(hit - size) / 2)}" y="${n2(-(hit - size) / 2)}" width="${n2(hit)}" height="${n2(hit)}" fill="none" pointer-events="all"/>` +
+    `<g class="ico" transform="scale(${n2(size / 24)})" fill="${on ? C.sound_on : 'none'}" stroke="${on ? C.sound_on : C.sound}" stroke-width="2" ` +
+    `stroke-linecap="round" stroke-linejoin="round">${BOOKMARK}</g></g>`;
+};
+const cornerMark = (x, y, w, ls) => {
+  const size = ls * 2.2;
+  return SND.mark ? bookmark(x + w - size * 0.85 - 8, y + 8 + size / 2, size) : '';
+};
 // Button in the top-right corner of a box whose label has size `ls`
 const cornerSpeaker = (x, y, w, ls, say) => {
   const size = ls * 2.2;
@@ -99,11 +112,11 @@ function charSquare(x, y, size, paths) {
 }
 
 // Box with a small label, a centered value (plus IPA below) and a writing line. `ls` = label size.
-function field(label, value, x, y, w, h, size, ls, ipa = '', ipaSize = 0, say = '') {
+function field(label, value, x, y, w, h, size, ls, ipa = '', ipaSize = 0, say = '', mark = false) {
   const cx = x + w / 2, top = y + 14 + ls, bottom = y + h - 10;
   size = fit(value, size, w - 28);
   let s = box(x, y, w, h) + text(cx, y + 9 + ls, label, ls, C.label, 'middle') + line(x + 14, bottom, x + w - 14, bottom, C.write_line) +
-    cornerSpeaker(x, y, w, ls, say);
+    cornerSpeaker(x, y, w, ls, say) + (mark ? cornerMark(x, y, w, ls) : '');
   if (!ipa) return s + text(cx, (top + bottom) / 2 + size * 0.35, value, size, C.ink, 'middle');
   ipa = `[${ipa}]`;
   ipaSize = fit(ipa, ipaSize, w - 28);
@@ -157,7 +170,7 @@ function backLandscape(v, glyphs) {
   const pinH = v.ipa && count > 1 ? avail * 0.58 : avail / 2;
   const [pinSize, trSize] = FIELD_FONT[count];
   s += field(v.ipa ? L.pinyin_ipa : L.pinyin, v.pinyin, rx, PAD, rw, pinH, pinSize, 12, v.ipa, IPA_FONT[count], 'word');
-  s += field(L.translation, v.translation, rx, PAD + pinH + fieldGap, rw, avail - pinH, trSize, 12);
+  s += field(L.translation, v.translation, rx, PAD + pinH + fieldGap, rw, avail - pinH, trSize, 12, '', 0, '', true);
 
   const exY = PAD + square + 16, exH = rowsY - 16 - exY, k = Math.min(1.3, Math.max(1, exH / 200));
   s += exampleBox(PAD, exY, innerW, exH, v.example, 12, [24 * k, 15 * k, 15 * k]);
@@ -190,7 +203,7 @@ function backPortrait(v, glyphs, target) {
   y += sq + gap;
   s += field(v.ipa ? L.pinyin_ipa : L.pinyin, v.pinyin, PAD, y, inner, pinH, 46, 18, v.ipa, 26, 'word');
   y += pinH + gap;
-  s += field(L.translation, v.translation, PAD, y, inner, trH, 36, 18);
+  s += field(L.translation, v.translation, PAD, y, inner, trH, 36, 18, '', 0, '', true);
   y += trH + gap;
   s += exampleBox(PAD, y, inner, exH, v.example, 18, [34, 23, 23]);
   y += exH + gap;

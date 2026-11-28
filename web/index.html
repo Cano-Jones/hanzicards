@@ -71,6 +71,14 @@ window.addEventListener('unhandledrejection', function (e) { fatal(String(e.reas
   <div id="search-body"></div>
 </section>
 
+<section id="lists" hidden>
+  <div class="panel">
+    <div class="panel-head"><h2 id="lists-title">Lists</h2><button id="lists-close" type="button" aria-label="Close">✕</button></div>
+    <div class="newlist"><input id="newlist" type="text" maxlength="40" autocomplete="off" enterkeyhint="done"><button id="newlist-add" type="button" class="chip">＋</button></div>
+    <div id="lists-body"></div>
+  </div>
+</section>
+
 <section id="viewer" hidden>
   <button id="viewer-close" type="button" class="x" aria-label="Close">✕</button>
   <div id="viewer-card"></div>

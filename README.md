@@ -177,3 +177,9 @@ Results appear as you type, so they double as suggestions (prefixes work: `zho` 
 **Labels:** typing `#` lists every label with its card count (typing more filters them, e.g. `#les`). Tap one or several labels to stack all the cards that have *any* of them, like the history; tap a card to open it. The selection is cleared each time the search is opened.
 
 `#all` shows every card of the deck in random order (a new order each time it is typed).
+
+## Personal lists (web app)
+
+Every card shows a bookmark in the corner of its translation box (filled when the card is in some list); result rows in the search have one too, and a long press on a row, a stacked card or the viewer opens the same sheet. The sheet has a check box per list, so a card can be in several lists, and a field to create a new list (the card is added to it). Lists can be renamed (✎) or deleted (🗑) there.
+
+Lists appear with a ★ next to the deck labels: in the search (`#`, several can be combined with labels, showing the cards that are in any of them) and in Settings, where picking them restricts the study to those cards. Lists are stored in `localStorage` (`hanzicards-lists-v1`) on each device.

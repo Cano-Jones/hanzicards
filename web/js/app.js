@@ -20,6 +20,7 @@ const UI = {
         search: 'Search', searchPlaceholder: 'Hanzi, pinyin or meaning', recentTitle: 'Recent searches', noResults: 'No results', clearRecent: 'Clear',
         cardsCount: (n) => `${n} cards`,
         random: 'random order',
+        lists: 'Lists', listsEmpty: 'No lists yet. Create one with the field above.', newList: 'New list', renameAsk: 'New name', deleteAsk: (n) => `Delete the list “${n}”?`,
         loadError: 'Could not load the deck (deck.json).' },
   es: { ranking: 'Ranking', settings: 'Ajustes', right: '✓ Acerté', wrong: '✗ Fallé',
         flip: 'Toca la tarjeta para girarla', swipe: '→ acertada · ← fallada', noCards: 'No hay cartas con estos ajustes.',
@@ -37,6 +38,7 @@ const UI = {
         search: 'Buscar', searchPlaceholder: 'Hanzi, pinyin o significado', recentTitle: 'Últimas búsquedas', noResults: 'Sin resultados', clearRecent: 'Borrar',
         cardsCount: (n) => `${n} tarjetas`,
         random: 'orden aleatorio',
+        lists: 'Listas', listsEmpty: 'Aún no hay listas. Crea una con el campo de arriba.', newList: 'Nueva lista', renameAsk: 'Nuevo nombre', deleteAsk: (n) => `¿Borrar la lista «${n}»?`,
         loadError: 'No se pudo cargar el mazo (deck.json).' },
   fr: { ranking: 'Classement', settings: 'Réglages', right: '✓ Juste', wrong: '✗ Faux',
         flip: 'Touchez la carte pour la retourner', swipe: '→ juste · ← faux', noCards: 'Aucune carte avec ces réglages.',
@@ -54,6 +56,7 @@ const UI = {
         search: 'Rechercher', searchPlaceholder: 'Hanzi, pinyin ou sens', recentTitle: 'Dernières recherches', noResults: 'Aucun résultat', clearRecent: 'Effacer',
         cardsCount: (n) => `${n} cartes`,
         random: 'ordre aléatoire',
+        lists: 'Listes', listsEmpty: 'Pas encore de liste. Créez-en une avec le champ ci-dessus.', newList: 'Nouvelle liste', renameAsk: 'Nouveau nom', deleteAsk: (n) => `Supprimer la liste « ${n} » ?`,
         loadError: 'Impossible de charger le paquet (deck.json).' },
   pt: { ranking: 'Ranking', settings: 'Definições', right: '✓ Acertei', wrong: '✗ Errei',
         flip: 'Toque no cartão para o virar', swipe: '→ certo · ← errado', noCards: 'Não há cartões com estas definições.',
@@ -71,6 +74,7 @@ const UI = {
         search: 'Pesquisar', searchPlaceholder: 'Hanzi, pinyin ou significado', recentTitle: 'Últimas pesquisas', noResults: 'Sem resultados', clearRecent: 'Limpar',
         cardsCount: (n) => `${n} cartões`,
         random: 'ordem aleatória',
+        lists: 'Listas', listsEmpty: 'Ainda não há listas. Crie uma no campo acima.', newList: 'Nova lista', renameAsk: 'Novo nome', deleteAsk: (n) => `Apagar a lista “${n}”?`,
         loadError: 'Não foi possível carregar o baralho (deck.json).' },
   de: { ranking: 'Rangliste', settings: 'Einstellungen', right: '✓ Richtig', wrong: '✗ Falsch',
         flip: 'Karte antippen, um sie umzudrehen', swipe: '→ richtig · ← falsch', noCards: 'Keine Karten mit diesen Einstellungen.',
@@ -88,6 +92,7 @@ const UI = {
         search: 'Suchen', searchPlaceholder: 'Hanzi, Pinyin oder Bedeutung', recentTitle: 'Letzte Suchen', noResults: 'Keine Ergebnisse', clearRecent: 'Löschen',
         cardsCount: (n) => `${n} Karten`,
         random: 'zufällige Reihenfolge',
+        lists: 'Listen', listsEmpty: 'Noch keine Listen. Lege oben eine an.', newList: 'Neue Liste', renameAsk: 'Neuer Name', deleteAsk: (n) => `Liste „${n}“ löschen?`,
         loadError: 'Das Kartenset (deck.json) konnte nicht geladen werden.' },
   it: { ranking: 'Classifica', settings: 'Impostazioni', right: '✓ Giusto', wrong: '✗ Sbagliato',
         flip: 'Tocca la carta per girarla', swipe: '→ giusta · ← sbagliata', noCards: 'Nessuna carta con queste impostazioni.',
@@ -105,17 +110,20 @@ const UI = {
         search: 'Cerca', searchPlaceholder: 'Hanzi, pinyin o significato', recentTitle: 'Ultime ricerche', noResults: 'Nessun risultato', clearRecent: 'Cancella',
         cardsCount: (n) => `${n} carte`,
         random: 'ordine casuale',
+        lists: 'Liste', listsEmpty: 'Ancora nessuna lista. Creane una nel campo qui sopra.', newList: 'Nuova lista', renameAsk: 'Nuovo nome', deleteAsk: (n) => `Eliminare la lista «${n}»?`,
         loadError: 'Impossibile caricare il mazzo (deck.json).' },
 };
 
 /* ───────────── State ───────────── */
 const STATS_KEY = 'hanzicards-progress-v1';   // { cardId: {ok, ko, w} }
+const LISTS_KEY = 'hanzicards-lists-v1';        // { lists: [{id, name, ids: [cardId, …]}] } personal lists
 const RECENT_KEY = 'hanzicards-recent-v1';      // { ids: [cardId, …] } last searches opened, newest first
 const SETTINGS_KEY = 'hanzicards-settings-v1';  // { lang, labels, audio, rate, autoplay, soundFront, voice }
 const read = (key) => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } };
 const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage unavailable */ } };
 
-let deck, stats = {}, settings = { lang: null, labels: [], audio: true, rate: 1, autoplay: false, soundFront: false, voice: '' };
+let lists = [];
+let deck, stats = {}, settings = { lang: null, labels: [], lists: [], audio: true, rate: 1, autoplay: false, soundFront: false, voice: '' };
 let current = null, flipped = false, recent = [], session = { ok: 0, ko: 0 };
 
 const $ = (id) => document.getElementById(id);
@@ -125,8 +133,12 @@ const uiLang = () => (UI[settings.lang] ? settings.lang : UI[navigator.language.
 const t = (key, ...args) => { const s = UI[uiLang()][key]; return typeof s === 'function' ? s(...args) : s; };
 
 const statOf = (id) => stats[id] || (stats[id] = { ok: 0, ko: 0, w: 2 });   // new cards weigh more
-const activeCards = () => deck.cards.filter((c) => c.lang[settings.lang] &&
-  (!settings.labels.length || c.labels.some((l) => settings.labels.includes(l))));
+const activeCards = () => {
+  const own = new Set(lists.filter((l) => settings.lists.includes(l.id)).flatMap((l) => l.ids));
+  const any = settings.labels.length || settings.lists.length;
+  return deck.cards.filter((c) => c.lang[settings.lang] &&
+    (!any || c.labels.some((l) => settings.labels.includes(l)) || own.has(c.id)));
+};
 const view = (c, lang = settings.lang) => {
   const d = c.lang[lang] || {}, ex = d.example || {};
   return { chars: c.chars, pinyin: c.pinyin, ipa: c.ipa, tts: c.tts || '', translation: d.translation || '',
@@ -190,6 +202,8 @@ function applyUiTexts() {
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-label]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nLabel)); el.title = t(el.dataset.i18nLabel); });
   $('q').placeholder = t('searchPlaceholder');
+  $('newlist').placeholder = t('newList');
+  $('lists-title').textContent = t('lists');
   $('hint').textContent = flipped ? t('swipe') : t('flip');
 }
 
@@ -201,7 +215,7 @@ function layout() {
   const availH = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
   if (availW < 50 || availH < 50) return;
   const card = renderCard(view(current), deck.glyphs, deck.theme, settings.lang, availW, availH,
-    { back: audioOn(), front: audioOn() && settings.soundFront });
+    { back: audioOn(), front: audioOn() && settings.soundFront, mark: true, marked: isMarked(current.id) });
   const scale = Math.min(availW / card.W, availH / card.H);
   cardEl.style.width = `${Math.floor(card.W * scale)}px`;
   cardEl.style.height = `${Math.floor(card.H * scale)}px`;
@@ -223,6 +237,7 @@ function setFlipped(value) {
 function showCard(card, animate = true) {
   cardEl.style.display = card ? '' : 'none';
   current = card;
+  if (card) cardEl.dataset.card = card.id;
   if (!card) { setFlipped(false); $('hint').textContent = t('noCards'); return; }
   recent = [...recent, card.id].slice(-6);
   // Come back to the front instantly: with the flip animation running, the new card's answer would show for a moment
@@ -255,6 +270,7 @@ cardEl.addEventListener('pointerdown', (e) => {
   if (cardEl.classList.contains('leaving')) return;
   const button = e.target.closest('.snd');
   if (button) { play(button); return; }   // a sound button neither flips nor drags the card
+  if (e.target.closest('.mk')) return;     // nor does the list bookmark (opened on click)
   drag = { x: e.clientX, moved: false };
   cardEl.setPointerCapture(e.pointerId);
   cardEl.classList.remove('snap', 'entering');
@@ -290,9 +306,9 @@ let resizeTimer;
 window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(layout, 80); });
 window.addEventListener('orientationchange', () => setTimeout(layout, 200));
 window.addEventListener('keydown', (e) => {
-  const panel = ['viewer', 'search', 'rank', 'settings'].map($).find((p) => !p.hidden);
+  const panel = ['lists', 'viewer', 'search', 'rank', 'settings'].map($).find((p) => !p.hidden);
   if (panel) {
-    if (e.key === 'Escape') panel.id === 'viewer' ? closeViewer() : panel.id === 'search' ? closeSearch() : (panel.hidden = true);
+    if (e.key === 'Escape') panel.id === 'lists' ? closeLists() : panel.id === 'viewer' ? closeViewer() : panel.id === 'search' ? closeSearch() : (panel.hidden = true);
     else if (e.key === 'Enter' && e.target === $('q')) { const first = $('search-body').querySelector('.srow'); if (first) first.click(); }
     return;
   }
@@ -300,6 +316,99 @@ window.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowRight') answer(true);
   else if (e.key === 'ArrowLeft') answer(false);
 });
+
+/* ───────────── Personal lists ───────────── */
+const BOOKMARK_HTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 7v14l-6 -4l-6 4v-14a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4z"/></svg>';
+const isMarked = (id) => lists.some((l) => l.ids.includes(id));
+const saveLists = () => write(LISTS_KEY, { lists });
+let sheetCard = null;
+
+// Repaints every bookmark on screen (study card, stacked cards, viewer, result rows) after a change
+function refreshMarks() {
+  const colors = deck.theme.colors;
+  document.querySelectorAll('.mk').forEach((el) => {
+    const id = el.closest('[data-card]')?.dataset.card, on = id && isMarked(id), ico = el.querySelector('.ico');
+    ico.setAttribute('fill', on ? colors.sound_on : 'none');
+    ico.setAttribute('stroke', on ? colors.sound_on : colors.sound);
+  });
+  document.querySelectorAll('.rmark').forEach((el) => el.classList.toggle('on', isMarked(el.dataset.mark)));
+}
+function renderSheet() {
+  $('lists-body').innerHTML = lists.length ? lists.map((l) =>
+    `<div class="lrow"><input type="checkbox" id="lk-${l.id}" data-list="${l.id}"${l.ids.includes(sheetCard.id) ? ' checked' : ''}>
+     <label for="lk-${l.id}">${esc(l.name)} <small>${l.ids.length}</small></label>
+     <button type="button" data-ren="${l.id}" aria-label="✎">✎</button><button type="button" data-del="${l.id}" aria-label="🗑">🗑</button></div>`).join('')
+    : `<p class="note">${esc(t('listsEmpty'))}</p>`;
+}
+function openLists(card) {
+  if (!card) return;
+  sheetCard = card;
+  $('newlist').value = '';
+  renderSheet();
+  $('lists').hidden = false;
+}
+function closeLists() { $('lists').hidden = true; sheetCard = null; refreshMarks(); }
+function addList() {
+  const name = $('newlist').value.trim().slice(0, 40);
+  if (!name || lists.some((l) => l.name.toLowerCase() === name.toLowerCase())) return;
+  lists.push({ id: 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name, ids: [sheetCard.id] });
+  saveLists();
+  $('newlist').value = '';
+  renderSheet();
+  refreshMarks();
+}
+$('newlist-add').addEventListener('click', addList);
+$('newlist').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addList(); } });
+$('lists-body').addEventListener('change', (e) => {
+  const list = lists.find((l) => l.id === e.target.dataset.list);
+  if (!list) return;
+  list.ids = e.target.checked ? [...list.ids, sheetCard.id] : list.ids.filter((id) => id !== sheetCard.id);
+  saveLists();
+  renderSheet();
+  refreshMarks();
+});
+$('lists-body').addEventListener('click', (e) => {
+  const ren = e.target.closest('[data-ren]'), del = e.target.closest('[data-del]');
+  if (ren) {
+    const list = lists.find((l) => l.id === ren.dataset.ren), name = (prompt(t('renameAsk'), list.name) || '').trim().slice(0, 40);
+    if (name && !lists.some((l) => l !== list && l.name.toLowerCase() === name.toLowerCase())) { list.name = name; saveLists(); renderSheet(); }
+  } else if (del) {
+    const list = lists.find((l) => l.id === del.dataset.del);
+    if (!confirm(t('deleteAsk', list.name))) return;
+    lists = lists.filter((l) => l !== list);
+    tagLists = tagLists.filter((id) => id !== list.id);
+    settings.lists = settings.lists.filter((id) => id !== list.id);
+    saveLists();
+    applySettings();
+    renderSheet();
+    refreshMarks();
+  }
+});
+$('lists-close').addEventListener('click', closeLists);
+$('lists').addEventListener('click', (e) => { if (e.target === $('lists')) closeLists(); });
+// The bookmark of a card (SVG, drawn in the card) or of a result row opens the sheet
+document.addEventListener('click', (e) => {
+  const mk = e.target.closest('.mk'), rm = e.target.closest('.rmark');
+  if (mk) openLists(cardsById.get(mk.closest('[data-card]')?.dataset.card));
+  else if (rm) openLists(cardsById.get(rm.dataset.mark));
+});
+// Long press on a result row, a stacked card or the viewer opens the sheet too
+let press = null, suppress = false;
+const cancelPress = () => { if (press) clearTimeout(press.timer); press = null; };
+for (const host of [$('search-body'), $('viewer')]) {
+  host.addEventListener('contextmenu', (e) => e.preventDefault());
+  host.addEventListener('pointerdown', (e) => {
+    suppress = false;
+    const el = e.target.closest('.rc, .srow, #viewer-card');
+    if (!el || e.target.closest('.snd, .mk, .rmark')) return;
+    press = { x: e.clientX, y: e.clientY, timer: setTimeout(() => {
+      suppress = true; press = null;
+      openLists(cardsById.get(el.dataset.card || el.dataset.id));
+    }, 550) };
+  });
+  host.addEventListener('pointermove', (e) => { if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 10) cancelPress(); });
+  for (const ev of ['pointerup', 'pointercancel', 'scroll']) host.addEventListener(ev, cancelPress, true);
+}
 
 /* ───────────── Search: hanzi, pinyin and translations, only inside the deck ───────────── */
 let searchIndex = [], recentIds = [], cardsById = new Map();
@@ -309,13 +418,14 @@ const cardLang = (c) => c.lang[settings.lang] ? settings.lang
 
 function cardBack(c, availW, availH) {
   const lang = cardLang(c);
-  return { ...renderCard(view(c, lang), deck.glyphs, deck.theme, lang, availW, availH, { back: audioOn() }), lang };
+  return { ...renderCard(view(c, lang), deck.glyphs, deck.theme, lang, availW, availH, { back: audioOn(), mark: true, marked: isMarked(c.id) }), lang };
 }
 function resultRow({ card, hit }) {
   const lang = cardLang(card), tr = view(card, lang).translation;
   const why = hit.kind === 'tr' && hit.lang !== lang ? `${hit.lang}: ${hit.text}` : '';
-  return `<button type="button" class="srow" data-id="${esc(card.id)}"><span class="hz">${esc(card.chars.join(''))}</span>
-    <span><div class="py">${esc(card.pinyin)}</div><div class="tr">${esc(tr)}</div></span><span class="why">${esc(why)}</span></button>`;
+  return `<div class="srow" role="button" tabindex="0" data-id="${esc(card.id)}"><span class="hz">${esc(card.chars.join(''))}</span>
+    <span><div class="py">${esc(card.pinyin)}</div><div class="tr">${esc(tr)}</div></span><span class="why">${esc(why)}</span>
+    <button type="button" class="rmark${isMarked(card.id) ? ' on' : ''}" data-mark="${esc(card.id)}" aria-label="${esc(t('lists'))}">${BOOKMARK_HTML}</button></div>`;
 }
 const stackWidth = () => Math.min($('search-body').clientWidth - 24, 460);
 // Cards stacked in their landscape layout, whatever the screen. Only empty frames of the right size
@@ -339,7 +449,7 @@ function fillCards() {
   $('search-body').querySelectorAll('.rc').forEach((el) => lazy.observe(el));
 }
 // "#" lists the labels; the cards that have any of the chosen ones appear below
-let tagSel = [], allOrder = null;
+let tagSel = [], tagLists = [], allOrder = null;
 // "#all": every card in random order (reshuffled each time it is typed, not on every redraw)
 function renderAll() {
   if (!allOrder) {
@@ -351,8 +461,11 @@ function renderAll() {
 function renderTags(text) {
   const shown = deck.labels.filter((l) => tagSel.includes(l) || fold(l).includes(fold(text)));
   const allChip = fold('all').includes(fold(text)) ? `<button type="button" class="chip" data-all="1">#all <small>${deck.cards.length}</small></button>` : '';
-  const cards = deck.cards.filter((c) => c.labels.some((l) => tagSel.includes(l)));
-  $('search-body').innerHTML = `<div id="tag-chips">${allChip}${shown.map((l) =>
+  const own = new Set(lists.filter((l) => tagLists.includes(l.id)).flatMap((l) => l.ids));
+  const shownLists = lists.filter((l) => tagLists.includes(l.id) || fold(l.name).includes(fold(text)));
+  const cards = deck.cards.filter((c) => c.labels.some((l) => tagSel.includes(l)) || own.has(c.id));
+  $('search-body').innerHTML = `<div id="tag-chips">${allChip}${shownLists.map((l) =>
+    `<button type="button" class="chip star${tagLists.includes(l.id) ? ' on' : ''}" data-tlist="${l.id}">★ ${esc(l.name)} <small>${l.ids.length}</small></button>`).join('')}${shown.map((l) =>
     `<button type="button" class="chip${tagSel.includes(l) ? ' on' : ''}" data-tag="${esc(l)}">#${esc(l)} <small>${deck.cards.filter((c) => c.labels.includes(l)).length}</small></button>`).join('')}</div>` +
     (cards.length ? `<div class="shead"><span>${esc(t('cardsCount', cards.length))}</span></div>` + stack(cards) : '');
 }
@@ -374,7 +487,7 @@ function drawSearch() {
 }
 function openSearch() {
   $('q').value = '';
-  tagSel = [];
+  tagSel = []; tagLists = [];
   $('search').hidden = false;
   renderSearch();
   $('q').focus();
@@ -410,10 +523,13 @@ $('q').addEventListener('input', renderSearch);
 $('search-body').addEventListener('click', (e) => {
   if (e.target.closest('#recent-clear')) { recentIds = []; write(RECENT_KEY, { ids: [] }); return renderSearch(); }
   if (e.target.closest('[data-all]')) { $('q').value = '#all'; return renderSearch(); }
-  const tag = e.target.closest('[data-tag]');
+  if (suppress) { suppress = false; return; }
+  if (e.target.closest('.rmark, .mk')) return;
+  const tag = e.target.closest('[data-tag], [data-tlist]');
   if (tag) {
-    const l = tag.dataset.tag, top = $('search-body').scrollTop;
-    tagSel = tagSel.includes(l) ? tagSel.filter((x) => x !== l) : [...tagSel, l];
+    const top = $('search-body').scrollTop;
+    if (tag.dataset.tlist) tagLists = tagLists.includes(tag.dataset.tlist) ? tagLists.filter((x) => x !== tag.dataset.tlist) : [...tagLists, tag.dataset.tlist];
+    else tagSel = tagSel.includes(tag.dataset.tag) ? tagSel.filter((x) => x !== tag.dataset.tag) : [...tagSel, tag.dataset.tag];
     renderSearch();
     $('search-body').scrollTop = top;
     return;
@@ -466,9 +582,10 @@ function renderSettings() {
   $('lang-box').hidden = deck.languages.length < 2;
   $('lang-select').innerHTML = deck.languages.map((l) =>
     `<option value="${esc(l)}"${l === settings.lang ? ' selected' : ''}>${esc(names.of(l) || l)}</option>`).join('');
-  $('labels-box').hidden = !deck.labels.length;
+  $('labels-box').hidden = !deck.labels.length && !lists.length;
   $('label-chips').innerHTML = deck.labels.map((l) =>
-    `<button type="button" class="chip${settings.labels.includes(l) ? ' on' : ''}" data-label="${esc(l)}">#${esc(l)}</button>`).join('');
+    `<button type="button" class="chip${settings.labels.includes(l) ? ' on' : ''}" data-label="${esc(l)}">#${esc(l)}</button>`).join('') +
+    lists.map((l) => `<button type="button" class="chip star${settings.lists.includes(l.id) ? ' on' : ''}" data-slist="${l.id}">★ ${esc(l.name)}</button>`).join('');
   renderAudioSettings();
   $('active-count').textContent = t('active', activeCards().length, deck.cards.filter((c) => c.lang[settings.lang]).length);
 }
@@ -497,12 +614,18 @@ $('settings-close').addEventListener('click', () => { $('settings').hidden = tru
 $('settings').addEventListener('click', (e) => { if (e.target === $('settings')) $('settings').hidden = true; });
 $('lang-select').addEventListener('change', (e) => { settings.lang = e.target.value; applySettings(); });
 $('label-chips').addEventListener('click', (e) => {
+  const own = e.target.closest('[data-slist]');
+  if (own) {
+    const id = own.dataset.slist;
+    settings.lists = settings.lists.includes(id) ? settings.lists.filter((x) => x !== id) : [...settings.lists, id];
+    return applySettings();
+  }
   const label = e.target.dataset.label;
   if (!label) return;
   settings.labels = settings.labels.includes(label) ? settings.labels.filter((l) => l !== label) : [...settings.labels, label];
   applySettings();
 });
-$('labels-clear').addEventListener('click', () => { settings.labels = []; applySettings(); });
+$('labels-clear').addEventListener('click', () => { settings.labels = []; settings.lists = []; applySettings(); });
 $('audio-on').addEventListener('change', (e) => { settings.audio = e.target.checked; applySettings(); });
 $('audio-auto').addEventListener('change', (e) => { settings.autoplay = e.target.checked; write(SETTINGS_KEY, settings); });
 $('audio-front').addEventListener('change', (e) => { settings.soundFront = e.target.checked; applySettings(); });
@@ -521,7 +644,9 @@ async function init() {
   $('version').textContent = `deck ${deck.version}`;
   const saved = read(SETTINGS_KEY);
   settings.lang = deck.languages.includes(saved.lang) ? saved.lang : deck.default_lang;
+  lists = (read(LISTS_KEY).lists || []).filter((l) => l && l.id && l.name).map((l) => ({ id: l.id, name: l.name, ids: (l.ids || []).filter((id) => deck.cards.some((c) => c.id === id)) }));
   settings.labels = (saved.labels || []).filter((l) => deck.labels.includes(l));
+  settings.lists = (saved.lists || []).filter((id) => lists.some((l) => l.id === id));
   settings.audio = saved.audio !== false;
   settings.rate = [1, 0.7, 0.5].includes(saved.rate) ? saved.rate : 1;
   settings.autoplay = saved.autoplay === true;
