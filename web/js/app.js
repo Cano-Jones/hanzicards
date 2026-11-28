@@ -19,6 +19,7 @@ const UI = {
         audioNone: 'This browser has no speech synthesis.',
         search: 'Search', searchPlaceholder: 'Hanzi, pinyin or meaning', recentTitle: 'Recent searches', noResults: 'No results', clearRecent: 'Clear',
         cardsCount: (n) => `${n} cards`,
+        random: 'random order',
         loadError: 'Could not load the deck (deck.json).' },
   es: { ranking: 'Ranking', settings: 'Ajustes', right: '✓ Acerté', wrong: '✗ Fallé',
         flip: 'Toca la tarjeta para girarla', swipe: '→ acertada · ← fallada', noCards: 'No hay cartas con estos ajustes.',
@@ -35,6 +36,7 @@ const UI = {
         audioNone: 'Este navegador no ofrece síntesis de voz.',
         search: 'Buscar', searchPlaceholder: 'Hanzi, pinyin o significado', recentTitle: 'Últimas búsquedas', noResults: 'Sin resultados', clearRecent: 'Borrar',
         cardsCount: (n) => `${n} tarjetas`,
+        random: 'orden aleatorio',
         loadError: 'No se pudo cargar el mazo (deck.json).' },
   fr: { ranking: 'Classement', settings: 'Réglages', right: '✓ Juste', wrong: '✗ Faux',
         flip: 'Touchez la carte pour la retourner', swipe: '→ juste · ← faux', noCards: 'Aucune carte avec ces réglages.',
@@ -51,6 +53,7 @@ const UI = {
         audioNone: 'Ce navigateur ne propose pas de synthèse vocale.',
         search: 'Rechercher', searchPlaceholder: 'Hanzi, pinyin ou sens', recentTitle: 'Dernières recherches', noResults: 'Aucun résultat', clearRecent: 'Effacer',
         cardsCount: (n) => `${n} cartes`,
+        random: 'ordre aléatoire',
         loadError: 'Impossible de charger le paquet (deck.json).' },
   pt: { ranking: 'Ranking', settings: 'Definições', right: '✓ Acertei', wrong: '✗ Errei',
         flip: 'Toque no cartão para o virar', swipe: '→ certo · ← errado', noCards: 'Não há cartões com estas definições.',
@@ -67,6 +70,7 @@ const UI = {
         audioNone: 'Este navegador não oferece síntese de voz.',
         search: 'Pesquisar', searchPlaceholder: 'Hanzi, pinyin ou significado', recentTitle: 'Últimas pesquisas', noResults: 'Sem resultados', clearRecent: 'Limpar',
         cardsCount: (n) => `${n} cartões`,
+        random: 'ordem aleatória',
         loadError: 'Não foi possível carregar o baralho (deck.json).' },
   de: { ranking: 'Rangliste', settings: 'Einstellungen', right: '✓ Richtig', wrong: '✗ Falsch',
         flip: 'Karte antippen, um sie umzudrehen', swipe: '→ richtig · ← falsch', noCards: 'Keine Karten mit diesen Einstellungen.',
@@ -83,6 +87,7 @@ const UI = {
         audioNone: 'Dieser Browser bietet keine Sprachausgabe.',
         search: 'Suchen', searchPlaceholder: 'Hanzi, Pinyin oder Bedeutung', recentTitle: 'Letzte Suchen', noResults: 'Keine Ergebnisse', clearRecent: 'Löschen',
         cardsCount: (n) => `${n} Karten`,
+        random: 'zufällige Reihenfolge',
         loadError: 'Das Kartenset (deck.json) konnte nicht geladen werden.' },
   it: { ranking: 'Classifica', settings: 'Impostazioni', right: '✓ Giusto', wrong: '✗ Sbagliato',
         flip: 'Tocca la carta per girarla', swipe: '→ giusta · ← sbagliata', noCards: 'Nessuna carta con queste impostazioni.',
@@ -99,6 +104,7 @@ const UI = {
         audioNone: 'Questo browser non offre la sintesi vocale.',
         search: 'Cerca', searchPlaceholder: 'Hanzi, pinyin o significato', recentTitle: 'Ultime ricerche', noResults: 'Nessun risultato', clearRecent: 'Cancella',
         cardsCount: (n) => `${n} carte`,
+        random: 'ordine casuale',
         loadError: 'Impossibile caricare il mazzo (deck.json).' },
 };
 
@@ -312,26 +318,50 @@ function resultRow({ card, hit }) {
     <span><div class="py">${esc(card.pinyin)}</div><div class="tr">${esc(tr)}</div></span><span class="why">${esc(why)}</span></button>`;
 }
 const stackWidth = () => Math.min($('search-body').clientWidth - 24, 460);
-// Cards stacked in their landscape layout, whatever the screen
+// Cards stacked in their landscape layout, whatever the screen. Only empty frames of the right size
+// are written here; fillCards() draws each card when it gets close to the visible area.
 function stack(cards) {
-  const w = stackWidth();
-  return cards.map((c) => {
-    const r = cardBack(c, w, w / 1.5);
-    return `<div class="rc" data-card="${esc(c.id)}" data-lang="${r.lang}" style="width:${w}px;height:${Math.round(w * r.H / r.W)}px">${r.back}</div>`;
-  }).join('');
+  const w = stackWidth(), probe = cardBack(cards[0], w, w / 1.5), h = Math.round(w * probe.H / probe.W);
+  return cards.map((c) => `<div class="rc" data-card="${esc(c.id)}" style="width:${w}px;height:${h}px"></div>`).join('');
+}
+let lazy = null;
+function fillCards() {
+  if (lazy) lazy.disconnect();
+  lazy = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      lazy.unobserve(target);
+      const w = parseInt(target.style.width, 10), r = cardBack(cardsById.get(target.dataset.card), w, w / 1.5);
+      target.dataset.lang = r.lang;
+      target.innerHTML = r.back;
+    }
+  }, { root: $('search-body'), rootMargin: '700px 0px' });
+  $('search-body').querySelectorAll('.rc').forEach((el) => lazy.observe(el));
 }
 // "#" lists the labels; the cards that have any of the chosen ones appear below
-let tagSel = [];
+let tagSel = [], allOrder = null;
+// "#all": every card in random order (reshuffled each time it is typed, not on every redraw)
+function renderAll() {
+  if (!allOrder) {
+    allOrder = [...deck.cards];
+    for (let i = allOrder.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [allOrder[i], allOrder[j]] = [allOrder[j], allOrder[i]]; }
+  }
+  $('search-body').innerHTML = `<div class="shead"><span>${esc(t('cardsCount', allOrder.length))} · ${esc(t('random'))}</span></div>` + stack(allOrder);
+}
 function renderTags(text) {
   const shown = deck.labels.filter((l) => tagSel.includes(l) || fold(l).includes(fold(text)));
+  const allChip = fold('all').includes(fold(text)) ? `<button type="button" class="chip" data-all="1">#all <small>${deck.cards.length}</small></button>` : '';
   const cards = deck.cards.filter((c) => c.labels.some((l) => tagSel.includes(l)));
-  $('search-body').innerHTML = `<div id="tag-chips">${shown.map((l) =>
+  $('search-body').innerHTML = `<div id="tag-chips">${allChip}${shown.map((l) =>
     `<button type="button" class="chip${tagSel.includes(l) ? ' on' : ''}" data-tag="${esc(l)}">#${esc(l)} <small>${deck.cards.filter((c) => c.labels.includes(l)).length}</small></button>`).join('')}</div>` +
     (cards.length ? `<div class="shead"><span>${esc(t('cardsCount', cards.length))}</span></div>` + stack(cards) : '');
 }
-function renderSearch() {
+function renderSearch() { drawSearch(); fillCards(); }
+function drawSearch() {
   stopSound();
   const body = $('search-body'), q = $('q').value.trim();
+  if (/^#\s*all$/i.test(q)) return renderAll();
+  allOrder = null;
   if (q.startsWith('#')) return renderTags(q.slice(1).trim());
   if (q) {
     const found = search(searchIndex, q, settings.lang);
@@ -379,6 +409,7 @@ $('viewer').addEventListener('click', (e) => { if (e.target === $('viewer')) clo
 $('q').addEventListener('input', renderSearch);
 $('search-body').addEventListener('click', (e) => {
   if (e.target.closest('#recent-clear')) { recentIds = []; write(RECENT_KEY, { ids: [] }); return renderSearch(); }
+  if (e.target.closest('[data-all]')) { $('q').value = '#all'; return renderSearch(); }
   const tag = e.target.closest('[data-tag]');
   if (tag) {
     const l = tag.dataset.tag, top = $('search-body').scrollTop;
