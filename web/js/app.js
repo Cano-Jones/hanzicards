@@ -1,6 +1,6 @@
 import { renderCard } from './card-svg.js';
 import * as audio from './audio.js';
-import { buildIndex, search } from './search.js';
+import { buildIndex, search, fold } from './search.js';
 
 /* ───────────── UI texts (the card's own texts come from deck.theme) ───────────── */
 const UI = {
@@ -18,6 +18,7 @@ const UI = {
         voiceOnline: 'online',
         audioNone: 'This browser has no speech synthesis.',
         search: 'Search', searchPlaceholder: 'Hanzi, pinyin or meaning', recentTitle: 'Recent searches', noResults: 'No results', clearRecent: 'Clear',
+        cardsCount: (n) => `${n} cards`,
         loadError: 'Could not load the deck (deck.json).' },
   es: { ranking: 'Ranking', settings: 'Ajustes', right: '✓ Acerté', wrong: '✗ Fallé',
         flip: 'Toca la tarjeta para girarla', swipe: '→ acertada · ← fallada', noCards: 'No hay cartas con estos ajustes.',
@@ -33,6 +34,7 @@ const UI = {
         voiceOnline: 'en línea',
         audioNone: 'Este navegador no ofrece síntesis de voz.',
         search: 'Buscar', searchPlaceholder: 'Hanzi, pinyin o significado', recentTitle: 'Últimas búsquedas', noResults: 'Sin resultados', clearRecent: 'Borrar',
+        cardsCount: (n) => `${n} tarjetas`,
         loadError: 'No se pudo cargar el mazo (deck.json).' },
   fr: { ranking: 'Classement', settings: 'Réglages', right: '✓ Juste', wrong: '✗ Faux',
         flip: 'Touchez la carte pour la retourner', swipe: '→ juste · ← faux', noCards: 'Aucune carte avec ces réglages.',
@@ -48,6 +50,7 @@ const UI = {
         voiceOnline: 'en ligne',
         audioNone: 'Ce navigateur ne propose pas de synthèse vocale.',
         search: 'Rechercher', searchPlaceholder: 'Hanzi, pinyin ou sens', recentTitle: 'Dernières recherches', noResults: 'Aucun résultat', clearRecent: 'Effacer',
+        cardsCount: (n) => `${n} cartes`,
         loadError: 'Impossible de charger le paquet (deck.json).' },
   pt: { ranking: 'Ranking', settings: 'Definições', right: '✓ Acertei', wrong: '✗ Errei',
         flip: 'Toque no cartão para o virar', swipe: '→ certo · ← errado', noCards: 'Não há cartões com estas definições.',
@@ -63,6 +66,7 @@ const UI = {
         voiceOnline: 'online',
         audioNone: 'Este navegador não oferece síntese de voz.',
         search: 'Pesquisar', searchPlaceholder: 'Hanzi, pinyin ou significado', recentTitle: 'Últimas pesquisas', noResults: 'Sem resultados', clearRecent: 'Limpar',
+        cardsCount: (n) => `${n} cartões`,
         loadError: 'Não foi possível carregar o baralho (deck.json).' },
   de: { ranking: 'Rangliste', settings: 'Einstellungen', right: '✓ Richtig', wrong: '✗ Falsch',
         flip: 'Karte antippen, um sie umzudrehen', swipe: '→ richtig · ← falsch', noCards: 'Keine Karten mit diesen Einstellungen.',
@@ -78,6 +82,7 @@ const UI = {
         voiceOnline: 'online',
         audioNone: 'Dieser Browser bietet keine Sprachausgabe.',
         search: 'Suchen', searchPlaceholder: 'Hanzi, Pinyin oder Bedeutung', recentTitle: 'Letzte Suchen', noResults: 'Keine Ergebnisse', clearRecent: 'Löschen',
+        cardsCount: (n) => `${n} Karten`,
         loadError: 'Das Kartenset (deck.json) konnte nicht geladen werden.' },
   it: { ranking: 'Classifica', settings: 'Impostazioni', right: '✓ Giusto', wrong: '✗ Sbagliato',
         flip: 'Tocca la carta per girarla', swipe: '→ giusta · ← sbagliata', noCards: 'Nessuna carta con queste impostazioni.',
@@ -93,6 +98,7 @@ const UI = {
         voiceOnline: 'online',
         audioNone: 'Questo browser non offre la sintesi vocale.',
         search: 'Cerca', searchPlaceholder: 'Hanzi, pinyin o significato', recentTitle: 'Ultime ricerche', noResults: 'Nessun risultato', clearRecent: 'Cancella',
+        cardsCount: (n) => `${n} carte`,
         loadError: 'Impossibile caricare il mazzo (deck.json).' },
 };
 
@@ -305,9 +311,28 @@ function resultRow({ card, hit }) {
   return `<button type="button" class="srow" data-id="${esc(card.id)}"><span class="hz">${esc(card.chars.join(''))}</span>
     <span><div class="py">${esc(card.pinyin)}</div><div class="tr">${esc(tr)}</div></span><span class="why">${esc(why)}</span></button>`;
 }
+const stackWidth = () => Math.min($('search-body').clientWidth - 24, 460);
+// Cards stacked in their landscape layout, whatever the screen
+function stack(cards) {
+  const w = stackWidth();
+  return cards.map((c) => {
+    const r = cardBack(c, w, w / 1.5);
+    return `<div class="rc" data-card="${esc(c.id)}" data-lang="${r.lang}" style="width:${w}px;height:${Math.round(w * r.H / r.W)}px">${r.back}</div>`;
+  }).join('');
+}
+// "#" lists the labels; the cards that have any of the chosen ones appear below
+let tagSel = [];
+function renderTags(text) {
+  const shown = deck.labels.filter((l) => tagSel.includes(l) || fold(l).includes(fold(text)));
+  const cards = deck.cards.filter((c) => c.labels.some((l) => tagSel.includes(l)));
+  $('search-body').innerHTML = `<div id="tag-chips">${shown.map((l) =>
+    `<button type="button" class="chip${tagSel.includes(l) ? ' on' : ''}" data-tag="${esc(l)}">#${esc(l)} <small>${deck.cards.filter((c) => c.labels.includes(l)).length}</small></button>`).join('')}</div>` +
+    (cards.length ? `<div class="shead"><span>${esc(t('cardsCount', cards.length))}</span></div>` + stack(cards) : '');
+}
 function renderSearch() {
   stopSound();
   const body = $('search-body'), q = $('q').value.trim();
+  if (q.startsWith('#')) return renderTags(q.slice(1).trim());
   if (q) {
     const found = search(searchIndex, q, settings.lang);
     body.innerHTML = found.length ? found.map(resultRow).join('') : `<p class="snone">${esc(t('noResults'))}</p>`;
@@ -315,15 +340,11 @@ function renderSearch() {
   }
   const cards = recentIds.map((id) => cardsById.get(id)).filter(Boolean);
   if (!cards.length) { body.innerHTML = ''; return; }
-  const w = Math.min(body.clientWidth - 24, 460);
-  body.innerHTML = `<div class="shead"><span>${esc(t('recentTitle'))}</span><button type="button" id="recent-clear">${esc(t('clearRecent'))}</button></div>` +
-    cards.map((c) => {
-      const r = cardBack(c, w, w / 1.5);   // always the landscape layout, whatever the screen
-      return `<div class="rc" data-card="${esc(c.id)}" data-lang="${r.lang}" style="width:${w}px;height:${Math.round(w * r.H / r.W)}px">${r.back}</div>`;
-    }).join('');
+  body.innerHTML = `<div class="shead"><span>${esc(t('recentTitle'))}</span><button type="button" id="recent-clear">${esc(t('clearRecent'))}</button></div>` + stack(cards);
 }
 function openSearch() {
   $('q').value = '';
+  tagSel = [];
   $('search').hidden = false;
   renderSearch();
   $('q').focus();
@@ -358,6 +379,16 @@ $('viewer').addEventListener('click', (e) => { if (e.target === $('viewer')) clo
 $('q').addEventListener('input', renderSearch);
 $('search-body').addEventListener('click', (e) => {
   if (e.target.closest('#recent-clear')) { recentIds = []; write(RECENT_KEY, { ids: [] }); return renderSearch(); }
+  const tag = e.target.closest('[data-tag]');
+  if (tag) {
+    const l = tag.dataset.tag, top = $('search-body').scrollTop;
+    tagSel = tagSel.includes(l) ? tagSel.filter((x) => x !== l) : [...tagSel, l];
+    renderSearch();
+    $('search-body').scrollTop = top;
+    return;
+  }
+  const rc = e.target.closest('.rc');
+  if (rc && !e.target.closest('.snd')) { $('q').blur(); return openViewer(cardsById.get(rc.dataset.card)); }
   const row = e.target.closest('.srow');
   if (row) { $('q').blur(); openViewer(cardsById.get(row.dataset.id)); }
 });
@@ -372,7 +403,7 @@ for (const host of [$('search-body'), $('viewer')]) {
 }
 window.addEventListener('resize', () => setTimeout(() => {
   if (!$('viewer').hidden) layoutViewer();
-  else if (!$('search').hidden && !$('q').value.trim()) renderSearch();
+  else if (!$('search').hidden && (!$('q').value.trim() || $('q').value.trim().startsWith('#'))) renderSearch();
 }, 100));
 
 /* ───────────── Ranking panel ───────────── */

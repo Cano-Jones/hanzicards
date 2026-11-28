@@ -173,3 +173,5 @@ The magnifier button in the header opens a search screen. It looks only inside `
 - **Translations in every language of the deck**: `este`, `esta` and `esto` all find 这, `papa` finds 爸爸 (accents are ignored). When a hit comes from a language other than the one you study in, the row says so.
 
 Results appear as you type, so they double as suggestions (prefixes work: `zho` → 中国). Tap a result to see the back of its card; the sound buttons work there. The first time, only the input shows; afterwards the cards of the last 5 results you opened are stacked below it (stored in `localStorage`, with a "Clear" link). The search logic lives in `web/js/search.js` and is tested with node (`tests/test_search.py`).
+
+**Labels:** typing `#` lists every label with its card count (typing more filters them, e.g. `#les`). Tap one or several labels to stack all the cards that have *any* of them, like the history; tap a card to open it. The selection is cleared each time the search is opened.
