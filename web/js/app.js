@@ -23,6 +23,27 @@ const UI = {
         active: (n, total) => `${n} cartes actives sur ${total}`, rankNote: 'Les cartes que vous ratez le plus reviennent plus souvent.',
         unseen: 'pas vue', reset: 'Réinitialiser', resetAsk: 'Effacer toute la progression ?',
         loadError: 'Impossible de charger le paquet (deck.json).' },
+  pt: { ranking: 'Ranking', settings: 'Definições', right: '✓ Acertei', wrong: '✗ Errei',
+        flip: 'Toque no cartão para o virar', swipe: '→ certo · ← errado', noCards: 'Não há cartões com estas definições.',
+        language: 'Idioma da tradução e do exemplo', labels: 'Etiquetas', all: 'todas',
+        labelsHelp: 'Escolha uma ou várias para estudar só esses cartões. Sem nenhuma, saem todos.',
+        active: (n, total) => `${n} de ${total} cartões ativos`, rankNote: 'Os cartões que mais erra aparecem com mais frequência.',
+        unseen: 'por ver', reset: 'Repor progresso', resetAsk: 'Apagar todo o progresso (acertos e erros)?',
+        loadError: 'Não foi possível carregar o baralho (deck.json).' },
+  de: { ranking: 'Rangliste', settings: 'Einstellungen', right: '✓ Richtig', wrong: '✗ Falsch',
+        flip: 'Karte antippen, um sie umzudrehen', swipe: '→ richtig · ← falsch', noCards: 'Keine Karten mit diesen Einstellungen.',
+        language: 'Sprache der Übersetzung und des Beispiels', labels: 'Labels', all: 'alle',
+        labelsHelp: 'Wähle eines oder mehrere, um nur diese Karten zu lernen. Ohne Auswahl kommen alle Karten.',
+        active: (n, total) => `${n} von ${total} Karten aktiv`, rankNote: 'Karten, die du am häufigsten falsch hast, kommen öfter.',
+        unseen: 'nicht gesehen', reset: 'Fortschritt zurücksetzen', resetAsk: 'Gesamten Fortschritt (Richtige und Falsche) löschen?',
+        loadError: 'Das Kartenset (deck.json) konnte nicht geladen werden.' },
+  it: { ranking: 'Classifica', settings: 'Impostazioni', right: '✓ Giusto', wrong: '✗ Sbagliato',
+        flip: 'Tocca la carta per girarla', swipe: '→ giusta · ← sbagliata', noCards: 'Nessuna carta con queste impostazioni.',
+        language: 'Lingua della traduzione e dell’esempio', labels: 'Etichette', all: 'tutte',
+        labelsHelp: 'Scegline una o più per studiare solo quelle carte. Senza scelta, escono tutte.',
+        active: (n, total) => `${n} carte attive su ${total}`, rankNote: 'Le carte che sbagli di più escono più spesso.',
+        unseen: 'non vista', reset: 'Azzera i progressi', resetAsk: 'Eliminare tutti i progressi (giuste e sbagliate)?',
+        loadError: 'Impossibile caricare il mazzo (deck.json).' },
 };
 
 /* ───────────── State ───────────── */
@@ -196,7 +217,7 @@ function renderSettings() {
   $('labels-box').hidden = !deck.labels.length;
   $('label-chips').innerHTML = deck.labels.map((l) =>
     `<button type="button" class="chip${settings.labels.includes(l) ? ' on' : ''}" data-label="${esc(l)}">#${esc(l)}</button>`).join('');
-  $('active-count').textContent = t('active', activeCards().length, deck.cards.length);
+  $('active-count').textContent = t('active', activeCards().length, deck.cards.filter((c) => c.lang[settings.lang]).length);
 }
 function applySettings() {
   write(SETTINGS_KEY, settings);

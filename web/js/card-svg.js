@@ -209,7 +209,7 @@ function front(v, glyphs, theme, W, H) {
  */
 export function renderCard(v, glyphs, theme, lang, availW, availH) {
   C = theme.colors;
-  L = theme.labels[lang] || theme.labels.es;
+  L = theme.labels[lang] || theme.labels.en;
   const landscape = availW / availH >= 1.2;
   const back = landscape ? backLandscape(v, glyphs) : backPortrait(v, glyphs, Math.min(1320, Math.max(820, 640 * availH / availW)));
   return { W: back.W, H: back.H, back: back.svg, front: front(v, glyphs, theme, back.W, back.H) };

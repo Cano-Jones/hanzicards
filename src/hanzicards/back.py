@@ -1,5 +1,5 @@
 """Back side of a card: characters, pinyin/IPA, translation, example and stroke order."""
-from .config import (BOX_LINE, DEFAULT_LANG, FIELD_FONT, H, INK, IPA_FONT, LABEL, LABELS, MAX_STEPS, PAD,
+from .config import (field_texts, BOX_LINE, FIELD_FONT, H, INK, IPA_FONT, LABEL, MAX_STEPS, PAD,
                      PAPER, RED, ROW_GAP, SQUARE, STEP_GAP, W, WRITE_LINE)
 from .model import Card
 from .strokes import group_steps
@@ -35,9 +35,9 @@ def example_box(x, y, w, h, example, label_text) -> str:
     return out
 
 
-def render_back(card: Card, lang: str, strokes: dict[str, list[str]]) -> str:
+def render_back(card: Card, lang: str, strokes: dict[str, list[str]], texts: dict | None = None) -> str:
     """Back side as SVG markup (design units W x H)."""
-    labels = LABELS.get(lang, LABELS[DEFAULT_LANG])
+    labels = field_texts(lang, texts)
     data = card.lang.get(lang, {})
     count, unique = len(card.chars), card.unique
     rows, gap = len(unique), ROW_GAP[len(card.chars)]

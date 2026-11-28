@@ -44,7 +44,8 @@ ROW_GAP = {1: 8, 2: 8, 3: 6}
 FIELD_FONT = {1: (30, 24), 2: (28, 24), 3: (24, 22)}   # (pinyin, translation)
 IPA_FONT = {1: 20, 2: 18, 3: 15}
 
-# Fixed card texts per language (ISO code). To support another language, add an entry.
+# Fixed card texts per language (ISO code). These are only defaults: any other language is added in
+# the JSON file itself (top-level "texts" object, same keys), and a missing language falls back to English.
 DEFAULT_LANG = "es"
 LABELS = {
     "es": {"pinyin": "Pinyin", "pinyin_ipa": "Pinyin · IPA", "translation": "Traducción",
@@ -56,7 +57,26 @@ LABELS = {
     "fr": {"pinyin": "Pinyin", "pinyin_ipa": "Pinyin · API", "translation": "Traduction",
            "example": "Exemple d'usage", "strokes": "Ordre des traits",
            "char": "caractère", "ordinals": ["1er", "2e", "3e"]},
+    "pt": {"pinyin": "Pinyin", "pinyin_ipa": "Pinyin · AFI", "translation": "Tradução",
+           "example": "Exemplo de uso", "strokes": "Ordem dos traços",
+           "char": "caractere", "ordinals": ["1.º", "2.º", "3.º"]},
+    "it": {"pinyin": "Pinyin", "pinyin_ipa": "Pinyin · IPA", "translation": "Traduzione",
+           "example": "Esempio d'uso", "strokes": "Ordine dei tratti",
+           "char": "carattere", "ordinals": ["1º", "2º", "3º"]},
+    "de": {"pinyin": "Pinyin", "pinyin_ipa": "Pinyin · IPA", "translation": "Übersetzung",
+           "example": "Beispiel", "strokes": "Strichfolge",
+           "char": "Zeichen", "ordinals": ["1.", "2.", "3."]},
 }
+
+
+def field_texts(lang: str, extra: dict | None = None) -> dict:
+    """Fixed texts for `lang`: the file's own "texts" first, then the built-in ones, then English
+    (so a partial entry in the file still works)."""
+    return {**LABELS["en"], **LABELS.get(lang, {}), **(extra or {}).get(lang, {})}
+
+
+def has_texts(lang: str, extra: dict | None = None) -> bool:
+    return lang in LABELS or lang in (extra or {})
 
 # The renderer draws all text with a single font (cairosvg ignores font fallbacks), so it must
 # contain Chinese characters, pinyin tone marks and IPA symbols. Override with --font.

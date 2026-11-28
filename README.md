@@ -32,6 +32,7 @@ uv run hanzicards data/cards.json --web                 # web/deck.json for the 
 uv run hanzicards data/cards.json --lang en --labels verbs hsk3 --random --seed 1
 uv run hanzicards x --only-blanks --blanks 4 4 4 --sheet blank.pdf
 uv run hanzicards data/cards.json --list-labels
+uv run hanzicards data/cards.json --check               # validate the file
 ```
 
 | Option | What it does |
@@ -76,7 +77,11 @@ Put the JSON file first: `hanzicards cards.json --sheet`.
   gets only as many stroke boxes as it has strokes (never empty ones).
 - `{"blank": n}` is an empty card for `n` characters, printed with `--sheet`.
 - The old format (`translation` and `example.es` directly on the card) still loads, as Spanish.
-- Fixed card texts ("Translation", "Stroke order"...) exist for `es`, `en` and `fr`; add a language in `config.LABELS`.
+- Languages are never hard-coded: they are the ISO keys found under `lang`. In the web app only the cards that have the
+  chosen language are shown, and the PDF skips the ones without it.
+- Fixed card texts ("Translation", "Stroke order"...) are built in for `es`, `en`, `fr` and `de`. For any other
+  language add a top-level `"texts"` object to the JSON (missing keys fall back to English; `--check` warns):
+  `"texts": {"it": {"pinyin": "Pinyin", "pinyin_ipa": "Pinyin · IPA", "translation": "Traduzione", "example": "Esempio", "strokes": "Ordine dei tratti", "char": "carattere", "ordinals": ["1º", "2º", "3º"]}}`
 
 ## Web app
 
@@ -106,10 +111,12 @@ src/hanzicards/
   svg.py        SVG primitives (text, frame, glyph, boxes)
   back.py       back side          front.py   front side
   pdf.py        deck and A4 sheets web.py     deck.json export
+  check.py      --vocab and --check
   config.py     colors, sizes, fixed texts (also exported to the web app)
-data/cards.json example deck (Spanish + English)
+data/cards.json the deck (lessons 1, 6, 7, 8 and section 3; es, en, fr, pt, de, it)
 web/            the web app (index.html, js/app.js, js/card-svg.js, sw.js, manifest, icons, deck.json)
-scripts/        make_icons.py
+scripts/        make_icons.py, ipa.py
+.claude/        card-designer agent and /card command
 tests/          pytest (offline: stroke data is faked)
 ```
 
@@ -121,3 +128,28 @@ Design values live in `config.py` and reach the web app through `deck.json`. Onl
 ```
 uv run pytest
 ```
+
+## Card-design agent (Claude Code)
+
+`.claude/agents/card-designer.md` defines a Claude Code subagent that writes cards for you: give it a word and it
+adds a complete card to `data/cards.json` (characters, pinyin, IPA, labels, and a translation plus example in Spanish, English, French, Portuguese, German and Italian (and any other
+language the deck uses)). Its examples reuse the characters and words the deck already has and adapt to each language
+(for instance "yo hablo español" / "I speak English"). Use it from the repository:
+
+```
+claude                       # then: "add the word 'to buy'", or
+/card 买, 苹果, 水果          # the slash command from .claude/commands/card.md
+```
+
+It relies on three helpers you can also run yourself:
+
+```
+uv run hanzicards data/cards.json --vocab     # known cards and characters
+uv run hanzicards data/cards.json --check     # errors, and example characters that are not in the deck yet
+uv run --with dragonmapper python scripts/ipa.py "nǐ hǎo"   # IPA with third-tone sandhi
+```
+
+Languages are never hard-coded: they are the keys under `lang` in the JSON. Fixed card texts exist for es, en, fr,
+pt, de and it; any other language adds a top-level `"texts"` object to the file (missing keys fall back to English).
+The app's own texts (buttons, settings) are in es, en, fr, pt, de and it (`UI` in `web/js/app.js`; any other language falls back to the browser language, then English). The app lists the languages found in the deck and only shows the cards that have the selected language.
+Cards may have different sets of languages; `--check` only warns about the missing ones.

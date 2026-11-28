@@ -3,7 +3,6 @@ import io
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-import cairosvg
 from pypdf import PdfReader, PdfWriter
 
 from .config import A4_MM, CARD_MM, H, SHEET_COLS, SHEET_GAP_MM, SHEET_ROWS, W
@@ -13,10 +12,23 @@ Pair = tuple[str, str]          # (front body, back body) of one card
 
 
 def _to_pdf(svg: str) -> bytes:
+    import cairosvg
     return cairosvg.svg2pdf(bytestring=svg.encode("utf-8"))
 
 
+def _check_cairo() -> None:
+    """Fail with a readable message when the native cairo library is missing (imported lazily, so
+    --list-labels and --web work without it)."""
+    try:
+        import cairosvg  # noqa: F401
+    except OSError:
+        raise SystemExit("The cairo library is not installed, so PDFs cannot be built.\n"
+                         "macOS: brew install cairo && export DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib\n"
+                         "Linux (Debian/Ubuntu): sudo apt install libcairo2") from None
+
+
 def _write(svgs: list[str], path: Path) -> None:
+    _check_cairo()
     writer = PdfWriter()
     with ProcessPoolExecutor() as pool:
         for pdf in pool.map(_to_pdf, svgs):

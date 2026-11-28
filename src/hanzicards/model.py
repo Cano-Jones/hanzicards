@@ -80,6 +80,12 @@ def load_cards(path: Path) -> tuple[list[Card], str]:
     return [Card.from_json(r) for r in raws], default
 
 
+def load_texts(path: Path) -> dict:
+    """Optional fixed card texts per language declared in the JSON file ("texts")."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    return data.get("texts", {}) if isinstance(data, dict) else {}
+
+
 def select(cards, any_of=(), all_of=(), none_of=()) -> list[Card]:
     """Filter by label: at least one of `any_of`, every one of `all_of`, none of `none_of`.
     Blank cards always pass."""

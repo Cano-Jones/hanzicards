@@ -5,9 +5,10 @@ import sys
 from pathlib import Path
 
 from .back import render_back
-from .config import DEFAULT_FONT, DEFAULT_LANG, LABELS
+from .check import check, vocab_lines
+from .config import DEFAULT_FONT, DEFAULT_LANG, has_texts
 from .front import render_front
-from .model import Card, load_cards, select
+from .model import Card, load_cards, load_texts, select
 from .pdf import write_deck, write_sheets
 from .strokes import load_strokes
 from .web import write_deck_json
@@ -34,6 +35,8 @@ def parse_args(argv=None) -> argparse.Namespace:
     sel.add_argument("--labels-all", nargs="+", metavar="LABEL", default=(), help="cards with ALL of these labels")
     sel.add_argument("--exclude-labels", nargs="+", metavar="LABEL", default=(), help="drop cards with any of these")
     sel.add_argument("--list-labels", action="store_true", help="show the labels and languages in the file, then exit")
+    sel.add_argument("--vocab", action="store_true", help="list the cards (word | pinyin | translation | labels) and the known characters, then exit")
+    sel.add_argument("--check", action="store_true", help="validate the file (and warn about example sentences with characters not in the deck), then exit")
     sel.add_argument("--random", action="store_true", help="shuffle the cards (front/back pairs stay together)")
     sel.add_argument("--seed", type=int, help="seed for --random, to repeat an order")
 
@@ -58,15 +61,23 @@ def list_labels(cards: list[Card]) -> None:
         for label in card.labels:
             counts[label] = counts.get(label, 0) + 1
     langs = sorted({code for c in cards for code in c.lang})
-    print(f"{len(cards)} cards; languages: {', '.join(langs)}")
+    counts_by_lang = ", ".join(f"{code} ({sum(code in c.lang for c in cards)})" for code in langs)
+    print(f"{len(cards)} cards; languages: {counts_by_lang}")
     print("labels: " + (", ".join(f"#{k} ({v})" for k, v in sorted(counts.items())) or "(none)"))
 
 
 def main(argv=None) -> None:
     args = parse_args(argv)
     cards, default_lang = ([], DEFAULT_LANG) if args.only_blanks else load_cards(args.input)
+    texts = {} if args.only_blanks else load_texts(args.input)
     if args.list_labels:
         return list_labels(cards)
+    if args.vocab:
+        return print("\n".join(vocab_lines(cards, args.lang or default_lang)))
+    if args.check:
+        errors, warnings = check(cards, texts=texts)
+        print("\n".join([f"error: {m}" for m in errors] + [f"warning: {m}" for m in warnings]) or "all good")
+        raise SystemExit(1 if errors else 0)
 
     cards = select(cards, args.labels, args.labels_all, args.exclude_labels)
     lang = args.lang or default_lang
@@ -75,19 +86,19 @@ def main(argv=None) -> None:
     blanks += [Card.empty(n) for n, count in zip((1, 2, 3), args.blanks or ()) for _ in range(count)]
 
     if args.web:    # every language goes to the web app, whichever --lang is chosen
-        print(f"web: {write_deck_json(filled, args.web, lang)}")
+        print(f"web: {write_deck_json(filled, args.web, lang, texts)}")
 
     for card in [c for c in filled if lang not in c.lang]:
         print(f"[!] {card.id}: no '{lang}' translation, skipped", file=sys.stderr)
     filled = [c for c in filled if lang in c.lang]
-    if lang not in LABELS:
-        print(f"[!] no fixed texts for '{lang}' in config.LABELS, using '{DEFAULT_LANG}'", file=sys.stderr)
+    if not has_texts(lang, texts):
+        print(f"[!] no fixed texts for '{lang}': add a \"texts\" entry to the JSON file, using English", file=sys.stderr)
     if args.random:
         random.Random(args.seed).shuffle(filled)
 
     def pair(card: Card):
         strokes = {} if card.blank else {c: load_strokes(c) for c in card.unique}
-        return render_front(card, strokes), render_back(card, lang, strokes)
+        return render_front(card, strokes), render_back(card, lang, strokes, texts)
 
     pairs = [pair(c) for c in filled]
     if args.deck and pairs:

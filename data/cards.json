@@ -1,110 +1,61 @@
 {
- "default_lang": "en",
+ "default_lang": "es",
  "cards": [
-  {
-   "chars": "我",
-   "pinyin": "wǒ",
-   "ipa": "wɔ˧˩˧",
-   "labels": [
-    "pronouns",
-    "hsk1"
-   ],
-   "lang": {
-    "es": {
-     "translation": "yo",
-     "example": {
-      "zh": "{我}是西班牙人。",
-      "pinyin": "{Wǒ} shì Xībānyá rén.",
-      "text": "{Yo} soy español."
-     }
-    },
-    "en": {
-     "translation": "I; me",
-     "example": {
-      "zh": "{我}是西班牙人。",
-      "pinyin": "{Wǒ} shì Xībānyá rén.",
-      "text": "{I} am Spanish."
-     }
-    }
-   }
-  },
   {
    "chars": "你",
    "pinyin": "nǐ",
    "ipa": "ni˧˩˧",
    "labels": [
-    "pronouns",
-    "hsk1"
+    "lesson1",
+    "pronouns"
    ],
    "lang": {
     "es": {
-     "translation": "tú; te",
+     "translation": "tú",
      "example": {
-      "zh": "{你}叫什么名字？",
-      "pinyin": "{Nǐ} jiào shénme míngzi?",
-      "text": "¿Cómo {te} llamas?"
+      "zh": "{你}叫马丁。",
+      "pinyin": "{Nǐ} jiào Mǎdīng.",
+      "text": "{Tú} te llamas Martín."
      }
     },
     "en": {
      "translation": "you",
      "example": {
-      "zh": "{你}叫什么名字？",
-      "pinyin": "{Nǐ} jiào shénme míngzi?",
-      "text": "What is {your} name?"
-     }
-    }
-   }
-  },
-  {
-   "chars": "水",
-   "pinyin": "shuǐ",
-   "ipa": "ʂweɪ˧˩˧",
-   "labels": [
-    "nouns",
-    "hsk1"
-   ],
-   "lang": {
-    "es": {
-     "translation": "agua",
-     "example": {
-      "zh": "我想喝{水}。",
-      "pinyin": "Wǒ xiǎng hē {shuǐ}.",
-      "text": "Quiero beber {agua}."
+      "zh": "{你}叫马丁。",
+      "pinyin": "{Nǐ} jiào Mǎdīng.",
+      "text": "{You} are called Martin."
      }
     },
-    "en": {
-     "translation": "water",
+    "fr": {
+     "translation": "tu",
      "example": {
-      "zh": "我想喝{水}。",
-      "pinyin": "Wǒ xiǎng hē {shuǐ}.",
-      "text": "I want to drink {water}."
-     }
-    }
-   }
-  },
-  {
-   "chars": "大",
-   "pinyin": "dà",
-   "ipa": "ta˥˩",
-   "labels": [
-    "adjectives",
-    "hsk1"
-   ],
-   "lang": {
-    "es": {
-     "translation": "grande",
-     "example": {
-      "zh": "这个房子很{大}。",
-      "pinyin": "Zhège fángzi hěn {dà}.",
-      "text": "Esta casa es muy {grande}."
+      "zh": "{你}叫马丁。",
+      "pinyin": "{Nǐ} jiào Mǎdīng.",
+      "text": "{Tu} t'appelles Martin."
      }
     },
-    "en": {
-     "translation": "big",
+    "pt": {
+     "translation": "você",
      "example": {
-      "zh": "这个房子很{大}。",
-      "pinyin": "Zhège fángzi hěn {dà}.",
-      "text": "This house is very {big}."
+      "zh": "{你}叫马丁。",
+      "pinyin": "{Nǐ} jiào Mǎdīng.",
+      "text": "{Você} se chama Martin."
+     }
+    },
+    "de": {
+     "translation": "du",
+     "example": {
+      "zh": "{你}叫马丁。",
+      "pinyin": "{Nǐ} jiào Mǎdīng.",
+      "text": "{Du} heißt Martin."
+     }
+    },
+    "it": {
+     "translation": "tu",
+     "example": {
+      "zh": "{你}叫马丁。",
+      "pinyin": "{Nǐ} jiào Mǎdīng.",
+      "text": "{Tu} ti chiami Martino."
      }
     }
    }
@@ -114,271 +65,56 @@
    "pinyin": "hǎo",
    "ipa": "xɑʊ˧˩˧",
    "labels": [
-    "adjectives",
-    "hsk1"
+    "lesson1",
+    "adjectives"
    ],
    "lang": {
     "es": {
-     "translation": "bueno; bien",
+     "translation": "bueno",
      "example": {
-      "zh": "这本书很{好}。",
-      "pinyin": "Zhè běn shū hěn {hǎo}.",
-      "text": "Este libro es muy {bueno}."
+      "zh": "马丁是{好}人。",
+      "pinyin": "Mǎdīng shì {hǎo} rén.",
+      "text": "Martín es una {buena} persona."
      }
     },
     "en": {
-     "translation": "good; well",
+     "translation": "good",
      "example": {
-      "zh": "这本书很{好}。",
-      "pinyin": "Zhè běn shū hěn {hǎo}.",
-      "text": "This book is very {good}."
-     }
-    }
-   }
-  },
-  {
-   "chars": "爱",
-   "pinyin": "ài",
-   "ipa": "aɪ˥˩",
-   "labels": [
-    "verbs",
-    "hsk2"
-   ],
-   "lang": {
-    "es": {
-     "translation": "amar; querer",
-     "example": {
-      "zh": "我{爱}我的家人。",
-      "pinyin": "Wǒ {ài} wǒ de jiārén.",
-      "text": "{Amo} a mi familia."
+      "zh": "马丁是{好}人。",
+      "pinyin": "Mǎdīng shì {hǎo} rén.",
+      "text": "Martin is a {good} person."
      }
     },
-    "en": {
-     "translation": "to love",
+    "fr": {
+     "translation": "bon",
      "example": {
-      "zh": "我{爱}我的家人。",
-      "pinyin": "Wǒ {ài} wǒ de jiārén.",
-      "text": "I {love} my family."
-     }
-    }
-   }
-  },
-  {
-   "chars": "学",
-   "pinyin": "xué",
-   "ipa": "ɕɥœ˧˥",
-   "labels": [
-    "verbs",
-    "hsk1"
-   ],
-   "lang": {
-    "es": {
-     "translation": "estudiar; aprender",
-     "example": {
-      "zh": "我在{学}中文。",
-      "pinyin": "Wǒ zài {xué} Zhōngwén.",
-      "text": "Estoy {estudiando} chino."
+      "zh": "马丁是{好}人。",
+      "pinyin": "Mǎdīng shì {hǎo} rén.",
+      "text": "Martin est une {bonne} personne."
      }
     },
-    "en": {
-     "translation": "to study; to learn",
+    "pt": {
+     "translation": "bom",
      "example": {
-      "zh": "我在{学}中文。",
-      "pinyin": "Wǒ zài {xué} Zhōngwén.",
-      "text": "I am {studying} Chinese."
-     }
-    }
-   }
-  },
-  {
-   "chars": "火",
-   "pinyin": "huǒ",
-   "ipa": "xwɔ˧˩˧",
-   "labels": [
-    "nouns",
-    "hsk2"
-   ],
-   "lang": {
-    "es": {
-     "translation": "fuego",
-     "example": {
-      "zh": "小心{火}！",
-      "pinyin": "Xiǎoxīn {huǒ}!",
-      "text": "¡Cuidado con el {fuego}!"
+      "zh": "马丁是{好}人。",
+      "pinyin": "Mǎdīng shì {hǎo} rén.",
+      "text": "Martin é uma {boa} pessoa."
      }
     },
-    "en": {
-     "translation": "fire",
+    "de": {
+     "translation": "gut",
      "example": {
-      "zh": "小心{火}！",
-      "pinyin": "Xiǎoxīn {huǒ}!",
-      "text": "Careful with the {fire}!"
-     }
-    }
-   }
-  },
-  {
-   "chars": "山",
-   "pinyin": "shān",
-   "ipa": "ʂan˥",
-   "labels": [
-    "nouns",
-    "nature",
-    "hsk2"
-   ],
-   "lang": {
-    "es": {
-     "translation": "montaña",
-     "example": {
-      "zh": "那座{山}很高。",
-      "pinyin": "Nà zuò {shān} hěn gāo.",
-      "text": "Esa {montaña} es muy alta."
+      "zh": "马丁是{好}人。",
+      "pinyin": "Mǎdīng shì {hǎo} rén.",
+      "text": "Martin ist ein {guter} Mensch."
      }
     },
-    "en": {
-     "translation": "mountain",
+    "it": {
+     "translation": "buono",
      "example": {
-      "zh": "那座{山}很高。",
-      "pinyin": "Nà zuò {shān} hěn gāo.",
-      "text": "That {mountain} is very tall."
-     }
-    }
-   }
-  },
-  {
-   "chars": "妈妈",
-   "pinyin": "māma",
-   "ipa": "ma˥ ma",
-   "labels": [
-    "family",
-    "nouns",
-    "hsk1"
-   ],
-   "lang": {
-    "es": {
-     "translation": "mamá",
-     "example": {
-      "zh": "我{妈妈}很忙。",
-      "pinyin": "Wǒ {māma} hěn máng.",
-      "text": "Mi {mamá} está muy ocupada."
-     }
-    },
-    "en": {
-     "translation": "mom",
-     "example": {
-      "zh": "我{妈妈}很忙。",
-      "pinyin": "Wǒ {māma} hěn máng.",
-      "text": "My {mom} is very busy."
-     }
-    }
-   }
-  },
-  {
-   "chars": "老师",
-   "pinyin": "lǎoshī",
-   "ipa": "lɑʊ˧˩˧ ʂɨ˥",
-   "labels": [
-    "people",
-    "nouns",
-    "hsk1"
-   ],
-   "lang": {
-    "es": {
-     "translation": "profesor/a",
-     "example": {
-      "zh": "我的{老师}很好。",
-      "pinyin": "Wǒ de {lǎoshī} hěn hǎo.",
-      "text": "Mi {profesora} es muy buena."
-     }
-    },
-    "en": {
-     "translation": "teacher",
-     "example": {
-      "zh": "我的{老师}很好。",
-      "pinyin": "Wǒ de {lǎoshī} hěn hǎo.",
-      "text": "My {teacher} is very good."
-     }
-    }
-   }
-  },
-  {
-   "chars": "朋友",
-   "pinyin": "péngyou",
-   "ipa": "pʰɤŋ˧˥ joʊ",
-   "labels": [
-    "people",
-    "nouns",
-    "hsk1"
-   ],
-   "lang": {
-    "es": {
-     "translation": "amigo/a",
-     "example": {
-      "zh": "他是我的{朋友}。",
-      "pinyin": "Tā shì wǒ de {péngyou}.",
-      "text": "Él es mi {amigo}."
-     }
-    },
-    "en": {
-     "translation": "friend",
-     "example": {
-      "zh": "他是我的{朋友}。",
-      "pinyin": "Tā shì wǒ de {péngyou}.",
-      "text": "He is my {friend}."
-     }
-    }
-   }
-  },
-  {
-   "chars": "学习",
-   "pinyin": "xuéxí",
-   "ipa": "ɕɥœ˧˥ ɕi˧˥",
-   "labels": [
-    "verbs",
-    "hsk1"
-   ],
-   "lang": {
-    "es": {
-     "translation": "estudiar",
-     "example": {
-      "zh": "我每天{学习}中文。",
-      "pinyin": "Wǒ měitiān {xuéxí} Zhōngwén.",
-      "text": "{Estudio} chino todos los días."
-     }
-    },
-    "en": {
-     "translation": "to study",
-     "example": {
-      "zh": "我每天{学习}中文。",
-      "pinyin": "Wǒ měitiān {xuéxí} Zhōngwén.",
-      "text": "I {study} Chinese every day."
-     }
-    }
-   }
-  },
-  {
-   "chars": "谢谢",
-   "pinyin": "xièxie",
-   "ipa": "ɕjɛ˥˩ ɕjɛ",
-   "labels": [
-    "phrases",
-    "hsk1"
-   ],
-   "lang": {
-    "es": {
-     "translation": "gracias",
-     "example": {
-      "zh": "{谢谢}你的帮助。",
-      "pinyin": "{Xièxie} nǐ de bāngzhù.",
-      "text": "{Gracias} por tu ayuda."
-     }
-    },
-    "en": {
-     "translation": "thank you",
-     "example": {
-      "zh": "{谢谢}你的帮助。",
-      "pinyin": "{Xièxie} nǐ de bāngzhù.",
-      "text": "{Thank you} for your help."
+      "zh": "马丁是{好}人。",
+      "pinyin": "Mǎdīng shì {hǎo} rén.",
+      "text": "Martino è una {buona} persona."
      }
     }
    }
@@ -388,24 +124,1715 @@
    "pinyin": "nǐ hǎo",
    "ipa": "ni˧˥ xɑʊ˧˩˧",
    "labels": [
-    "phrases",
-    "hsk1"
+    "lesson1",
+    "phrases"
    ],
    "lang": {
     "es": {
      "translation": "hola",
      "example": {
-      "zh": "{你好}，很高兴认识你。",
-      "pinyin": "{Nǐ hǎo}, hěn gāoxìng rènshi nǐ.",
-      "text": "{Hola}, encantado de conocerte."
+      "zh": "{你好}，马丁。",
+      "pinyin": "{Nǐ hǎo}, Mǎdīng.",
+      "text": "{Hola}, Martín."
      }
     },
     "en": {
      "translation": "hello",
      "example": {
-      "zh": "{你好}，很高兴认识你。",
-      "pinyin": "{Nǐ hǎo}, hěn gāoxìng rènshi nǐ.",
-      "text": "{Hello}, nice to meet you."
+      "zh": "{你好}，马丁。",
+      "pinyin": "{Nǐ hǎo}, Mǎdīng.",
+      "text": "{Hello}, Martin."
+     }
+    },
+    "fr": {
+     "translation": "bonjour",
+     "example": {
+      "zh": "{你好}，马丁。",
+      "pinyin": "{Nǐ hǎo}, Mǎdīng.",
+      "text": "{Bonjour}, Martin."
+     }
+    },
+    "pt": {
+     "translation": "olá",
+     "example": {
+      "zh": "{你好}，马丁。",
+      "pinyin": "{Nǐ hǎo}, Mǎdīng.",
+      "text": "{Olá}, Martin."
+     }
+    },
+    "de": {
+     "translation": "hallo",
+     "example": {
+      "zh": "{你好}，马丁。",
+      "pinyin": "{Nǐ hǎo}, Mǎdīng.",
+      "text": "{Hallo}, Martin."
+     }
+    },
+    "it": {
+     "translation": "ciao",
+     "example": {
+      "zh": "{你好}，马丁。",
+      "pinyin": "{Nǐ hǎo}, Mǎdīng.",
+      "text": "{Ciao}, Martino."
+     }
+    }
+   }
+  },
+  {
+   "chars": "是",
+   "pinyin": "shì",
+   "ipa": "ʂɨ˥˩",
+   "labels": [
+    "lesson1",
+    "verbs"
+   ],
+   "lang": {
+    "es": {
+     "translation": "ser",
+     "example": {
+      "zh": "你{是}马丁。",
+      "pinyin": "Nǐ {shì} Mǎdīng.",
+      "text": "Tú {eres} Martín."
+     }
+    },
+    "en": {
+     "translation": "to be",
+     "example": {
+      "zh": "你{是}马丁。",
+      "pinyin": "Nǐ {shì} Mǎdīng.",
+      "text": "You {are} Martin."
+     }
+    },
+    "fr": {
+     "translation": "être",
+     "example": {
+      "zh": "你{是}马丁。",
+      "pinyin": "Nǐ {shì} Mǎdīng.",
+      "text": "Tu {es} Martin."
+     }
+    },
+    "pt": {
+     "translation": "ser",
+     "example": {
+      "zh": "你{是}马丁。",
+      "pinyin": "Nǐ {shì} Mǎdīng.",
+      "text": "Você {é} Martin."
+     }
+    },
+    "de": {
+     "translation": "sein",
+     "example": {
+      "zh": "你{是}马丁。",
+      "pinyin": "Nǐ {shì} Mǎdīng.",
+      "text": "Du {bist} Martin."
+     }
+    },
+    "it": {
+     "translation": "essere",
+     "example": {
+      "zh": "你{是}马丁。",
+      "pinyin": "Nǐ {shì} Mǎdīng.",
+      "text": "Tu {sei} Martino."
+     }
+    }
+   }
+  },
+  {
+   "chars": "哪",
+   "pinyin": "nǎ",
+   "ipa": "na˧˩˧",
+   "labels": [
+    "lesson1",
+    "lesson7",
+    "questions"
+   ],
+   "lang": {
+    "es": {
+     "translation": "cuál",
+     "example": {
+      "zh": "你是{哪}国人？",
+      "pinyin": "Nǐ shì {nǎ} guó rén?",
+      "text": "¿De {qué} país eres?"
+     }
+    },
+    "en": {
+     "translation": "which",
+     "example": {
+      "zh": "你是{哪}国人？",
+      "pinyin": "Nǐ shì {nǎ} guó rén?",
+      "text": "{Which} country are you from?"
+     }
+    },
+    "fr": {
+     "translation": "quel",
+     "example": {
+      "zh": "你是{哪}国人？",
+      "pinyin": "Nǐ shì {nǎ} guó rén?",
+      "text": "Tu viens de {quel} pays ?"
+     }
+    },
+    "pt": {
+     "translation": "qual",
+     "example": {
+      "zh": "你是{哪}国人？",
+      "pinyin": "Nǐ shì {nǎ} guó rén?",
+      "text": "De {qual} país você é?"
+     }
+    },
+    "de": {
+     "translation": "welcher",
+     "example": {
+      "zh": "你是{哪}国人？",
+      "pinyin": "Nǐ shì {nǎ} guó rén?",
+      "text": "Aus {welchem} Land kommst du?"
+     }
+    },
+    "it": {
+     "translation": "quale",
+     "example": {
+      "zh": "你是{哪}国人？",
+      "pinyin": "Nǐ shì {nǎ} guó rén?",
+      "text": "Di {quale} paese sei?"
+     }
+    }
+   }
+  },
+  {
+   "chars": "国",
+   "pinyin": "guó",
+   "ipa": "kwɔ˧˥",
+   "labels": [
+    "lesson1",
+    "lesson7",
+    "nouns"
+   ],
+   "lang": {
+    "es": {
+     "translation": "país",
+     "example": {
+      "zh": "你是哪{国}人？",
+      "pinyin": "Nǐ shì nǎ {guó} rén?",
+      "text": "¿De qué {país} eres?"
+     }
+    },
+    "en": {
+     "translation": "country",
+     "example": {
+      "zh": "你是哪{国}人？",
+      "pinyin": "Nǐ shì nǎ {guó} rén?",
+      "text": "Which {country} are you from?"
+     }
+    },
+    "fr": {
+     "translation": "pays",
+     "example": {
+      "zh": "你是哪{国}人？",
+      "pinyin": "Nǐ shì nǎ {guó} rén?",
+      "text": "Tu viens de quel {pays} ?"
+     }
+    },
+    "pt": {
+     "translation": "país",
+     "example": {
+      "zh": "你是哪{国}人？",
+      "pinyin": "Nǐ shì nǎ {guó} rén?",
+      "text": "De qual {país} você é?"
+     }
+    },
+    "de": {
+     "translation": "Land",
+     "example": {
+      "zh": "你是哪{国}人？",
+      "pinyin": "Nǐ shì nǎ {guó} rén?",
+      "text": "Aus welchem {Land} kommst du?"
+     }
+    },
+    "it": {
+     "translation": "paese",
+     "example": {
+      "zh": "你是哪{国}人？",
+      "pinyin": "Nǐ shì nǎ {guó} rén?",
+      "text": "Di quale {paese} sei?"
+     }
+    }
+   }
+  },
+  {
+   "chars": "人",
+   "pinyin": "rén",
+   "ipa": "ʐən˧˥",
+   "labels": [
+    "lesson1",
+    "lesson7",
+    "nouns",
+    "people"
+   ],
+   "lang": {
+    "es": {
+     "translation": "persona",
+     "example": {
+      "zh": "你是西班牙{人}。",
+      "pinyin": "Nǐ shì Xībānyá {rén}.",
+      "text": "Tú eres {español/a}."
+     }
+    },
+    "en": {
+     "translation": "person",
+     "example": {
+      "zh": "你是西班牙{人}。",
+      "pinyin": "Nǐ shì Xībānyá {rén}.",
+      "text": "You are {Spanish}."
+     }
+    },
+    "fr": {
+     "translation": "personne",
+     "example": {
+      "zh": "你是西班牙{人}。",
+      "pinyin": "Nǐ shì Xībānyá {rén}.",
+      "text": "Tu es {espagnol(e)}."
+     }
+    },
+    "pt": {
+     "translation": "pessoa",
+     "example": {
+      "zh": "你是西班牙{人}。",
+      "pinyin": "Nǐ shì Xībānyá {rén}.",
+      "text": "Você é {espanhol/a}."
+     }
+    },
+    "de": {
+     "translation": "Mensch",
+     "example": {
+      "zh": "你是西班牙{人}。",
+      "pinyin": "Nǐ shì Xībānyá {rén}.",
+      "text": "Du bist {Spanier(in)}."
+     }
+    },
+    "it": {
+     "translation": "persona",
+     "example": {
+      "zh": "你是西班牙{人}。",
+      "pinyin": "Nǐ shì Xībānyá {rén}.",
+      "text": "Tu sei {spagnolo/a}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "叫",
+   "pinyin": "jiào",
+   "ipa": "tɕjɑʊ˥˩",
+   "labels": [
+    "lesson1",
+    "verbs"
+   ],
+   "lang": {
+    "es": {
+     "translation": "llamarse",
+     "example": {
+      "zh": "你{叫}什么名字？",
+      "pinyin": "Nǐ {jiào} shénme míngzi?",
+      "text": "¿Cómo te {llamas}?"
+     }
+    },
+    "en": {
+     "translation": "to be called",
+     "example": {
+      "zh": "你{叫}什么名字？",
+      "pinyin": "Nǐ {jiào} shénme míngzi?",
+      "text": "What are you {called}?"
+     }
+    },
+    "fr": {
+     "translation": "s'appeler",
+     "example": {
+      "zh": "你{叫}什么名字？",
+      "pinyin": "Nǐ {jiào} shénme míngzi?",
+      "text": "Comment tu t'{appelles} ?"
+     }
+    },
+    "pt": {
+     "translation": "chamar-se",
+     "example": {
+      "zh": "你{叫}什么名字？",
+      "pinyin": "Nǐ {jiào} shénme míngzi?",
+      "text": "Como você se {chama}?"
+     }
+    },
+    "de": {
+     "translation": "heißen",
+     "example": {
+      "zh": "你{叫}什么名字？",
+      "pinyin": "Nǐ {jiào} shénme míngzi?",
+      "text": "Wie {heißt} du?"
+     }
+    },
+    "it": {
+     "translation": "chiamarsi",
+     "example": {
+      "zh": "你{叫}什么名字？",
+      "pinyin": "Nǐ {jiào} shénme míngzi?",
+      "text": "Come ti {chiami}?"
+     }
+    }
+   }
+  },
+  {
+   "chars": "什么",
+   "pinyin": "shénme",
+   "ipa": "ʂən˧˥ mɤ",
+   "labels": [
+    "lesson1",
+    "questions",
+    "pronouns"
+   ],
+   "lang": {
+    "es": {
+     "translation": "qué",
+     "example": {
+      "zh": "你是{什么}人？",
+      "pinyin": "Nǐ shì {shénme} rén?",
+      "text": "¿{Qué} clase de persona eres?"
+     }
+    },
+    "en": {
+     "translation": "what",
+     "example": {
+      "zh": "你是{什么}人？",
+      "pinyin": "Nǐ shì {shénme} rén?",
+      "text": "{What} kind of person are you?"
+     }
+    },
+    "fr": {
+     "translation": "que; quoi",
+     "example": {
+      "zh": "你是{什么}人？",
+      "pinyin": "Nǐ shì {shénme} rén?",
+      "text": "{Quel} genre de personne es-tu ?"
+     }
+    },
+    "pt": {
+     "translation": "o que",
+     "example": {
+      "zh": "你是{什么}人？",
+      "pinyin": "Nǐ shì {shénme} rén?",
+      "text": "{Que} tipo de pessoa você é?"
+     }
+    },
+    "de": {
+     "translation": "was",
+     "example": {
+      "zh": "你是{什么}人？",
+      "pinyin": "Nǐ shì {shénme} rén?",
+      "text": "{Was} für ein Mensch bist du?"
+     }
+    },
+    "it": {
+     "translation": "che cosa",
+     "example": {
+      "zh": "你是{什么}人？",
+      "pinyin": "Nǐ shì {shénme} rén?",
+      "text": "{Che} tipo di persona sei?"
+     }
+    }
+   }
+  },
+  {
+   "chars": "名字",
+   "pinyin": "míngzi",
+   "ipa": "miŋ˧˥ tsɯ",
+   "labels": [
+    "lesson1",
+    "nouns"
+   ],
+   "lang": {
+    "es": {
+     "translation": "nombre",
+     "example": {
+      "zh": "你叫什么{名字}？",
+      "pinyin": "Nǐ jiào shénme {míngzi}?",
+      "text": "¿Cuál es tu {nombre}?"
+     }
+    },
+    "en": {
+     "translation": "name",
+     "example": {
+      "zh": "你叫什么{名字}？",
+      "pinyin": "Nǐ jiào shénme {míngzi}?",
+      "text": "What's your {name}?"
+     }
+    },
+    "fr": {
+     "translation": "nom",
+     "example": {
+      "zh": "你叫什么{名字}？",
+      "pinyin": "Nǐ jiào shénme {míngzi}?",
+      "text": "Quel est ton {nom} ?"
+     }
+    },
+    "pt": {
+     "translation": "nome",
+     "example": {
+      "zh": "你叫什么{名字}？",
+      "pinyin": "Nǐ jiào shénme {míngzi}?",
+      "text": "Qual é o seu {nome}?"
+     }
+    },
+    "de": {
+     "translation": "Name",
+     "example": {
+      "zh": "你叫什么{名字}？",
+      "pinyin": "Nǐ jiào shénme {míngzi}?",
+      "text": "Wie ist dein {Name}?"
+     }
+    },
+    "it": {
+     "translation": "nome",
+     "example": {
+      "zh": "你叫什么{名字}？",
+      "pinyin": "Nǐ jiào shénme {míngzi}?",
+      "text": "Qual è il tuo {nome}?"
+     }
+    }
+   }
+  },
+  {
+   "chars": "谢谢",
+   "pinyin": "xièxie",
+   "ipa": "ɕjɛ˥˩ ɕjɛ",
+   "labels": [
+    "lesson1",
+    "phrases"
+   ],
+   "lang": {
+    "es": {
+     "translation": "gracias",
+     "example": {
+      "zh": "{谢谢}你，马丁。",
+      "pinyin": "{Xièxie} nǐ, Mǎdīng.",
+      "text": "{Gracias}, Martín."
+     }
+    },
+    "en": {
+     "translation": "thank you",
+     "example": {
+      "zh": "{谢谢}你，马丁。",
+      "pinyin": "{Xièxie} nǐ, Mǎdīng.",
+      "text": "{Thank you}, Martin."
+     }
+    },
+    "fr": {
+     "translation": "merci",
+     "example": {
+      "zh": "{谢谢}你，马丁。",
+      "pinyin": "{Xièxie} nǐ, Mǎdīng.",
+      "text": "{Merci}, Martin."
+     }
+    },
+    "pt": {
+     "translation": "obrigado",
+     "example": {
+      "zh": "{谢谢}你，马丁。",
+      "pinyin": "{Xièxie} nǐ, Mǎdīng.",
+      "text": "{Obrigado}, Martin."
+     }
+    },
+    "de": {
+     "translation": "danke",
+     "example": {
+      "zh": "{谢谢}你，马丁。",
+      "pinyin": "{Xièxie} nǐ, Mǎdīng.",
+      "text": "{Danke}, Martin."
+     }
+    },
+    "it": {
+     "translation": "grazie",
+     "example": {
+      "zh": "{谢谢}你，马丁。",
+      "pinyin": "{Xièxie} nǐ, Mǎdīng.",
+      "text": "{Grazie}, Martino."
+     }
+    }
+   }
+  },
+  {
+   "chars": "西班牙",
+   "pinyin": "Xībānyá",
+   "ipa": "ɕi˥ pan˥ ja˧˥",
+   "labels": [
+    "lesson1",
+    "countries",
+    "nouns"
+   ],
+   "lang": {
+    "es": {
+     "translation": "España",
+     "example": {
+      "zh": "马丁是{西班牙}人。",
+      "pinyin": "Mǎdīng shì {Xībānyá} rén.",
+      "text": "Martín es {español}."
+     }
+    },
+    "en": {
+     "translation": "Spain",
+     "example": {
+      "zh": "马丁是{西班牙}人。",
+      "pinyin": "Mǎdīng shì {Xībānyá} rén.",
+      "text": "Martin is {Spanish}."
+     }
+    },
+    "fr": {
+     "translation": "Espagne",
+     "example": {
+      "zh": "马丁是{西班牙}人。",
+      "pinyin": "Mǎdīng shì {Xībānyá} rén.",
+      "text": "Martin est {espagnol}."
+     }
+    },
+    "pt": {
+     "translation": "Espanha",
+     "example": {
+      "zh": "马丁是{西班牙}人。",
+      "pinyin": "Mǎdīng shì {Xībānyá} rén.",
+      "text": "Martin é {espanhol}."
+     }
+    },
+    "de": {
+     "translation": "Spanien",
+     "example": {
+      "zh": "马丁是{西班牙}人。",
+      "pinyin": "Mǎdīng shì {Xībānyá} rén.",
+      "text": "Martin ist {Spanier}."
+     }
+    },
+    "it": {
+     "translation": "Spagna",
+     "example": {
+      "zh": "马丁是{西班牙}人。",
+      "pinyin": "Mǎdīng shì {Xībānyá} rén.",
+      "text": "Martino è {spagnolo}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "马丁",
+   "pinyin": "Mǎdīng",
+   "ipa": "ma˧˩˧ tiŋ˥",
+   "labels": [
+    "lesson1",
+    "names"
+   ],
+   "lang": {
+    "es": {
+     "translation": "Martín",
+     "example": {
+      "zh": "{马丁}是好人。",
+      "pinyin": "{Mǎdīng} shì hǎo rén.",
+      "text": "{Martín} es una buena persona."
+     }
+    },
+    "en": {
+     "translation": "Martin",
+     "example": {
+      "zh": "{马丁}是好人。",
+      "pinyin": "{Mǎdīng} shì hǎo rén.",
+      "text": "{Martin} is a good person."
+     }
+    },
+    "fr": {
+     "translation": "Martin",
+     "example": {
+      "zh": "{马丁}是好人。",
+      "pinyin": "{Mǎdīng} shì hǎo rén.",
+      "text": "{Martin} est une bonne personne."
+     }
+    },
+    "pt": {
+     "translation": "Martin",
+     "example": {
+      "zh": "{马丁}是好人。",
+      "pinyin": "{Mǎdīng} shì hǎo rén.",
+      "text": "{Martin} é uma boa pessoa."
+     }
+    },
+    "de": {
+     "translation": "Martin",
+     "example": {
+      "zh": "{马丁}是好人。",
+      "pinyin": "{Mǎdīng} shì hǎo rén.",
+      "text": "{Martin} ist ein guter Mensch."
+     }
+    },
+    "it": {
+     "translation": "Martino",
+     "example": {
+      "zh": "{马丁}是好人。",
+      "pinyin": "{Mǎdīng} shì hǎo rén.",
+      "text": "{Martino} è una buona persona."
+     }
+    }
+   }
+  },
+  {
+   "chars": "零",
+   "pinyin": "líng",
+   "ipa": "liŋ˧˥",
+   "labels": [
+    "section3",
+    "numbers"
+   ],
+   "lang": {
+    "es": {
+     "translation": "cero",
+     "example": {
+      "zh": "{零}加一是一。",
+      "pinyin": "{Líng} jiā yī shì yī.",
+      "text": "{Cero} más uno son uno."
+     }
+    },
+    "en": {
+     "translation": "zero",
+     "example": {
+      "zh": "{零}加一是一。",
+      "pinyin": "{Líng} jiā yī shì yī.",
+      "text": "{Zero} plus one is one."
+     }
+    },
+    "fr": {
+     "translation": "zéro",
+     "example": {
+      "zh": "{零}加一是一。",
+      "pinyin": "{Líng} jiā yī shì yī.",
+      "text": "{Zéro} plus un égale un."
+     }
+    },
+    "pt": {
+     "translation": "zero",
+     "example": {
+      "zh": "{零}加一是一。",
+      "pinyin": "{Líng} jiā yī shì yī.",
+      "text": "{Zero} mais um é um."
+     }
+    },
+    "de": {
+     "translation": "null",
+     "example": {
+      "zh": "{零}加一是一。",
+      "pinyin": "{Líng} jiā yī shì yī.",
+      "text": "{Null} plus eins ist eins."
+     }
+    },
+    "it": {
+     "translation": "zero",
+     "example": {
+      "zh": "{零}加一是一。",
+      "pinyin": "{Líng} jiā yī shì yī.",
+      "text": "{Zero} più uno fa uno."
+     }
+    }
+   }
+  },
+  {
+   "chars": "一",
+   "pinyin": "yī / yāo",
+   "ipa": "i˥; jɑʊ˥",
+   "labels": [
+    "section3",
+    "numbers"
+   ],
+   "lang": {
+    "es": {
+     "translation": "uno",
+     "example": {
+      "zh": "{一}加{一}是二。",
+      "pinyin": "{Yī} jiā {yī} shì èr.",
+      "text": "{Uno} más {uno} son dos."
+     }
+    },
+    "en": {
+     "translation": "one",
+     "example": {
+      "zh": "{一}加{一}是二。",
+      "pinyin": "{Yī} jiā {yī} shì èr.",
+      "text": "{One} plus {one} is two."
+     }
+    },
+    "fr": {
+     "translation": "un",
+     "example": {
+      "zh": "{一}加{一}是二。",
+      "pinyin": "{Yī} jiā {yī} shì èr.",
+      "text": "{Un} plus {un} égale deux."
+     }
+    },
+    "pt": {
+     "translation": "um",
+     "example": {
+      "zh": "{一}加{一}是二。",
+      "pinyin": "{Yī} jiā {yī} shì èr.",
+      "text": "{Um} mais {um} é dois."
+     }
+    },
+    "de": {
+     "translation": "eins",
+     "example": {
+      "zh": "{一}加{一}是二。",
+      "pinyin": "{Yī} jiā {yī} shì èr.",
+      "text": "{Eins} plus {eins} ist zwei."
+     }
+    },
+    "it": {
+     "translation": "uno",
+     "example": {
+      "zh": "{一}加{一}是二。",
+      "pinyin": "{Yī} jiā {yī} shì èr.",
+      "text": "{Uno} più {uno} fa due."
+     }
+    }
+   }
+  },
+  {
+   "chars": "二",
+   "pinyin": "èr",
+   "ipa": "ɑɻ˥˩",
+   "labels": [
+    "section3",
+    "numbers"
+   ],
+   "lang": {
+    "es": {
+     "translation": "dos",
+     "example": {
+      "zh": "一加一是{二}。",
+      "pinyin": "Yī jiā yī shì {èr}.",
+      "text": "Uno más uno son {dos}."
+     }
+    },
+    "en": {
+     "translation": "two",
+     "example": {
+      "zh": "一加一是{二}。",
+      "pinyin": "Yī jiā yī shì {èr}.",
+      "text": "One plus one is {two}."
+     }
+    },
+    "fr": {
+     "translation": "deux",
+     "example": {
+      "zh": "一加一是{二}。",
+      "pinyin": "Yī jiā yī shì {èr}.",
+      "text": "Un plus un égale {deux}."
+     }
+    },
+    "pt": {
+     "translation": "dois",
+     "example": {
+      "zh": "一加一是{二}。",
+      "pinyin": "Yī jiā yī shì {èr}.",
+      "text": "Um mais um é {dois}."
+     }
+    },
+    "de": {
+     "translation": "zwei",
+     "example": {
+      "zh": "一加一是{二}。",
+      "pinyin": "Yī jiā yī shì {èr}.",
+      "text": "Eins plus eins ist {zwei}."
+     }
+    },
+    "it": {
+     "translation": "due",
+     "example": {
+      "zh": "一加一是{二}。",
+      "pinyin": "Yī jiā yī shì {èr}.",
+      "text": "Uno più uno fa {due}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "三",
+   "pinyin": "sān",
+   "ipa": "san˥",
+   "labels": [
+    "section3",
+    "numbers"
+   ],
+   "lang": {
+    "es": {
+     "translation": "tres",
+     "example": {
+      "zh": "一加二是{三}。",
+      "pinyin": "Yī jiā èr shì {sān}.",
+      "text": "Uno más dos son {tres}."
+     }
+    },
+    "en": {
+     "translation": "three",
+     "example": {
+      "zh": "一加二是{三}。",
+      "pinyin": "Yī jiā èr shì {sān}.",
+      "text": "One plus two is {three}."
+     }
+    },
+    "fr": {
+     "translation": "trois",
+     "example": {
+      "zh": "一加二是{三}。",
+      "pinyin": "Yī jiā èr shì {sān}.",
+      "text": "Un plus deux égale {trois}."
+     }
+    },
+    "pt": {
+     "translation": "três",
+     "example": {
+      "zh": "一加二是{三}。",
+      "pinyin": "Yī jiā èr shì {sān}.",
+      "text": "Um mais dois é {três}."
+     }
+    },
+    "de": {
+     "translation": "drei",
+     "example": {
+      "zh": "一加二是{三}。",
+      "pinyin": "Yī jiā èr shì {sān}.",
+      "text": "Eins plus zwei ist {drei}."
+     }
+    },
+    "it": {
+     "translation": "tre",
+     "example": {
+      "zh": "一加二是{三}。",
+      "pinyin": "Yī jiā èr shì {sān}.",
+      "text": "Uno più due fa {tre}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "四",
+   "pinyin": "sì",
+   "ipa": "sɯ˥˩",
+   "labels": [
+    "section3",
+    "numbers"
+   ],
+   "lang": {
+    "es": {
+     "translation": "cuatro",
+     "example": {
+      "zh": "二加二是{四}。",
+      "pinyin": "Èr jiā èr shì {sì}.",
+      "text": "Dos más dos son {cuatro}."
+     }
+    },
+    "en": {
+     "translation": "four",
+     "example": {
+      "zh": "二加二是{四}。",
+      "pinyin": "Èr jiā èr shì {sì}.",
+      "text": "Two plus two is {four}."
+     }
+    },
+    "fr": {
+     "translation": "quatre",
+     "example": {
+      "zh": "二加二是{四}。",
+      "pinyin": "Èr jiā èr shì {sì}.",
+      "text": "Deux plus deux égale {quatre}."
+     }
+    },
+    "pt": {
+     "translation": "quatro",
+     "example": {
+      "zh": "二加二是{四}。",
+      "pinyin": "Èr jiā èr shì {sì}.",
+      "text": "Dois mais dois é {quatro}."
+     }
+    },
+    "de": {
+     "translation": "vier",
+     "example": {
+      "zh": "二加二是{四}。",
+      "pinyin": "Èr jiā èr shì {sì}.",
+      "text": "Zwei plus zwei ist {vier}."
+     }
+    },
+    "it": {
+     "translation": "quattro",
+     "example": {
+      "zh": "二加二是{四}。",
+      "pinyin": "Èr jiā èr shì {sì}.",
+      "text": "Due più due fa {quattro}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "五",
+   "pinyin": "wǔ",
+   "ipa": "u˧˩˧",
+   "labels": [
+    "section3",
+    "numbers"
+   ],
+   "lang": {
+    "es": {
+     "translation": "cinco",
+     "example": {
+      "zh": "二加三是{五}。",
+      "pinyin": "Èr jiā sān shì {wǔ}.",
+      "text": "Dos más tres son {cinco}."
+     }
+    },
+    "en": {
+     "translation": "five",
+     "example": {
+      "zh": "二加三是{五}。",
+      "pinyin": "Èr jiā sān shì {wǔ}.",
+      "text": "Two plus three is {five}."
+     }
+    },
+    "fr": {
+     "translation": "cinq",
+     "example": {
+      "zh": "二加三是{五}。",
+      "pinyin": "Èr jiā sān shì {wǔ}.",
+      "text": "Deux plus trois égale {cinq}."
+     }
+    },
+    "pt": {
+     "translation": "cinco",
+     "example": {
+      "zh": "二加三是{五}。",
+      "pinyin": "Èr jiā sān shì {wǔ}.",
+      "text": "Dois mais três é {cinco}."
+     }
+    },
+    "de": {
+     "translation": "fünf",
+     "example": {
+      "zh": "二加三是{五}。",
+      "pinyin": "Èr jiā sān shì {wǔ}.",
+      "text": "Zwei plus drei ist {fünf}."
+     }
+    },
+    "it": {
+     "translation": "cinque",
+     "example": {
+      "zh": "二加三是{五}。",
+      "pinyin": "Èr jiā sān shì {wǔ}.",
+      "text": "Due più tre fa {cinque}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "六",
+   "pinyin": "liù",
+   "ipa": "ljoʊ˥˩",
+   "labels": [
+    "section3",
+    "numbers"
+   ],
+   "lang": {
+    "es": {
+     "translation": "seis",
+     "example": {
+      "zh": "三加三是{六}。",
+      "pinyin": "Sān jiā sān shì {liù}.",
+      "text": "Tres más tres son {seis}."
+     }
+    },
+    "en": {
+     "translation": "six",
+     "example": {
+      "zh": "三加三是{六}。",
+      "pinyin": "Sān jiā sān shì {liù}.",
+      "text": "Three plus three is {six}."
+     }
+    },
+    "fr": {
+     "translation": "six",
+     "example": {
+      "zh": "三加三是{六}。",
+      "pinyin": "Sān jiā sān shì {liù}.",
+      "text": "Trois plus trois égale {six}."
+     }
+    },
+    "pt": {
+     "translation": "seis",
+     "example": {
+      "zh": "三加三是{六}。",
+      "pinyin": "Sān jiā sān shì {liù}.",
+      "text": "Três mais três é {seis}."
+     }
+    },
+    "de": {
+     "translation": "sechs",
+     "example": {
+      "zh": "三加三是{六}。",
+      "pinyin": "Sān jiā sān shì {liù}.",
+      "text": "Drei plus drei ist {sechs}."
+     }
+    },
+    "it": {
+     "translation": "sei",
+     "example": {
+      "zh": "三加三是{六}。",
+      "pinyin": "Sān jiā sān shì {liù}.",
+      "text": "Tre più tre fa {sei}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "七",
+   "pinyin": "qī",
+   "ipa": "tɕʰi˥",
+   "labels": [
+    "section3",
+    "numbers"
+   ],
+   "lang": {
+    "es": {
+     "translation": "siete",
+     "example": {
+      "zh": "三加四是{七}。",
+      "pinyin": "Sān jiā sì shì {qī}.",
+      "text": "Tres más cuatro son {siete}."
+     }
+    },
+    "en": {
+     "translation": "seven",
+     "example": {
+      "zh": "三加四是{七}。",
+      "pinyin": "Sān jiā sì shì {qī}.",
+      "text": "Three plus four is {seven}."
+     }
+    },
+    "fr": {
+     "translation": "sept",
+     "example": {
+      "zh": "三加四是{七}。",
+      "pinyin": "Sān jiā sì shì {qī}.",
+      "text": "Trois plus quatre égale {sept}."
+     }
+    },
+    "pt": {
+     "translation": "sete",
+     "example": {
+      "zh": "三加四是{七}。",
+      "pinyin": "Sān jiā sì shì {qī}.",
+      "text": "Três mais quatro é {sete}."
+     }
+    },
+    "de": {
+     "translation": "sieben",
+     "example": {
+      "zh": "三加四是{七}。",
+      "pinyin": "Sān jiā sì shì {qī}.",
+      "text": "Drei plus vier ist {sieben}."
+     }
+    },
+    "it": {
+     "translation": "sette",
+     "example": {
+      "zh": "三加四是{七}。",
+      "pinyin": "Sān jiā sì shì {qī}.",
+      "text": "Tre più quattro fa {sette}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "八",
+   "pinyin": "bā",
+   "ipa": "pa˥",
+   "labels": [
+    "section3",
+    "numbers"
+   ],
+   "lang": {
+    "es": {
+     "translation": "ocho",
+     "example": {
+      "zh": "四加四是{八}。",
+      "pinyin": "Sì jiā sì shì {bā}.",
+      "text": "Cuatro más cuatro son {ocho}."
+     }
+    },
+    "en": {
+     "translation": "eight",
+     "example": {
+      "zh": "四加四是{八}。",
+      "pinyin": "Sì jiā sì shì {bā}.",
+      "text": "Four plus four is {eight}."
+     }
+    },
+    "fr": {
+     "translation": "huit",
+     "example": {
+      "zh": "四加四是{八}。",
+      "pinyin": "Sì jiā sì shì {bā}.",
+      "text": "Quatre plus quatre égale {huit}."
+     }
+    },
+    "pt": {
+     "translation": "oito",
+     "example": {
+      "zh": "四加四是{八}。",
+      "pinyin": "Sì jiā sì shì {bā}.",
+      "text": "Quatro mais quatro é {oito}."
+     }
+    },
+    "de": {
+     "translation": "acht",
+     "example": {
+      "zh": "四加四是{八}。",
+      "pinyin": "Sì jiā sì shì {bā}.",
+      "text": "Vier plus vier ist {acht}."
+     }
+    },
+    "it": {
+     "translation": "otto",
+     "example": {
+      "zh": "四加四是{八}。",
+      "pinyin": "Sì jiā sì shì {bā}.",
+      "text": "Quattro più quattro fa {otto}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "九",
+   "pinyin": "jiǔ",
+   "ipa": "tɕjoʊ˧˩˧",
+   "labels": [
+    "section3",
+    "numbers"
+   ],
+   "lang": {
+    "es": {
+     "translation": "nueve",
+     "example": {
+      "zh": "四加五是{九}。",
+      "pinyin": "Sì jiā wǔ shì {jiǔ}.",
+      "text": "Cuatro más cinco son {nueve}."
+     }
+    },
+    "en": {
+     "translation": "nine",
+     "example": {
+      "zh": "四加五是{九}。",
+      "pinyin": "Sì jiā wǔ shì {jiǔ}.",
+      "text": "Four plus five is {nine}."
+     }
+    },
+    "fr": {
+     "translation": "neuf",
+     "example": {
+      "zh": "四加五是{九}。",
+      "pinyin": "Sì jiā wǔ shì {jiǔ}.",
+      "text": "Quatre plus cinq égale {neuf}."
+     }
+    },
+    "pt": {
+     "translation": "nove",
+     "example": {
+      "zh": "四加五是{九}。",
+      "pinyin": "Sì jiā wǔ shì {jiǔ}.",
+      "text": "Quatro mais cinco é {nove}."
+     }
+    },
+    "de": {
+     "translation": "neun",
+     "example": {
+      "zh": "四加五是{九}。",
+      "pinyin": "Sì jiā wǔ shì {jiǔ}.",
+      "text": "Vier plus fünf ist {neun}."
+     }
+    },
+    "it": {
+     "translation": "nove",
+     "example": {
+      "zh": "四加五是{九}。",
+      "pinyin": "Sì jiā wǔ shì {jiǔ}.",
+      "text": "Quattro più cinque fa {nove}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "十",
+   "pinyin": "shí",
+   "ipa": "ʂɨ˧˥",
+   "labels": [
+    "section3",
+    "numbers"
+   ],
+   "lang": {
+    "es": {
+     "translation": "diez",
+     "example": {
+      "zh": "五加五是{十}。",
+      "pinyin": "Wǔ jiā wǔ shì {shí}.",
+      "text": "Cinco más cinco son {diez}."
+     }
+    },
+    "en": {
+     "translation": "ten",
+     "example": {
+      "zh": "五加五是{十}。",
+      "pinyin": "Wǔ jiā wǔ shì {shí}.",
+      "text": "Five plus five is {ten}."
+     }
+    },
+    "fr": {
+     "translation": "dix",
+     "example": {
+      "zh": "五加五是{十}。",
+      "pinyin": "Wǔ jiā wǔ shì {shí}.",
+      "text": "Cinq plus cinq égale {dix}."
+     }
+    },
+    "pt": {
+     "translation": "dez",
+     "example": {
+      "zh": "五加五是{十}。",
+      "pinyin": "Wǔ jiā wǔ shì {shí}.",
+      "text": "Cinco mais cinco é {dez}."
+     }
+    },
+    "de": {
+     "translation": "zehn",
+     "example": {
+      "zh": "五加五是{十}。",
+      "pinyin": "Wǔ jiā wǔ shì {shí}.",
+      "text": "Fünf plus fünf ist {zehn}."
+     }
+    },
+    "it": {
+     "translation": "dieci",
+     "example": {
+      "zh": "五加五是{十}。",
+      "pinyin": "Wǔ jiā wǔ shì {shí}.",
+      "text": "Cinque più cinque fa {dieci}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "我",
+   "pinyin": "wǒ",
+   "ipa": "wɔ˧˩˧",
+   "labels": [
+    "lesson6",
+    "pronouns"
+   ],
+   "lang": {
+    "es": {
+     "translation": "yo",
+     "example": {
+      "zh": "{我}是学生。",
+      "pinyin": "{Wǒ} shì xuésheng.",
+      "text": "{Yo} soy estudiante."
+     }
+    },
+    "en": {
+     "translation": "I",
+     "example": {
+      "zh": "{我}是学生。",
+      "pinyin": "{Wǒ} shì xuésheng.",
+      "text": "{I} am a student."
+     }
+    },
+    "fr": {
+     "translation": "je",
+     "example": {
+      "zh": "{我}是学生。",
+      "pinyin": "{Wǒ} shì xuésheng.",
+      "text": "{Je} suis étudiant(e)."
+     }
+    },
+    "pt": {
+     "translation": "eu",
+     "example": {
+      "zh": "{我}是学生。",
+      "pinyin": "{Wǒ} shì xuésheng.",
+      "text": "{Eu} sou estudante."
+     }
+    },
+    "de": {
+     "translation": "ich",
+     "example": {
+      "zh": "{我}是学生。",
+      "pinyin": "{Wǒ} shì xuésheng.",
+      "text": "{Ich} bin Student(in)."
+     }
+    },
+    "it": {
+     "translation": "io",
+     "example": {
+      "zh": "{我}是学生。",
+      "pinyin": "{Wǒ} shì xuésheng.",
+      "text": "{Io} sono studente/ssa."
+     }
+    }
+   }
+  },
+  {
+   "chars": "不",
+   "pinyin": "bù",
+   "ipa": "pu˥˩",
+   "labels": [
+    "lesson6",
+    "adverbs"
+   ],
+   "lang": {
+    "es": {
+     "translation": "no",
+     "example": {
+      "zh": "我{不}是学生。",
+      "pinyin": "Wǒ {bú} shì xuésheng.",
+      "text": "Yo {no} soy estudiante."
+     }
+    },
+    "en": {
+     "translation": "not",
+     "example": {
+      "zh": "我{不}是学生。",
+      "pinyin": "Wǒ {bú} shì xuésheng.",
+      "text": "I am {not} a student."
+     }
+    },
+    "fr": {
+     "translation": "ne… pas",
+     "example": {
+      "zh": "我{不}是学生。",
+      "pinyin": "Wǒ {bú} shì xuésheng.",
+      "text": "Je {ne suis pas} étudiant(e)."
+     }
+    },
+    "pt": {
+     "translation": "não",
+     "example": {
+      "zh": "我{不}是学生。",
+      "pinyin": "Wǒ {bú} shì xuésheng.",
+      "text": "Eu {não} sou estudante."
+     }
+    },
+    "de": {
+     "translation": "nicht; kein",
+     "example": {
+      "zh": "我{不}是学生。",
+      "pinyin": "Wǒ {bú} shì xuésheng.",
+      "text": "Ich bin {kein} Student(in)."
+     }
+    },
+    "it": {
+     "translation": "non",
+     "example": {
+      "zh": "我{不}是学生。",
+      "pinyin": "Wǒ {bú} shì xuésheng.",
+      "text": "Io {non} sono studente/ssa."
+     }
+    }
+   }
+  },
+  {
+   "chars": "吗",
+   "pinyin": "ma",
+   "ipa": "ma",
+   "labels": [
+    "lesson6",
+    "particles"
+   ],
+   "lang": {
+    "es": {
+     "translation": "partícula interrogativa",
+     "example": {
+      "zh": "你是学生{吗}？",
+      "pinyin": "Nǐ shì xuésheng {ma}?",
+      "text": "{¿}Eres estudiante{?}"
+     }
+    },
+    "en": {
+     "translation": "question particle",
+     "example": {
+      "zh": "你是学生{吗}？",
+      "pinyin": "Nǐ shì xuésheng {ma}?",
+      "text": "Are you a student{?}"
+     }
+    },
+    "fr": {
+     "translation": "particule interrogative",
+     "example": {
+      "zh": "你是学生{吗}？",
+      "pinyin": "Nǐ shì xuésheng {ma}?",
+      "text": "Tu es étudiant(e){ ?}"
+     }
+    },
+    "pt": {
+     "translation": "partícula interrogativa",
+     "example": {
+      "zh": "你是学生{吗}？",
+      "pinyin": "Nǐ shì xuésheng {ma}?",
+      "text": "Você é estudante{?}"
+     }
+    },
+    "de": {
+     "translation": "Fragepartikel",
+     "example": {
+      "zh": "你是学生{吗}？",
+      "pinyin": "Nǐ shì xuésheng {ma}?",
+      "text": "Bist du Student(in){?}"
+     }
+    },
+    "it": {
+     "translation": "particella interrogativa",
+     "example": {
+      "zh": "你是学生{吗}？",
+      "pinyin": "Nǐ shì xuésheng {ma}?",
+      "text": "Sei studente/ssa{?}"
+     }
+    }
+   }
+  },
+  {
+   "chars": "对",
+   "pinyin": "duì",
+   "ipa": "tweɪ˥˩",
+   "labels": [
+    "lesson6",
+    "adjectives"
+   ],
+   "lang": {
+    "es": {
+     "translation": "correcto",
+     "example": {
+      "zh": "{对}，我是学生。",
+      "pinyin": "{Duì}, wǒ shì xuésheng.",
+      "text": "{Correcto}, soy estudiante."
+     }
+    },
+    "en": {
+     "translation": "right",
+     "example": {
+      "zh": "{对}，我是学生。",
+      "pinyin": "{Duì}, wǒ shì xuésheng.",
+      "text": "{Right}, I'm a student."
+     }
+    },
+    "fr": {
+     "translation": "correct; exact",
+     "example": {
+      "zh": "{对}，我是学生。",
+      "pinyin": "{Duì}, wǒ shì xuésheng.",
+      "text": "{Exact}, je suis étudiant(e)."
+     }
+    },
+    "pt": {
+     "translation": "certo; correto",
+     "example": {
+      "zh": "{对}，我是学生。",
+      "pinyin": "{Duì}, wǒ shì xuésheng.",
+      "text": "{Certo}, eu sou estudante."
+     }
+    },
+    "de": {
+     "translation": "richtig",
+     "example": {
+      "zh": "{对}，我是学生。",
+      "pinyin": "{Duì}, wǒ shì xuésheng.",
+      "text": "{Richtig}, ich bin Student(in)."
+     }
+    },
+    "it": {
+     "translation": "giusto; corretto",
+     "example": {
+      "zh": "{对}，我是学生。",
+      "pinyin": "{Duì}, wǒ shì xuésheng.",
+      "text": "{Giusto}, sono studente/ssa."
+     }
+    }
+   }
+  },
+  {
+   "chars": "学习",
+   "pinyin": "xuéxí",
+   "ipa": "ɕɥœ˧˥ ɕi˧˥",
+   "labels": [
+    "lesson6",
+    "verbs"
+   ],
+   "lang": {
+    "es": {
+     "translation": "estudiar",
+     "example": {
+      "zh": "我{学习}汉语。",
+      "pinyin": "Wǒ {xuéxí} Hànyǔ.",
+      "text": "Yo {estudio} chino."
+     }
+    },
+    "en": {
+     "translation": "to study",
+     "example": {
+      "zh": "我{学习}汉语。",
+      "pinyin": "Wǒ {xuéxí} Hànyǔ.",
+      "text": "I {study} Chinese."
+     }
+    },
+    "fr": {
+     "translation": "étudier",
+     "example": {
+      "zh": "我{学习}汉语。",
+      "pinyin": "Wǒ {xuéxí} Hànyǔ.",
+      "text": "J'{étudie} le chinois."
+     }
+    },
+    "pt": {
+     "translation": "estudar",
+     "example": {
+      "zh": "我{学习}汉语。",
+      "pinyin": "Wǒ {xuéxí} Hànyǔ.",
+      "text": "Eu {estudo} chinês."
+     }
+    },
+    "de": {
+     "translation": "lernen",
+     "example": {
+      "zh": "我{学习}汉语。",
+      "pinyin": "Wǒ {xuéxí} Hànyǔ.",
+      "text": "Ich {lerne} Chinesisch."
+     }
+    },
+    "it": {
+     "translation": "studiare",
+     "example": {
+      "zh": "我{学习}汉语。",
+      "pinyin": "Wǒ {xuéxí} Hànyǔ.",
+      "text": "Io {studio} cinese."
+     }
+    }
+   }
+  },
+  {
+   "chars": "学生",
+   "pinyin": "xuésheng",
+   "ipa": "ɕɥœ˧˥ ʂɤŋ",
+   "labels": [
+    "lesson6",
+    "nouns",
+    "people"
+   ],
+   "lang": {
+    "es": {
+     "translation": "estudiante",
+     "example": {
+      "zh": "你是{学生}吗？",
+      "pinyin": "Nǐ shì {xuésheng} ma?",
+      "text": "¿Eres {estudiante}?"
+     }
+    },
+    "en": {
+     "translation": "student",
+     "example": {
+      "zh": "你是{学生}吗？",
+      "pinyin": "Nǐ shì {xuésheng} ma?",
+      "text": "Are you a {student}?"
+     }
+    },
+    "fr": {
+     "translation": "étudiant",
+     "example": {
+      "zh": "你是{学生}吗？",
+      "pinyin": "Nǐ shì {xuésheng} ma?",
+      "text": "Tu es {étudiant(e)} ?"
+     }
+    },
+    "pt": {
+     "translation": "estudante",
+     "example": {
+      "zh": "你是{学生}吗？",
+      "pinyin": "Nǐ shì {xuésheng} ma?",
+      "text": "Você é {estudante}?"
+     }
+    },
+    "de": {
+     "translation": "Student",
+     "example": {
+      "zh": "你是{学生}吗？",
+      "pinyin": "Nǐ shì {xuésheng} ma?",
+      "text": "Bist du {Student(in)}?"
+     }
+    },
+    "it": {
+     "translation": "studente",
+     "example": {
+      "zh": "你是{学生}吗？",
+      "pinyin": "Nǐ shì {xuésheng} ma?",
+      "text": "Sei {studente/ssa}?"
+     }
+    }
+   }
+  },
+  {
+   "chars": "王大伟",
+   "pinyin": "Wáng Dàwěi",
+   "ipa": "wɑŋ˧˥ ta˥˩ weɪ˧˩˧",
+   "labels": [
+    "lesson6",
+    "names"
+   ],
+   "lang": {
+    "es": {
+     "translation": "Wang Dawei",
+     "example": {
+      "zh": "{王大伟}是学生。",
+      "pinyin": "{Wáng Dàwěi} shì xuésheng.",
+      "text": "{Wang Dawei} es estudiante."
+     }
+    },
+    "en": {
+     "translation": "Wang Dawei",
+     "example": {
+      "zh": "{王大伟}是学生。",
+      "pinyin": "{Wáng Dàwěi} shì xuésheng.",
+      "text": "{Wang Dawei} is a student."
+     }
+    },
+    "fr": {
+     "translation": "Wang Dawei",
+     "example": {
+      "zh": "{王大伟}是学生。",
+      "pinyin": "{Wáng Dàwěi} shì xuésheng.",
+      "text": "{Wang Dawei} est étudiant."
+     }
+    },
+    "pt": {
+     "translation": "Wang Dawei",
+     "example": {
+      "zh": "{王大伟}是学生。",
+      "pinyin": "{Wáng Dàwěi} shì xuésheng.",
+      "text": "{Wang Dawei} é estudante."
+     }
+    },
+    "de": {
+     "translation": "Wang Dawei",
+     "example": {
+      "zh": "{王大伟}是学生。",
+      "pinyin": "{Wáng Dàwěi} shì xuésheng.",
+      "text": "{Wang Dawei} ist Student."
+     }
+    },
+    "it": {
+     "translation": "Wang Dawei",
+     "example": {
+      "zh": "{王大伟}是学生。",
+      "pinyin": "{Wáng Dàwěi} shì xuésheng.",
+      "text": "{Wang Dawei} è studente."
      }
     }
    }
@@ -415,299 +1842,3027 @@
    "pinyin": "Zhōngguó",
    "ipa": "ʈʂʊŋ˥ kwɔ˧˥",
    "labels": [
-    "countries",
+    "lesson6",
+    "countries"
+   ],
+   "lang": {
+    "es": {
+     "translation": "China",
+     "example": {
+      "zh": "王大伟是{中国}人。",
+      "pinyin": "Wáng Dàwěi shì {Zhōngguó} rén.",
+      "text": "Wang Dawei es {chino}."
+     }
+    },
+    "en": {
+     "translation": "China",
+     "example": {
+      "zh": "王大伟是{中国}人。",
+      "pinyin": "Wáng Dàwěi shì {Zhōngguó} rén.",
+      "text": "Wang Dawei is {Chinese}."
+     }
+    },
+    "fr": {
+     "translation": "Chine",
+     "example": {
+      "zh": "王大伟是{中国}人。",
+      "pinyin": "Wáng Dàwěi shì {Zhōngguó} rén.",
+      "text": "Wang Dawei est {chinois}."
+     }
+    },
+    "pt": {
+     "translation": "China",
+     "example": {
+      "zh": "王大伟是{中国}人。",
+      "pinyin": "Wáng Dàwěi shì {Zhōngguó} rén.",
+      "text": "Wang Dawei é {chinês}."
+     }
+    },
+    "de": {
+     "translation": "China",
+     "example": {
+      "zh": "王大伟是{中国}人。",
+      "pinyin": "Wáng Dàwěi shì {Zhōngguó} rén.",
+      "text": "Wang Dawei ist {Chinese}."
+     }
+    },
+    "it": {
+     "translation": "Cina",
+     "example": {
+      "zh": "王大伟是{中国}人。",
+      "pinyin": "Wáng Dàwěi shì {Zhōngguó} rén.",
+      "text": "Wang Dawei è {cinese}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "墨西哥",
+   "pinyin": "Mòxīgē",
+   "ipa": "mwɔ˥˩ ɕi˥ kɤ˥",
+   "labels": [
+    "lesson6",
+    "countries"
+   ],
+   "lang": {
+    "es": {
+     "translation": "México",
+     "example": {
+      "zh": "我是{墨西哥}人。",
+      "pinyin": "Wǒ shì {Mòxīgē} rén.",
+      "text": "Yo soy {mexicano/a}."
+     }
+    },
+    "en": {
+     "translation": "Mexico",
+     "example": {
+      "zh": "我是{墨西哥}人。",
+      "pinyin": "Wǒ shì {Mòxīgē} rén.",
+      "text": "I am {Mexican}."
+     }
+    },
+    "fr": {
+     "translation": "Mexique",
+     "example": {
+      "zh": "我是{墨西哥}人。",
+      "pinyin": "Wǒ shì {Mòxīgē} rén.",
+      "text": "Je suis {mexicain(e)}."
+     }
+    },
+    "pt": {
+     "translation": "México",
+     "example": {
+      "zh": "我是{墨西哥}人。",
+      "pinyin": "Wǒ shì {Mòxīgē} rén.",
+      "text": "Eu sou {mexicano/a}."
+     }
+    },
+    "de": {
+     "translation": "Mexiko",
+     "example": {
+      "zh": "我是{墨西哥}人。",
+      "pinyin": "Wǒ shì {Mòxīgē} rén.",
+      "text": "Ich bin {Mexikaner(in)}."
+     }
+    },
+    "it": {
+     "translation": "Messico",
+     "example": {
+      "zh": "我是{墨西哥}人。",
+      "pinyin": "Wǒ shì {Mòxīgē} rén.",
+      "text": "Io sono {messicano/a}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "美国",
+   "pinyin": "Měiguó",
+   "ipa": "meɪ˧˩˧ kwɔ˧˥",
+   "labels": [
+    "lesson6",
+    "countries"
+   ],
+   "lang": {
+    "es": {
+     "translation": "Estados Unidos",
+     "example": {
+      "zh": "你是{美国}人吗？",
+      "pinyin": "Nǐ shì {Měiguó} rén ma?",
+      "text": "¿Eres {estadounidense}?"
+     }
+    },
+    "en": {
+     "translation": "United States",
+     "example": {
+      "zh": "你是{美国}人吗？",
+      "pinyin": "Nǐ shì {Měiguó} rén ma?",
+      "text": "Are you {American}?"
+     }
+    },
+    "fr": {
+     "translation": "États-Unis",
+     "example": {
+      "zh": "你是{美国}人吗？",
+      "pinyin": "Nǐ shì {Měiguó} rén ma?",
+      "text": "Tu es {américain(e)} ?"
+     }
+    },
+    "pt": {
+     "translation": "Estados Unidos",
+     "example": {
+      "zh": "你是{美国}人吗？",
+      "pinyin": "Nǐ shì {Měiguó} rén ma?",
+      "text": "Você é {americano/a}?"
+     }
+    },
+    "de": {
+     "translation": "USA",
+     "example": {
+      "zh": "你是{美国}人吗？",
+      "pinyin": "Nǐ shì {Měiguó} rén ma?",
+      "text": "Bist du {Amerikaner(in)}?"
+     }
+    },
+    "it": {
+     "translation": "Stati Uniti",
+     "example": {
+      "zh": "你是{美国}人吗？",
+      "pinyin": "Nǐ shì {Měiguó} rén ma?",
+      "text": "Sei {americano/a}?"
+     }
+    }
+   }
+  },
+  {
+   "chars": "英国",
+   "pinyin": "Yīngguó",
+   "ipa": "iŋ˥ kwɔ˧˥",
+   "labels": [
+    "lesson6",
+    "countries"
+   ],
+   "lang": {
+    "es": {
+     "translation": "Reino Unido",
+     "example": {
+      "zh": "王大伟是{英国}人。",
+      "pinyin": "Wáng Dàwěi shì {Yīngguó} rén.",
+      "text": "Wang Dawei es {británico}."
+     }
+    },
+    "en": {
+     "translation": "United Kingdom",
+     "example": {
+      "zh": "王大伟是{英国}人。",
+      "pinyin": "Wáng Dàwěi shì {Yīngguó} rén.",
+      "text": "Wang Dawei is {British}."
+     }
+    },
+    "fr": {
+     "translation": "Royaume-Uni",
+     "example": {
+      "zh": "王大伟是{英国}人。",
+      "pinyin": "Wáng Dàwěi shì {Yīngguó} rén.",
+      "text": "Wang Dawei est {britannique}."
+     }
+    },
+    "pt": {
+     "translation": "Reino Unido",
+     "example": {
+      "zh": "王大伟是{英国}人。",
+      "pinyin": "Wáng Dàwěi shì {Yīngguó} rén.",
+      "text": "Wang Dawei é {britânico}."
+     }
+    },
+    "de": {
+     "translation": "Vereinigtes Königreich",
+     "example": {
+      "zh": "王大伟是{英国}人。",
+      "pinyin": "Wáng Dàwěi shì {Yīngguó} rén.",
+      "text": "Wang Dawei ist {Brite}."
+     }
+    },
+    "it": {
+     "translation": "Regno Unito",
+     "example": {
+      "zh": "王大伟是{英国}人。",
+      "pinyin": "Wáng Dàwěi shì {Yīngguó} rén.",
+      "text": "Wang Dawei è {britannico}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "法国",
+   "pinyin": "Fǎguó",
+   "ipa": "fa˧˩˧ kwɔ˧˥",
+   "labels": [
+    "lesson6",
+    "countries"
+   ],
+   "lang": {
+    "es": {
+     "translation": "Francia",
+     "example": {
+      "zh": "我是{法国}人。",
+      "pinyin": "Wǒ shì {Fǎguó} rén.",
+      "text": "Yo soy {francés/esa}."
+     }
+    },
+    "en": {
+     "translation": "France",
+     "example": {
+      "zh": "我是{法国}人。",
+      "pinyin": "Wǒ shì {Fǎguó} rén.",
+      "text": "I am {French}."
+     }
+    },
+    "fr": {
+     "translation": "France",
+     "example": {
+      "zh": "我是{法国}人。",
+      "pinyin": "Wǒ shì {Fǎguó} rén.",
+      "text": "Je suis {français(e)}."
+     }
+    },
+    "pt": {
+     "translation": "França",
+     "example": {
+      "zh": "我是{法国}人。",
+      "pinyin": "Wǒ shì {Fǎguó} rén.",
+      "text": "Eu sou {francês/esa}."
+     }
+    },
+    "de": {
+     "translation": "Frankreich",
+     "example": {
+      "zh": "我是{法国}人。",
+      "pinyin": "Wǒ shì {Fǎguó} rén.",
+      "text": "Ich bin {Franzose/Französin}."
+     }
+    },
+    "it": {
+     "translation": "Francia",
+     "example": {
+      "zh": "我是{法国}人。",
+      "pinyin": "Wǒ shì {Fǎguó} rén.",
+      "text": "Io sono {francese}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "德国",
+   "pinyin": "Déguó",
+   "ipa": "tɤ˧˥ kwɔ˧˥",
+   "labels": [
+    "lesson6",
+    "countries"
+   ],
+   "lang": {
+    "es": {
+     "translation": "Alemania",
+     "example": {
+      "zh": "你是{德国}人吗？",
+      "pinyin": "Nǐ shì {Déguó} rén ma?",
+      "text": "¿Eres {alemán/ana}?"
+     }
+    },
+    "en": {
+     "translation": "Germany",
+     "example": {
+      "zh": "你是{德国}人吗？",
+      "pinyin": "Nǐ shì {Déguó} rén ma?",
+      "text": "Are you {German}?"
+     }
+    },
+    "fr": {
+     "translation": "Allemagne",
+     "example": {
+      "zh": "你是{德国}人吗？",
+      "pinyin": "Nǐ shì {Déguó} rén ma?",
+      "text": "Tu es {allemand(e)} ?"
+     }
+    },
+    "pt": {
+     "translation": "Alemanha",
+     "example": {
+      "zh": "你是{德国}人吗？",
+      "pinyin": "Nǐ shì {Déguó} rén ma?",
+      "text": "Você é {alemão/ã}?"
+     }
+    },
+    "de": {
+     "translation": "Deutschland",
+     "example": {
+      "zh": "你是{德国}人吗？",
+      "pinyin": "Nǐ shì {Déguó} rén ma?",
+      "text": "Bist du {Deutsche(r)}?"
+     }
+    },
+    "it": {
+     "translation": "Germania",
+     "example": {
+      "zh": "你是{德国}人吗？",
+      "pinyin": "Nǐ shì {Déguó} rén ma?",
+      "text": "Sei {tedesco/a}?"
+     }
+    }
+   }
+  },
+  {
+   "chars": "意大利",
+   "pinyin": "Yìdàlì",
+   "ipa": "i˥˩ ta˥˩ li˥˩",
+   "labels": [
+    "lesson6",
+    "countries"
+   ],
+   "lang": {
+    "es": {
+     "translation": "Italia",
+     "example": {
+      "zh": "王大伟是{意大利}人。",
+      "pinyin": "Wáng Dàwěi shì {Yìdàlì} rén.",
+      "text": "Wang Dawei es {italiano}."
+     }
+    },
+    "en": {
+     "translation": "Italy",
+     "example": {
+      "zh": "王大伟是{意大利}人。",
+      "pinyin": "Wáng Dàwěi shì {Yìdàlì} rén.",
+      "text": "Wang Dawei is {Italian}."
+     }
+    },
+    "fr": {
+     "translation": "Italie",
+     "example": {
+      "zh": "王大伟是{意大利}人。",
+      "pinyin": "Wáng Dàwěi shì {Yìdàlì} rén.",
+      "text": "Wang Dawei est {italien}."
+     }
+    },
+    "pt": {
+     "translation": "Itália",
+     "example": {
+      "zh": "王大伟是{意大利}人。",
+      "pinyin": "Wáng Dàwěi shì {Yìdàlì} rén.",
+      "text": "Wang Dawei é {italiano}."
+     }
+    },
+    "de": {
+     "translation": "Italien",
+     "example": {
+      "zh": "王大伟是{意大利}人。",
+      "pinyin": "Wáng Dàwěi shì {Yìdàlì} rén.",
+      "text": "Wang Dawei ist {Italiener}."
+     }
+    },
+    "it": {
+     "translation": "Italia",
+     "example": {
+      "zh": "王大伟是{意大利}人。",
+      "pinyin": "Wáng Dàwěi shì {Yìdàlì} rén.",
+      "text": "Wang Dawei è {italiano}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "日本",
+   "pinyin": "Rìběn",
+   "ipa": "ʐɨ˥˩ pən˧˩˧",
+   "labels": [
+    "lesson6",
+    "countries"
+   ],
+   "lang": {
+    "es": {
+     "translation": "Japón",
+     "example": {
+      "zh": "我是{日本}人。",
+      "pinyin": "Wǒ shì {Rìběn} rén.",
+      "text": "Yo soy {japonés/esa}."
+     }
+    },
+    "en": {
+     "translation": "Japan",
+     "example": {
+      "zh": "我是{日本}人。",
+      "pinyin": "Wǒ shì {Rìběn} rén.",
+      "text": "I am {Japanese}."
+     }
+    },
+    "fr": {
+     "translation": "Japon",
+     "example": {
+      "zh": "我是{日本}人。",
+      "pinyin": "Wǒ shì {Rìběn} rén.",
+      "text": "Je suis {japonais(e)}."
+     }
+    },
+    "pt": {
+     "translation": "Japão",
+     "example": {
+      "zh": "我是{日本}人。",
+      "pinyin": "Wǒ shì {Rìběn} rén.",
+      "text": "Eu sou {japonês/esa}."
+     }
+    },
+    "de": {
+     "translation": "Japan",
+     "example": {
+      "zh": "我是{日本}人。",
+      "pinyin": "Wǒ shì {Rìběn} rén.",
+      "text": "Ich bin {Japaner(in)}."
+     }
+    },
+    "it": {
+     "translation": "Giappone",
+     "example": {
+      "zh": "我是{日本}人。",
+      "pinyin": "Wǒ shì {Rìběn} rén.",
+      "text": "Io sono {giapponese}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "汉语",
+   "pinyin": "Hànyǔ",
+   "ipa": "xan˥˩ y˧˩˧",
+   "labels": [
+    "lesson6",
+    "languages"
+   ],
+   "lang": {
+    "es": {
+     "translation": "chino",
+     "example": {
+      "zh": "你学习{汉语}吗？",
+      "pinyin": "Nǐ xuéxí {Hànyǔ} ma?",
+      "text": "¿Estudias {chino}?"
+     }
+    },
+    "en": {
+     "translation": "Chinese",
+     "example": {
+      "zh": "你学习{汉语}吗？",
+      "pinyin": "Nǐ xuéxí {Hànyǔ} ma?",
+      "text": "Do you study {Chinese}?"
+     }
+    },
+    "fr": {
+     "translation": "chinois",
+     "example": {
+      "zh": "你学习{汉语}吗？",
+      "pinyin": "Nǐ xuéxí {Hànyǔ} ma?",
+      "text": "Tu étudies le {chinois} ?"
+     }
+    },
+    "pt": {
+     "translation": "chinês",
+     "example": {
+      "zh": "你学习{汉语}吗？",
+      "pinyin": "Nǐ xuéxí {Hànyǔ} ma?",
+      "text": "Você estuda {chinês}?"
+     }
+    },
+    "de": {
+     "translation": "Chinesisch",
+     "example": {
+      "zh": "你学习{汉语}吗？",
+      "pinyin": "Nǐ xuéxí {Hànyǔ} ma?",
+      "text": "Lernst du {Chinesisch}?"
+     }
+    },
+    "it": {
+     "translation": "cinese",
+     "example": {
+      "zh": "你学习{汉语}吗？",
+      "pinyin": "Nǐ xuéxí {Hànyǔ} ma?",
+      "text": "Studi {cinese}?"
+     }
+    }
+   }
+  },
+  {
+   "chars": "英语",
+   "pinyin": "Yīngyǔ",
+   "ipa": "iŋ˥ y˧˩˧",
+   "labels": [
+    "lesson6",
+    "languages"
+   ],
+   "lang": {
+    "es": {
+     "translation": "inglés",
+     "example": {
+      "zh": "我学习{英语}。",
+      "pinyin": "Wǒ xuéxí {Yīngyǔ}.",
+      "text": "Yo estudio {inglés}."
+     }
+    },
+    "en": {
+     "translation": "English",
+     "example": {
+      "zh": "我学习{英语}。",
+      "pinyin": "Wǒ xuéxí {Yīngyǔ}.",
+      "text": "I study {English}."
+     }
+    },
+    "fr": {
+     "translation": "anglais",
+     "example": {
+      "zh": "我学习{英语}。",
+      "pinyin": "Wǒ xuéxí {Yīngyǔ}.",
+      "text": "J'étudie l'{anglais}."
+     }
+    },
+    "pt": {
+     "translation": "inglês",
+     "example": {
+      "zh": "我学习{英语}。",
+      "pinyin": "Wǒ xuéxí {Yīngyǔ}.",
+      "text": "Eu estudo {inglês}."
+     }
+    },
+    "de": {
+     "translation": "Englisch",
+     "example": {
+      "zh": "我学习{英语}。",
+      "pinyin": "Wǒ xuéxí {Yīngyǔ}.",
+      "text": "Ich lerne {Englisch}."
+     }
+    },
+    "it": {
+     "translation": "inglese",
+     "example": {
+      "zh": "我学习{英语}。",
+      "pinyin": "Wǒ xuéxí {Yīngyǔ}.",
+      "text": "Io studio {inglese}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "法语",
+   "pinyin": "Fǎyǔ",
+   "ipa": "fa˧˥ y˧˩˧",
+   "labels": [
+    "lesson6",
+    "languages"
+   ],
+   "lang": {
+    "es": {
+     "translation": "francés",
+     "example": {
+      "zh": "你学习{法语}吗？",
+      "pinyin": "Nǐ xuéxí {Fǎyǔ} ma?",
+      "text": "¿Estudias {francés}?"
+     }
+    },
+    "en": {
+     "translation": "French",
+     "example": {
+      "zh": "你学习{法语}吗？",
+      "pinyin": "Nǐ xuéxí {Fǎyǔ} ma?",
+      "text": "Do you study {French}?"
+     }
+    },
+    "fr": {
+     "translation": "français",
+     "example": {
+      "zh": "你学习{法语}吗？",
+      "pinyin": "Nǐ xuéxí {Fǎyǔ} ma?",
+      "text": "Tu étudies le {français} ?"
+     }
+    },
+    "pt": {
+     "translation": "francês",
+     "example": {
+      "zh": "你学习{法语}吗？",
+      "pinyin": "Nǐ xuéxí {Fǎyǔ} ma?",
+      "text": "Você estuda {francês}?"
+     }
+    },
+    "de": {
+     "translation": "Französisch",
+     "example": {
+      "zh": "你学习{法语}吗？",
+      "pinyin": "Nǐ xuéxí {Fǎyǔ} ma?",
+      "text": "Lernst du {Französisch}?"
+     }
+    },
+    "it": {
+     "translation": "francese",
+     "example": {
+      "zh": "你学习{法语}吗？",
+      "pinyin": "Nǐ xuéxí {Fǎyǔ} ma?",
+      "text": "Studi {francese}?"
+     }
+    }
+   }
+  },
+  {
+   "chars": "德语",
+   "pinyin": "Déyǔ",
+   "ipa": "tɤ˧˥ y˧˩˧",
+   "labels": [
+    "lesson6",
+    "languages"
+   ],
+   "lang": {
+    "es": {
+     "translation": "alemán",
+     "example": {
+      "zh": "我学习{德语}。",
+      "pinyin": "Wǒ xuéxí {Déyǔ}.",
+      "text": "Yo estudio {alemán}."
+     }
+    },
+    "en": {
+     "translation": "German",
+     "example": {
+      "zh": "我学习{德语}。",
+      "pinyin": "Wǒ xuéxí {Déyǔ}.",
+      "text": "I study {German}."
+     }
+    },
+    "fr": {
+     "translation": "allemand",
+     "example": {
+      "zh": "我学习{德语}。",
+      "pinyin": "Wǒ xuéxí {Déyǔ}.",
+      "text": "J'étudie l'{allemand}."
+     }
+    },
+    "pt": {
+     "translation": "alemão",
+     "example": {
+      "zh": "我学习{德语}。",
+      "pinyin": "Wǒ xuéxí {Déyǔ}.",
+      "text": "Eu estudo {alemão}."
+     }
+    },
+    "de": {
+     "translation": "Deutsch",
+     "example": {
+      "zh": "我学习{德语}。",
+      "pinyin": "Wǒ xuéxí {Déyǔ}.",
+      "text": "Ich lerne {Deutsch}."
+     }
+    },
+    "it": {
+     "translation": "tedesco",
+     "example": {
+      "zh": "我学习{德语}。",
+      "pinyin": "Wǒ xuéxí {Déyǔ}.",
+      "text": "Io studio {tedesco}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "日语",
+   "pinyin": "Rìyǔ",
+   "ipa": "ʐɨ˥˩ y˧˩˧",
+   "labels": [
+    "lesson6",
+    "languages"
+   ],
+   "lang": {
+    "es": {
+     "translation": "japonés",
+     "example": {
+      "zh": "你学习{日语}吗？",
+      "pinyin": "Nǐ xuéxí {Rìyǔ} ma?",
+      "text": "¿Estudias {japonés}?"
+     }
+    },
+    "en": {
+     "translation": "Japanese",
+     "example": {
+      "zh": "你学习{日语}吗？",
+      "pinyin": "Nǐ xuéxí {Rìyǔ} ma?",
+      "text": "Do you study {Japanese}?"
+     }
+    },
+    "fr": {
+     "translation": "japonais",
+     "example": {
+      "zh": "你学习{日语}吗？",
+      "pinyin": "Nǐ xuéxí {Rìyǔ} ma?",
+      "text": "Tu étudies le {japonais} ?"
+     }
+    },
+    "pt": {
+     "translation": "japonês",
+     "example": {
+      "zh": "你学习{日语}吗？",
+      "pinyin": "Nǐ xuéxí {Rìyǔ} ma?",
+      "text": "Você estuda {japonês}?"
+     }
+    },
+    "de": {
+     "translation": "Japanisch",
+     "example": {
+      "zh": "你学习{日语}吗？",
+      "pinyin": "Nǐ xuéxí {Rìyǔ} ma?",
+      "text": "Lernst du {Japanisch}?"
+     }
+    },
+    "it": {
+     "translation": "giapponese",
+     "example": {
+      "zh": "你学习{日语}吗？",
+      "pinyin": "Nǐ xuéxí {Rìyǔ} ma?",
+      "text": "Studi {giapponese}?"
+     }
+    }
+   }
+  },
+  {
+   "chars": "这",
+   "pinyin": "zhè",
+   "ipa": "ʈʂɤ˥˩",
+   "labels": [
+    "lesson7",
+    "pronouns"
+   ],
+   "lang": {
+    "es": {
+     "translation": "este; esta; esto",
+     "example": {
+      "zh": "{这}是王大伟。",
+      "pinyin": "{Zhè} shì Wáng Dàwěi.",
+      "text": "{Este} es Wang Dawei."
+     }
+    },
+    "en": {
+     "translation": "this",
+     "example": {
+      "zh": "{这}是王大伟。",
+      "pinyin": "{Zhè} shì Wáng Dàwěi.",
+      "text": "{This} is Wang Dawei."
+     }
+    },
+    "fr": {
+     "translation": "ce; ceci",
+     "example": {
+      "zh": "{这}是王大伟。",
+      "pinyin": "{Zhè} shì Wáng Dàwěi.",
+      "text": "{Voici} Wang Dawei."
+     }
+    },
+    "pt": {
+     "translation": "este; esta; isto",
+     "example": {
+      "zh": "{这}是王大伟。",
+      "pinyin": "{Zhè} shì Wáng Dàwěi.",
+      "text": "{Este} é Wang Dawei."
+     }
+    },
+    "de": {
+     "translation": "dies; das",
+     "example": {
+      "zh": "{这}是王大伟。",
+      "pinyin": "{Zhè} shì Wáng Dàwěi.",
+      "text": "{Das} ist Wang Dawei."
+     }
+    },
+    "it": {
+     "translation": "questo",
+     "example": {
+      "zh": "{这}是王大伟。",
+      "pinyin": "{Zhè} shì Wáng Dàwěi.",
+      "text": "{Questo} è Wang Dawei."
+     }
+    }
+   }
+  },
+  {
+   "chars": "她",
+   "pinyin": "tā",
+   "ipa": "tʰa˥",
+   "labels": [
+    "lesson7",
+    "pronouns"
+   ],
+   "lang": {
+    "es": {
+     "translation": "ella",
+     "example": {
+      "zh": "{她}是老师。",
+      "pinyin": "{Tā} shì lǎoshī.",
+      "text": "{Ella} es profesora."
+     }
+    },
+    "en": {
+     "translation": "she",
+     "example": {
+      "zh": "{她}是老师。",
+      "pinyin": "{Tā} shì lǎoshī.",
+      "text": "{She} is a teacher."
+     }
+    },
+    "fr": {
+     "translation": "elle",
+     "example": {
+      "zh": "{她}是老师。",
+      "pinyin": "{Tā} shì lǎoshī.",
+      "text": "{Elle} est professeure."
+     }
+    },
+    "pt": {
+     "translation": "ela",
+     "example": {
+      "zh": "{她}是老师。",
+      "pinyin": "{Tā} shì lǎoshī.",
+      "text": "{Ela} é professora."
+     }
+    },
+    "de": {
+     "translation": "sie",
+     "example": {
+      "zh": "{她}是老师。",
+      "pinyin": "{Tā} shì lǎoshī.",
+      "text": "{Sie} ist Lehrerin."
+     }
+    },
+    "it": {
+     "translation": "lei",
+     "example": {
+      "zh": "{她}是老师。",
+      "pinyin": "{Tā} shì lǎoshī.",
+      "text": "{Lei} è insegnante."
+     }
+    }
+   }
+  },
+  {
+   "chars": "他",
+   "pinyin": "tā",
+   "ipa": "tʰa˥",
+   "labels": [
+    "lesson7",
+    "pronouns"
+   ],
+   "lang": {
+    "es": {
+     "translation": "él",
+     "example": {
+      "zh": "{他}是学生。",
+      "pinyin": "{Tā} shì xuésheng.",
+      "text": "{Él} es estudiante."
+     }
+    },
+    "en": {
+     "translation": "he",
+     "example": {
+      "zh": "{他}是学生。",
+      "pinyin": "{Tā} shì xuésheng.",
+      "text": "{He} is a student."
+     }
+    },
+    "fr": {
+     "translation": "il",
+     "example": {
+      "zh": "{他}是学生。",
+      "pinyin": "{Tā} shì xuésheng.",
+      "text": "{Il} est étudiant."
+     }
+    },
+    "pt": {
+     "translation": "ele",
+     "example": {
+      "zh": "{他}是学生。",
+      "pinyin": "{Tā} shì xuésheng.",
+      "text": "{Ele} é estudante."
+     }
+    },
+    "de": {
+     "translation": "er",
+     "example": {
+      "zh": "{他}是学生。",
+      "pinyin": "{Tā} shì xuésheng.",
+      "text": "{Er} ist Student."
+     }
+    },
+    "it": {
+     "translation": "lui",
+     "example": {
+      "zh": "{他}是学生。",
+      "pinyin": "{Tā} shì xuésheng.",
+      "text": "{Lui} è studente."
+     }
+    }
+   }
+  },
+  {
+   "chars": "我们",
+   "pinyin": "wǒmen",
+   "ipa": "wɔ˧˩˧ mən",
+   "labels": [
+    "lesson7",
+    "pronouns"
+   ],
+   "lang": {
+    "es": {
+     "translation": "nosotros",
+     "example": {
+      "zh": "{我们}学习汉语。",
+      "pinyin": "{Wǒmen} xuéxí Hànyǔ.",
+      "text": "{Nosotros/as} estudiamos chino."
+     }
+    },
+    "en": {
+     "translation": "we",
+     "example": {
+      "zh": "{我们}学习汉语。",
+      "pinyin": "{Wǒmen} xuéxí Hànyǔ.",
+      "text": "{We} study Chinese."
+     }
+    },
+    "fr": {
+     "translation": "nous",
+     "example": {
+      "zh": "{我们}学习汉语。",
+      "pinyin": "{Wǒmen} xuéxí Hànyǔ.",
+      "text": "{Nous} étudions le chinois."
+     }
+    },
+    "pt": {
+     "translation": "nós",
+     "example": {
+      "zh": "{我们}学习汉语。",
+      "pinyin": "{Wǒmen} xuéxí Hànyǔ.",
+      "text": "{Nós} estudamos chinês."
+     }
+    },
+    "de": {
+     "translation": "wir",
+     "example": {
+      "zh": "{我们}学习汉语。",
+      "pinyin": "{Wǒmen} xuéxí Hànyǔ.",
+      "text": "{Wir} lernen Chinesisch."
+     }
+    },
+    "it": {
+     "translation": "noi",
+     "example": {
+      "zh": "{我们}学习汉语。",
+      "pinyin": "{Wǒmen} xuéxí Hànyǔ.",
+      "text": "{Noi} studiamo cinese."
+     }
+    }
+   }
+  },
+  {
+   "chars": "你们",
+   "pinyin": "nǐmen",
+   "ipa": "ni˧˩˧ mən",
+   "labels": [
+    "lesson7",
+    "pronouns"
+   ],
+   "lang": {
+    "es": {
+     "translation": "vosotros",
+     "example": {
+      "zh": "{你们}学习汉语吗？",
+      "pinyin": "{Nǐmen} xuéxí Hànyǔ ma?",
+      "text": "¿{Vosotros/as} estudiáis chino?"
+     }
+    },
+    "en": {
+     "translation": "you (plural)",
+     "example": {
+      "zh": "{你们}学习汉语吗？",
+      "pinyin": "{Nǐmen} xuéxí Hànyǔ ma?",
+      "text": "Do {you all} study Chinese?"
+     }
+    },
+    "fr": {
+     "translation": "vous",
+     "example": {
+      "zh": "{你们}学习汉语吗？",
+      "pinyin": "{Nǐmen} xuéxí Hànyǔ ma?",
+      "text": "{Vous} étudiez le chinois ?"
+     }
+    },
+    "pt": {
+     "translation": "vocês",
+     "example": {
+      "zh": "{你们}学习汉语吗？",
+      "pinyin": "{Nǐmen} xuéxí Hànyǔ ma?",
+      "text": "{Vocês} estudam chinês?"
+     }
+    },
+    "de": {
+     "translation": "ihr",
+     "example": {
+      "zh": "{你们}学习汉语吗？",
+      "pinyin": "{Nǐmen} xuéxí Hànyǔ ma?",
+      "text": "Lernt {ihr} Chinesisch?"
+     }
+    },
+    "it": {
+     "translation": "voi",
+     "example": {
+      "zh": "{你们}学习汉语吗？",
+      "pinyin": "{Nǐmen} xuéxí Hànyǔ ma?",
+      "text": "{Voi} studiate cinese?"
+     }
+    }
+   }
+  },
+  {
+   "chars": "他们",
+   "pinyin": "tāmen",
+   "ipa": "tʰa˥ mən",
+   "labels": [
+    "lesson7",
+    "pronouns"
+   ],
+   "lang": {
+    "es": {
+     "translation": "ellos",
+     "example": {
+      "zh": "{他们}是学生。",
+      "pinyin": "{Tāmen} shì xuésheng.",
+      "text": "{Ellos} son estudiantes."
+     }
+    },
+    "en": {
+     "translation": "they",
+     "example": {
+      "zh": "{他们}是学生。",
+      "pinyin": "{Tāmen} shì xuésheng.",
+      "text": "{They} are students."
+     }
+    },
+    "fr": {
+     "translation": "ils",
+     "example": {
+      "zh": "{他们}是学生。",
+      "pinyin": "{Tāmen} shì xuésheng.",
+      "text": "{Ils} sont étudiants."
+     }
+    },
+    "pt": {
+     "translation": "eles",
+     "example": {
+      "zh": "{他们}是学生。",
+      "pinyin": "{Tāmen} shì xuésheng.",
+      "text": "{Eles} são estudantes."
+     }
+    },
+    "de": {
+     "translation": "sie",
+     "example": {
+      "zh": "{他们}是学生。",
+      "pinyin": "{Tāmen} shì xuésheng.",
+      "text": "{Sie} sind Studenten."
+     }
+    },
+    "it": {
+     "translation": "loro",
+     "example": {
+      "zh": "{他们}是学生。",
+      "pinyin": "{Tāmen} shì xuésheng.",
+      "text": "{Loro} sono studenti."
+     }
+    }
+   }
+  },
+  {
+   "chars": "她们",
+   "pinyin": "tāmen",
+   "ipa": "tʰa˥ mən",
+   "labels": [
+    "lesson7",
+    "pronouns"
+   ],
+   "lang": {
+    "es": {
+     "translation": "ellas",
+     "example": {
+      "zh": "{她们}是老师。",
+      "pinyin": "{Tāmen} shì lǎoshī.",
+      "text": "{Ellas} son profesoras."
+     }
+    },
+    "en": {
+     "translation": "they (female)",
+     "example": {
+      "zh": "{她们}是老师。",
+      "pinyin": "{Tāmen} shì lǎoshī.",
+      "text": "{They} are teachers."
+     }
+    },
+    "fr": {
+     "translation": "elles",
+     "example": {
+      "zh": "{她们}是老师。",
+      "pinyin": "{Tāmen} shì lǎoshī.",
+      "text": "{Elles} sont professeures."
+     }
+    },
+    "pt": {
+     "translation": "elas",
+     "example": {
+      "zh": "{她们}是老师。",
+      "pinyin": "{Tāmen} shì lǎoshī.",
+      "text": "{Elas} são professoras."
+     }
+    },
+    "de": {
+     "translation": "sie (weiblich)",
+     "example": {
+      "zh": "{她们}是老师。",
+      "pinyin": "{Tāmen} shì lǎoshī.",
+      "text": "{Sie} sind Lehrerinnen."
+     }
+    },
+    "it": {
+     "translation": "loro (femminile)",
+     "example": {
+      "zh": "{她们}是老师。",
+      "pinyin": "{Tāmen} shì lǎoshī.",
+      "text": "{Loro} sono insegnanti."
+     }
+    }
+   }
+  },
+  {
+   "chars": "朋友",
+   "pinyin": "péngyou",
+   "ipa": "pʰɤŋ˧˥ joʊ",
+   "labels": [
+    "lesson7",
     "nouns",
-    "hsk1"
+    "people"
    ],
    "lang": {
     "es": {
-     "translation": "China",
+     "translation": "amigo",
      "example": {
-      "zh": "我想去{中国}。",
-      "pinyin": "Wǒ xiǎng qù {Zhōngguó}.",
-      "text": "Quiero ir a {China}."
+      "zh": "王大伟是我{朋友}。",
+      "pinyin": "Wáng Dàwěi shì wǒ {péngyou}.",
+      "text": "Wang Dawei es mi {amigo}."
      }
     },
     "en": {
-     "translation": "China",
+     "translation": "friend",
      "example": {
-      "zh": "我想去{中国}。",
-      "pinyin": "Wǒ xiǎng qù {Zhōngguó}.",
-      "text": "I want to go to {China}."
+      "zh": "王大伟是我{朋友}。",
+      "pinyin": "Wáng Dàwěi shì wǒ {péngyou}.",
+      "text": "Wang Dawei is my {friend}."
+     }
+    },
+    "fr": {
+     "translation": "ami",
+     "example": {
+      "zh": "王大伟是我{朋友}。",
+      "pinyin": "Wáng Dàwěi shì wǒ {péngyou}.",
+      "text": "Wang Dawei est mon {ami}."
+     }
+    },
+    "pt": {
+     "translation": "amigo",
+     "example": {
+      "zh": "王大伟是我{朋友}。",
+      "pinyin": "Wáng Dàwěi shì wǒ {péngyou}.",
+      "text": "Wang Dawei é meu {amigo}."
+     }
+    },
+    "de": {
+     "translation": "Freund",
+     "example": {
+      "zh": "王大伟是我{朋友}。",
+      "pinyin": "Wáng Dàwěi shì wǒ {péngyou}.",
+      "text": "Wang Dawei ist mein {Freund}."
+     }
+    },
+    "it": {
+     "translation": "amico",
+     "example": {
+      "zh": "王大伟是我{朋友}。",
+      "pinyin": "Wáng Dàwěi shì wǒ {péngyou}.",
+      "text": "Wang Dawei è mio {amico}."
      }
     }
    }
   },
   {
-   "chars": "今天",
-   "pinyin": "jīntiān",
-   "ipa": "tɕin˥ tʰjɛn˥",
+   "chars": "老师",
+   "pinyin": "lǎoshī",
+   "ipa": "lɑʊ˧˩˧ ʂɨ˥",
    "labels": [
-    "time",
-    "hsk1"
+    "lesson7",
+    "nouns",
+    "people"
    ],
    "lang": {
     "es": {
-     "translation": "hoy",
+     "translation": "profesor",
      "example": {
-      "zh": "{今天}天气很好。",
-      "pinyin": "{Jīntiān} tiānqì hěn hǎo.",
-      "text": "{Hoy} hace muy buen tiempo."
+      "zh": "{老师}好！",
+      "pinyin": "{Lǎoshī} hǎo!",
+      "text": "¡Hola, {profesor/a}!"
      }
     },
     "en": {
-     "translation": "today",
+     "translation": "teacher",
      "example": {
-      "zh": "{今天}天气很好。",
-      "pinyin": "{Jīntiān} tiānqì hěn hǎo.",
-      "text": "The weather is very nice {today}."
+      "zh": "{老师}好！",
+      "pinyin": "{Lǎoshī} hǎo!",
+      "text": "Hello, {teacher}!"
+     }
+    },
+    "fr": {
+     "translation": "professeur",
+     "example": {
+      "zh": "{老师}好！",
+      "pinyin": "{Lǎoshī} hǎo!",
+      "text": "Bonjour, {professeur(e)} !"
+     }
+    },
+    "pt": {
+     "translation": "professor",
+     "example": {
+      "zh": "{老师}好！",
+      "pinyin": "{Lǎoshī} hǎo!",
+      "text": "Olá, {professor/a}!"
+     }
+    },
+    "de": {
+     "translation": "Lehrer",
+     "example": {
+      "zh": "{老师}好！",
+      "pinyin": "{Lǎoshī} hǎo!",
+      "text": "Hallo, {Lehrer(in)}!"
+     }
+    },
+    "it": {
+     "translation": "insegnante; professore",
+     "example": {
+      "zh": "{老师}好！",
+      "pinyin": "{Lǎoshī} hǎo!",
+      "text": "Buongiorno, {professore/ssa}!"
      }
     }
    }
   },
   {
-   "chars": "喜欢",
-   "pinyin": "xǐhuan",
-   "ipa": "ɕi˧˩˧ xwan",
+   "chars": "也",
+   "pinyin": "yě",
+   "ipa": "jɛ˧˩˧",
    "labels": [
+    "lesson7",
+    "adverbs"
+   ],
+   "lang": {
+    "es": {
+     "translation": "también",
+     "example": {
+      "zh": "马丁是学生，王大伟{也}是学生。",
+      "pinyin": "Mǎdīng shì xuésheng, Wáng Dàwěi {yě} shì xuésheng.",
+      "text": "Martín es estudiante, Wang Dawei {también} es estudiante."
+     }
+    },
+    "en": {
+     "translation": "also; too",
+     "example": {
+      "zh": "马丁是学生，王大伟{也}是学生。",
+      "pinyin": "Mǎdīng shì xuésheng, Wáng Dàwěi {yě} shì xuésheng.",
+      "text": "Martin is a student, Wang Dawei is {also} a student."
+     }
+    },
+    "fr": {
+     "translation": "aussi",
+     "example": {
+      "zh": "马丁是学生，王大伟{也}是学生。",
+      "pinyin": "Mǎdīng shì xuésheng, Wáng Dàwěi {yě} shì xuésheng.",
+      "text": "Martin est étudiant, Wang Dawei est {aussi} étudiant."
+     }
+    },
+    "pt": {
+     "translation": "também",
+     "example": {
+      "zh": "马丁是学生，王大伟{也}是学生。",
+      "pinyin": "Mǎdīng shì xuésheng, Wáng Dàwěi {yě} shì xuésheng.",
+      "text": "Martin é estudante, Wang Dawei {também} é estudante."
+     }
+    },
+    "de": {
+     "translation": "auch",
+     "example": {
+      "zh": "马丁是学生，王大伟{也}是学生。",
+      "pinyin": "Mǎdīng shì xuésheng, Wáng Dàwěi {yě} shì xuésheng.",
+      "text": "Martin ist Student, Wang Dawei ist {auch} Student."
+     }
+    },
+    "it": {
+     "translation": "anche",
+     "example": {
+      "zh": "马丁是学生，王大伟{也}是学生。",
+      "pinyin": "Mǎdīng shì xuésheng, Wáng Dàwěi {yě} shì xuésheng.",
+      "text": "Martino è studente, Wang Dawei è {anche} studente."
+     }
+    }
+   }
+  },
+  {
+   "chars": "教",
+   "pinyin": "jiāo",
+   "ipa": "tɕjɑʊ˥",
+   "labels": [
+    "lesson7",
+    "verbs"
+   ],
+   "lang": {
+    "es": {
+     "translation": "enseñar",
+     "example": {
+      "zh": "爱琳娜{教}汉语。",
+      "pinyin": "Àilínnà {jiāo} Hànyǔ.",
+      "text": "Elena {enseña} chino."
+     }
+    },
+    "en": {
+     "translation": "to teach",
+     "example": {
+      "zh": "爱琳娜{教}汉语。",
+      "pinyin": "Àilínnà {jiāo} Hànyǔ.",
+      "text": "Elena {teaches} Chinese."
+     }
+    },
+    "fr": {
+     "translation": "enseigner",
+     "example": {
+      "zh": "爱琳娜{教}汉语。",
+      "pinyin": "Àilínnà {jiāo} Hànyǔ.",
+      "text": "Elena {enseigne} le chinois."
+     }
+    },
+    "pt": {
+     "translation": "ensinar",
+     "example": {
+      "zh": "爱琳娜{教}汉语。",
+      "pinyin": "Àilínnà {jiāo} Hànyǔ.",
+      "text": "Elena {ensina} chinês."
+     }
+    },
+    "de": {
+     "translation": "unterrichten",
+     "example": {
+      "zh": "爱琳娜{教}汉语。",
+      "pinyin": "Àilínnà {jiāo} Hànyǔ.",
+      "text": "Elena {unterrichtet} Chinesisch."
+     }
+    },
+    "it": {
+     "translation": "insegnare",
+     "example": {
+      "zh": "爱琳娜{教}汉语。",
+      "pinyin": "Àilínnà {jiāo} Hànyǔ.",
+      "text": "Elena {insegna} cinese."
+     }
+    }
+   }
+  },
+  {
+   "chars": "大",
+   "pinyin": "dà",
+   "ipa": "ta˥˩",
+   "labels": [
+    "lesson7",
+    "adjectives"
+   ],
+   "lang": {
+    "es": {
+     "translation": "grande",
+     "example": {
+      "zh": "中国是{大}国。",
+      "pinyin": "Zhōngguó shì {dà} guó.",
+      "text": "China es un país {grande}."
+     }
+    },
+    "en": {
+     "translation": "big",
+     "example": {
+      "zh": "中国是{大}国。",
+      "pinyin": "Zhōngguó shì {dà} guó.",
+      "text": "China is a {big} country."
+     }
+    },
+    "fr": {
+     "translation": "grand",
+     "example": {
+      "zh": "中国是{大}国。",
+      "pinyin": "Zhōngguó shì {dà} guó.",
+      "text": "La Chine est un {grand} pays."
+     }
+    },
+    "pt": {
+     "translation": "grande",
+     "example": {
+      "zh": "中国是{大}国。",
+      "pinyin": "Zhōngguó shì {dà} guó.",
+      "text": "A China é um país {grande}."
+     }
+    },
+    "de": {
+     "translation": "groß",
+     "example": {
+      "zh": "中国是{大}国。",
+      "pinyin": "Zhōngguó shì {dà} guó.",
+      "text": "China ist ein {großes} Land."
+     }
+    },
+    "it": {
+     "translation": "grande",
+     "example": {
+      "zh": "中国是{大}国。",
+      "pinyin": "Zhōngguó shì {dà} guó.",
+      "text": "La Cina è un paese {grande}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "爱琳娜",
+   "pinyin": "Àilínnà",
+   "ipa": "aɪ˥˩ lin˧˥ na˥˩",
+   "labels": [
+    "lesson7",
+    "names"
+   ],
+   "lang": {
+    "es": {
+     "translation": "Elena",
+     "example": {
+      "zh": "{爱琳娜}是老师。",
+      "pinyin": "{Àilínnà} shì lǎoshī.",
+      "text": "{Elena} es profesora."
+     }
+    },
+    "en": {
+     "translation": "Elena",
+     "example": {
+      "zh": "{爱琳娜}是老师。",
+      "pinyin": "{Àilínnà} shì lǎoshī.",
+      "text": "{Elena} is a teacher."
+     }
+    },
+    "fr": {
+     "translation": "Elena",
+     "example": {
+      "zh": "{爱琳娜}是老师。",
+      "pinyin": "{Àilínnà} shì lǎoshī.",
+      "text": "{Elena} est professeure."
+     }
+    },
+    "pt": {
+     "translation": "Elena",
+     "example": {
+      "zh": "{爱琳娜}是老师。",
+      "pinyin": "{Àilínnà} shì lǎoshī.",
+      "text": "{Elena} é professora."
+     }
+    },
+    "de": {
+     "translation": "Elena",
+     "example": {
+      "zh": "{爱琳娜}是老师。",
+      "pinyin": "{Àilínnà} shì lǎoshī.",
+      "text": "{Elena} ist Lehrerin."
+     }
+    },
+    "it": {
+     "translation": "Elena",
+     "example": {
+      "zh": "{爱琳娜}是老师。",
+      "pinyin": "{Àilínnà} shì lǎoshī.",
+      "text": "{Elena} è insegnante."
+     }
+    }
+   }
+  },
+  {
+   "chars": "爸爸",
+   "pinyin": "bàba",
+   "ipa": "pa˥˩ pa",
+   "labels": [
+    "lesson8",
+    "nouns",
+    "family"
+   ],
+   "lang": {
+    "es": {
+     "translation": "padre; papá",
+     "example": {
+      "zh": "我{爸爸}是老师。",
+      "pinyin": "Wǒ {bàba} shì lǎoshī.",
+      "text": "Mi {padre} es profesor."
+     }
+    },
+    "en": {
+     "translation": "father; dad",
+     "example": {
+      "zh": "我{爸爸}是老师。",
+      "pinyin": "Wǒ {bàba} shì lǎoshī.",
+      "text": "My {father} is a teacher."
+     }
+    },
+    "fr": {
+     "translation": "père; papa",
+     "example": {
+      "zh": "我{爸爸}是老师。",
+      "pinyin": "Wǒ {bàba} shì lǎoshī.",
+      "text": "Mon {père} est professeur."
+     }
+    },
+    "pt": {
+     "translation": "pai",
+     "example": {
+      "zh": "我{爸爸}是老师。",
+      "pinyin": "Wǒ {bàba} shì lǎoshī.",
+      "text": "Meu {pai} é professor."
+     }
+    },
+    "de": {
+     "translation": "Vater; Papa",
+     "example": {
+      "zh": "我{爸爸}是老师。",
+      "pinyin": "Wǒ {bàba} shì lǎoshī.",
+      "text": "Mein {Vater} ist Lehrer."
+     }
+    },
+    "it": {
+     "translation": "padre; papà",
+     "example": {
+      "zh": "我{爸爸}是老师。",
+      "pinyin": "Wǒ {bàba} shì lǎoshī.",
+      "text": "Mio {padre} è insegnante."
+     }
+    }
+   }
+  },
+  {
+   "chars": "妈妈",
+   "pinyin": "māma",
+   "ipa": "ma˥ ma",
+   "labels": [
+    "lesson8",
+    "nouns",
+    "family"
+   ],
+   "lang": {
+    "es": {
+     "translation": "madre; mamá",
+     "example": {
+      "zh": "我{妈妈}是医生。",
+      "pinyin": "Wǒ {māma} shì yīshēng.",
+      "text": "Mi {madre} es médica."
+     }
+    },
+    "en": {
+     "translation": "mother; mom",
+     "example": {
+      "zh": "我{妈妈}是医生。",
+      "pinyin": "Wǒ {māma} shì yīshēng.",
+      "text": "My {mother} is a doctor."
+     }
+    },
+    "fr": {
+     "translation": "mère; maman",
+     "example": {
+      "zh": "我{妈妈}是医生。",
+      "pinyin": "Wǒ {māma} shì yīshēng.",
+      "text": "Ma {mère} est médecin."
+     }
+    },
+    "pt": {
+     "translation": "mãe",
+     "example": {
+      "zh": "我{妈妈}是医生。",
+      "pinyin": "Wǒ {māma} shì yīshēng.",
+      "text": "Minha {mãe} é médica."
+     }
+    },
+    "de": {
+     "translation": "Mutter; Mama",
+     "example": {
+      "zh": "我{妈妈}是医生。",
+      "pinyin": "Wǒ {māma} shì yīshēng.",
+      "text": "Meine {Mutter} ist Ärztin."
+     }
+    },
+    "it": {
+     "translation": "madre; mamma",
+     "example": {
+      "zh": "我{妈妈}是医生。",
+      "pinyin": "Wǒ {māma} shì yīshēng.",
+      "text": "Mia {madre} è dottoressa."
+     }
+    }
+   }
+  },
+  {
+   "chars": "爷爷",
+   "pinyin": "yéye",
+   "ipa": "jɛ˧˥ jɛ",
+   "labels": [
+    "lesson8",
+    "nouns",
+    "family"
+   ],
+   "lang": {
+    "es": {
+     "translation": "abuelo paterno",
+     "example": {
+      "zh": "我{爷爷}是老师。",
+      "pinyin": "Wǒ {yéye} shì lǎoshī.",
+      "text": "Mi {abuelo} es profesor."
+     }
+    },
+    "en": {
+     "translation": "paternal grandfather",
+     "example": {
+      "zh": "我{爷爷}是老师。",
+      "pinyin": "Wǒ {yéye} shì lǎoshī.",
+      "text": "My {grandfather} is a teacher."
+     }
+    },
+    "fr": {
+     "translation": "grand-père paternel",
+     "example": {
+      "zh": "我{爷爷}是老师。",
+      "pinyin": "Wǒ {yéye} shì lǎoshī.",
+      "text": "Mon {grand-père} est professeur."
+     }
+    },
+    "pt": {
+     "translation": "avô paterno",
+     "example": {
+      "zh": "我{爷爷}是老师。",
+      "pinyin": "Wǒ {yéye} shì lǎoshī.",
+      "text": "Meu {avô} é professor."
+     }
+    },
+    "de": {
+     "translation": "Großvater väterlicherseits",
+     "example": {
+      "zh": "我{爷爷}是老师。",
+      "pinyin": "Wǒ {yéye} shì lǎoshī.",
+      "text": "Mein {Großvater} ist Lehrer."
+     }
+    },
+    "it": {
+     "translation": "nonno paterno",
+     "example": {
+      "zh": "我{爷爷}是老师。",
+      "pinyin": "Wǒ {yéye} shì lǎoshī.",
+      "text": "Mio {nonno} è insegnante."
+     }
+    }
+   }
+  },
+  {
+   "chars": "奶奶",
+   "pinyin": "nǎinai",
+   "ipa": "naɪ˧˩˧ naɪ",
+   "labels": [
+    "lesson8",
+    "nouns",
+    "family"
+   ],
+   "lang": {
+    "es": {
+     "translation": "abuela paterna",
+     "example": {
+      "zh": "我{奶奶}在医院。",
+      "pinyin": "Wǒ {nǎinai} zài yīyuàn.",
+      "text": "Mi {abuela} está en el hospital."
+     }
+    },
+    "en": {
+     "translation": "paternal grandmother",
+     "example": {
+      "zh": "我{奶奶}在医院。",
+      "pinyin": "Wǒ {nǎinai} zài yīyuàn.",
+      "text": "My {grandmother} is at the hospital."
+     }
+    },
+    "fr": {
+     "translation": "grand-mère paternelle",
+     "example": {
+      "zh": "我{奶奶}在医院。",
+      "pinyin": "Wǒ {nǎinai} zài yīyuàn.",
+      "text": "Ma {grand-mère} est à l'hôpital."
+     }
+    },
+    "pt": {
+     "translation": "avó paterna",
+     "example": {
+      "zh": "我{奶奶}在医院。",
+      "pinyin": "Wǒ {nǎinai} zài yīyuàn.",
+      "text": "Minha {avó} está no hospital."
+     }
+    },
+    "de": {
+     "translation": "Großmutter väterlicherseits",
+     "example": {
+      "zh": "我{奶奶}在医院。",
+      "pinyin": "Wǒ {nǎinai} zài yīyuàn.",
+      "text": "Meine {Großmutter} ist im Krankenhaus."
+     }
+    },
+    "it": {
+     "translation": "nonna paterna",
+     "example": {
+      "zh": "我{奶奶}在医院。",
+      "pinyin": "Wǒ {nǎinai} zài yīyuàn.",
+      "text": "Mia {nonna} è in ospedale."
+     }
+    }
+   }
+  },
+  {
+   "chars": "哥哥",
+   "pinyin": "gēge",
+   "ipa": "kɤ˥ kɤ",
+   "labels": [
+    "lesson8",
+    "nouns",
+    "family"
+   ],
+   "lang": {
+    "es": {
+     "translation": "hermano mayor",
+     "example": {
+      "zh": "我{哥哥}学习汉语。",
+      "pinyin": "Wǒ {gēge} xuéxí Hànyǔ.",
+      "text": "Mi {hermano mayor} estudia chino."
+     }
+    },
+    "en": {
+     "translation": "older brother",
+     "example": {
+      "zh": "我{哥哥}学习汉语。",
+      "pinyin": "Wǒ {gēge} xuéxí Hànyǔ.",
+      "text": "My {older brother} studies Chinese."
+     }
+    },
+    "fr": {
+     "translation": "grand frère",
+     "example": {
+      "zh": "我{哥哥}学习汉语。",
+      "pinyin": "Wǒ {gēge} xuéxí Hànyǔ.",
+      "text": "Mon {grand frère} étudie le chinois."
+     }
+    },
+    "pt": {
+     "translation": "irmão mais velho",
+     "example": {
+      "zh": "我{哥哥}学习汉语。",
+      "pinyin": "Wǒ {gēge} xuéxí Hànyǔ.",
+      "text": "Meu {irmão mais velho} estuda chinês."
+     }
+    },
+    "de": {
+     "translation": "älterer Bruder",
+     "example": {
+      "zh": "我{哥哥}学习汉语。",
+      "pinyin": "Wǒ {gēge} xuéxí Hànyǔ.",
+      "text": "Mein {älterer Bruder} lernt Chinesisch."
+     }
+    },
+    "it": {
+     "translation": "fratello maggiore",
+     "example": {
+      "zh": "我{哥哥}学习汉语。",
+      "pinyin": "Wǒ {gēge} xuéxí Hànyǔ.",
+      "text": "Mio {fratello maggiore} studia cinese."
+     }
+    }
+   }
+  },
+  {
+   "chars": "姐姐",
+   "pinyin": "jiějie",
+   "ipa": "tɕjɛ˧˩˧ tɕjɛ",
+   "labels": [
+    "lesson8",
+    "nouns",
+    "family"
+   ],
+   "lang": {
+    "es": {
+     "translation": "hermana mayor",
+     "example": {
+      "zh": "我{姐姐}是学生。",
+      "pinyin": "Wǒ {jiějie} shì xuésheng.",
+      "text": "Mi {hermana mayor} es estudiante."
+     }
+    },
+    "en": {
+     "translation": "older sister",
+     "example": {
+      "zh": "我{姐姐}是学生。",
+      "pinyin": "Wǒ {jiějie} shì xuésheng.",
+      "text": "My {older sister} is a student."
+     }
+    },
+    "fr": {
+     "translation": "grande sœur",
+     "example": {
+      "zh": "我{姐姐}是学生。",
+      "pinyin": "Wǒ {jiějie} shì xuésheng.",
+      "text": "Ma {grande sœur} est étudiante."
+     }
+    },
+    "pt": {
+     "translation": "irmã mais velha",
+     "example": {
+      "zh": "我{姐姐}是学生。",
+      "pinyin": "Wǒ {jiějie} shì xuésheng.",
+      "text": "Minha {irmã mais velha} é estudante."
+     }
+    },
+    "de": {
+     "translation": "ältere Schwester",
+     "example": {
+      "zh": "我{姐姐}是学生。",
+      "pinyin": "Wǒ {jiějie} shì xuésheng.",
+      "text": "Meine {ältere Schwester} ist Studentin."
+     }
+    },
+    "it": {
+     "translation": "sorella maggiore",
+     "example": {
+      "zh": "我{姐姐}是学生。",
+      "pinyin": "Wǒ {jiějie} shì xuésheng.",
+      "text": "Mia {sorella maggiore} è studentessa."
+     }
+    }
+   }
+  },
+  {
+   "chars": "弟弟",
+   "pinyin": "dìdi",
+   "ipa": "ti˥˩ ti",
+   "labels": [
+    "lesson8",
+    "nouns",
+    "family"
+   ],
+   "lang": {
+    "es": {
+     "translation": "hermano menor",
+     "example": {
+      "zh": "我{弟弟}是学生。",
+      "pinyin": "Wǒ {dìdi} shì xuésheng.",
+      "text": "Mi {hermano menor} es estudiante."
+     }
+    },
+    "en": {
+     "translation": "younger brother",
+     "example": {
+      "zh": "我{弟弟}是学生。",
+      "pinyin": "Wǒ {dìdi} shì xuésheng.",
+      "text": "My {younger brother} is a student."
+     }
+    },
+    "fr": {
+     "translation": "petit frère",
+     "example": {
+      "zh": "我{弟弟}是学生。",
+      "pinyin": "Wǒ {dìdi} shì xuésheng.",
+      "text": "Mon {petit frère} est étudiant."
+     }
+    },
+    "pt": {
+     "translation": "irmão mais novo",
+     "example": {
+      "zh": "我{弟弟}是学生。",
+      "pinyin": "Wǒ {dìdi} shì xuésheng.",
+      "text": "Meu {irmão mais novo} é estudante."
+     }
+    },
+    "de": {
+     "translation": "jüngerer Bruder",
+     "example": {
+      "zh": "我{弟弟}是学生。",
+      "pinyin": "Wǒ {dìdi} shì xuésheng.",
+      "text": "Mein {jüngerer Bruder} ist Student."
+     }
+    },
+    "it": {
+     "translation": "fratello minore",
+     "example": {
+      "zh": "我{弟弟}是学生。",
+      "pinyin": "Wǒ {dìdi} shì xuésheng.",
+      "text": "Mio {fratello minore} è studente."
+     }
+    }
+   }
+  },
+  {
+   "chars": "妹妹",
+   "pinyin": "mèimei",
+   "ipa": "meɪ˥˩ meɪ",
+   "labels": [
+    "lesson8",
+    "nouns",
+    "family"
+   ],
+   "lang": {
+    "es": {
+     "translation": "hermana menor",
+     "example": {
+      "zh": "我{妹妹}也是学生。",
+      "pinyin": "Wǒ {mèimei} yě shì xuésheng.",
+      "text": "Mi {hermana menor} también es estudiante."
+     }
+    },
+    "en": {
+     "translation": "younger sister",
+     "example": {
+      "zh": "我{妹妹}也是学生。",
+      "pinyin": "Wǒ {mèimei} yě shì xuésheng.",
+      "text": "My {younger sister} is also a student."
+     }
+    },
+    "fr": {
+     "translation": "petite sœur",
+     "example": {
+      "zh": "我{妹妹}也是学生。",
+      "pinyin": "Wǒ {mèimei} yě shì xuésheng.",
+      "text": "Ma {petite sœur} est aussi étudiante."
+     }
+    },
+    "pt": {
+     "translation": "irmã mais nova",
+     "example": {
+      "zh": "我{妹妹}也是学生。",
+      "pinyin": "Wǒ {mèimei} yě shì xuésheng.",
+      "text": "Minha {irmã mais nova} também é estudante."
+     }
+    },
+    "de": {
+     "translation": "jüngere Schwester",
+     "example": {
+      "zh": "我{妹妹}也是学生。",
+      "pinyin": "Wǒ {mèimei} yě shì xuésheng.",
+      "text": "Meine {jüngere Schwester} ist auch Studentin."
+     }
+    },
+    "it": {
+     "translation": "sorella minore",
+     "example": {
+      "zh": "我{妹妹}也是学生。",
+      "pinyin": "Wǒ {mèimei} yě shì xuésheng.",
+      "text": "Mia {sorella minore} è anche studentessa."
+     }
+    }
+   }
+  },
+  {
+   "chars": "阿姨",
+   "pinyin": "āyí",
+   "ipa": "a˥ i˧˥",
+   "labels": [
+    "lesson8",
+    "nouns",
+    "family"
+   ],
+   "lang": {
+    "es": {
+     "translation": "tía (hermana de la madre)",
+     "example": {
+      "zh": "{阿姨}好！",
+      "pinyin": "{Āyí} hǎo!",
+      "text": "¡Hola, {tía}!"
+     }
+    },
+    "en": {
+     "translation": "aunt (mother's sister)",
+     "example": {
+      "zh": "{阿姨}好！",
+      "pinyin": "{Āyí} hǎo!",
+      "text": "Hello, {auntie}!"
+     }
+    },
+    "fr": {
+     "translation": "tante (sœur de la mère)",
+     "example": {
+      "zh": "{阿姨}好！",
+      "pinyin": "{Āyí} hǎo!",
+      "text": "Bonjour, {tata} !"
+     }
+    },
+    "pt": {
+     "translation": "tia (irmã da mãe)",
+     "example": {
+      "zh": "{阿姨}好！",
+      "pinyin": "{Āyí} hǎo!",
+      "text": "Olá, {tia}!"
+     }
+    },
+    "de": {
+     "translation": "Tante (Schwester der Mutter)",
+     "example": {
+      "zh": "{阿姨}好！",
+      "pinyin": "{Āyí} hǎo!",
+      "text": "Hallo, {Tante}!"
+     }
+    },
+    "it": {
+     "translation": "zia (sorella della madre)",
+     "example": {
+      "zh": "{阿姨}好！",
+      "pinyin": "{Āyí} hǎo!",
+      "text": "Ciao, {zia}!"
+     }
+    }
+   }
+  },
+  {
+   "chars": "叔叔",
+   "pinyin": "shūshu",
+   "ipa": "ʂu˥ ʂu",
+   "labels": [
+    "lesson8",
+    "nouns",
+    "family"
+   ],
+   "lang": {
+    "es": {
+     "translation": "tío (hermano menor del padre)",
+     "example": {
+      "zh": "我{叔叔}是医生。",
+      "pinyin": "Wǒ {shūshu} shì yīshēng.",
+      "text": "Mi {tío} es médico."
+     }
+    },
+    "en": {
+     "translation": "uncle (father's younger brother)",
+     "example": {
+      "zh": "我{叔叔}是医生。",
+      "pinyin": "Wǒ {shūshu} shì yīshēng.",
+      "text": "My {uncle} is a doctor."
+     }
+    },
+    "fr": {
+     "translation": "oncle (frère cadet du père)",
+     "example": {
+      "zh": "我{叔叔}是医生。",
+      "pinyin": "Wǒ {shūshu} shì yīshēng.",
+      "text": "Mon {oncle} est médecin."
+     }
+    },
+    "pt": {
+     "translation": "tio (irmão mais novo do pai)",
+     "example": {
+      "zh": "我{叔叔}是医生。",
+      "pinyin": "Wǒ {shūshu} shì yīshēng.",
+      "text": "Meu {tio} é médico."
+     }
+    },
+    "de": {
+     "translation": "Onkel (jüngerer Bruder des Vaters)",
+     "example": {
+      "zh": "我{叔叔}是医生。",
+      "pinyin": "Wǒ {shūshu} shì yīshēng.",
+      "text": "Mein {Onkel} ist Arzt."
+     }
+    },
+    "it": {
+     "translation": "zio (fratello minore del padre)",
+     "example": {
+      "zh": "我{叔叔}是医生。",
+      "pinyin": "Wǒ {shūshu} shì yīshēng.",
+      "text": "Mio {zio} è medico."
+     }
+    }
+   }
+  },
+  {
+   "chars": "在",
+   "pinyin": "zài",
+   "ipa": "tsaɪ˥˩",
+   "labels": [
+    "lesson8",
     "verbs",
-    "hsk1"
+    "prepositions"
    ],
    "lang": {
     "es": {
-     "translation": "gustar; que te guste",
+     "translation": "estar en",
      "example": {
-      "zh": "我{喜欢}喝茶。",
-      "pinyin": "Wǒ {xǐhuan} hē chá.",
-      "text": "Me {gusta} beber té."
+      "zh": "我{在}医院。",
+      "pinyin": "Wǒ {zài} yīyuàn.",
+      "text": "Yo {estoy} en el hospital."
      }
     },
     "en": {
-     "translation": "to like",
+     "translation": "to be at; in",
      "example": {
-      "zh": "我{喜欢}喝茶。",
-      "pinyin": "Wǒ {xǐhuan} hē chá.",
-      "text": "I {like} drinking tea."
+      "zh": "我{在}医院。",
+      "pinyin": "Wǒ {zài} yīyuàn.",
+      "text": "I am {at} the hospital."
+     }
+    },
+    "fr": {
+     "translation": "être à; dans",
+     "example": {
+      "zh": "我{在}医院。",
+      "pinyin": "Wǒ {zài} yīyuàn.",
+      "text": "Je suis {à} l'hôpital."
+     }
+    },
+    "pt": {
+     "translation": "estar em",
+     "example": {
+      "zh": "我{在}医院。",
+      "pinyin": "Wǒ {zài} yīyuàn.",
+      "text": "Eu {estou} no hospital."
+     }
+    },
+    "de": {
+     "translation": "sich befinden; in",
+     "example": {
+      "zh": "我{在}医院。",
+      "pinyin": "Wǒ {zài} yīyuàn.",
+      "text": "Ich bin {im} Krankenhaus."
+     }
+    },
+    "it": {
+     "translation": "essere in",
+     "example": {
+      "zh": "我{在}医院。",
+      "pinyin": "Wǒ {zài} yīyuàn.",
+      "text": "Io {sono} in ospedale."
      }
     }
    }
   },
   {
-   "chars": "电话",
-   "pinyin": "diànhuà",
-   "ipa": "tjɛn˥˩ xwa˥˩",
+   "chars": "哪儿",
+   "pinyin": "nǎr",
+   "ipa": "nɑɻ˧˩˧",
    "labels": [
+    "lesson8",
+    "questions",
+    "pronouns"
+   ],
+   "lang": {
+    "es": {
+     "translation": "dónde",
+     "example": {
+      "zh": "你在{哪儿}？",
+      "pinyin": "Nǐ zài {nǎr}?",
+      "text": "¿{Dónde} estás?"
+     }
+    },
+    "en": {
+     "translation": "where",
+     "example": {
+      "zh": "你在{哪儿}？",
+      "pinyin": "Nǐ zài {nǎr}?",
+      "text": "{Where} are you?"
+     }
+    },
+    "fr": {
+     "translation": "où",
+     "example": {
+      "zh": "你在{哪儿}？",
+      "pinyin": "Nǐ zài {nǎr}?",
+      "text": "{Où} es-tu ?"
+     }
+    },
+    "pt": {
+     "translation": "onde",
+     "example": {
+      "zh": "你在{哪儿}？",
+      "pinyin": "Nǐ zài {nǎr}?",
+      "text": "{Onde} você está?"
+     }
+    },
+    "de": {
+     "translation": "wo",
+     "example": {
+      "zh": "你在{哪儿}？",
+      "pinyin": "Nǐ zài {nǎr}?",
+      "text": "{Wo} bist du?"
+     }
+    },
+    "it": {
+     "translation": "dove",
+     "example": {
+      "zh": "你在{哪儿}？",
+      "pinyin": "Nǐ zài {nǎr}?",
+      "text": "{Dove} sei?"
+     }
+    }
+   }
+  },
+  {
+   "chars": "谁",
+   "pinyin": "shéi",
+   "ipa": "ʂeɪ˧˥",
+   "labels": [
+    "lesson8",
+    "questions",
+    "pronouns"
+   ],
+   "lang": {
+    "es": {
+     "translation": "quién",
+     "example": {
+      "zh": "这是{谁}？",
+      "pinyin": "Zhè shì {shéi}?",
+      "text": "¿{Quién} es este?"
+     }
+    },
+    "en": {
+     "translation": "who",
+     "example": {
+      "zh": "这是{谁}？",
+      "pinyin": "Zhè shì {shéi}?",
+      "text": "{Who} is this?"
+     }
+    },
+    "fr": {
+     "translation": "qui",
+     "example": {
+      "zh": "这是{谁}？",
+      "pinyin": "Zhè shì {shéi}?",
+      "text": "{Qui} est-ce ?"
+     }
+    },
+    "pt": {
+     "translation": "quem",
+     "example": {
+      "zh": "这是{谁}？",
+      "pinyin": "Zhè shì {shéi}?",
+      "text": "{Quem} é este?"
+     }
+    },
+    "de": {
+     "translation": "wer",
+     "example": {
+      "zh": "这是{谁}？",
+      "pinyin": "Zhè shì {shéi}?",
+      "text": "{Wer} ist das?"
+     }
+    },
+    "it": {
+     "translation": "chi",
+     "example": {
+      "zh": "这是{谁}？",
+      "pinyin": "Zhè shì {shéi}?",
+      "text": "{Chi} è questo?"
+     }
+    }
+   }
+  },
+  {
+   "chars": "呢",
+   "pinyin": "ne",
+   "ipa": "nɤ",
+   "labels": [
+    "lesson8",
+    "particles"
+   ],
+   "lang": {
+    "es": {
+     "translation": "partícula (¿y tú?)",
+     "example": {
+      "zh": "我在医院，你{呢}？",
+      "pinyin": "Wǒ zài yīyuàn, nǐ {ne}?",
+      "text": "Yo estoy en el hospital, ¿{y tú}?"
+     }
+    },
+    "en": {
+     "translation": "particle (and you?)",
+     "example": {
+      "zh": "我在医院，你{呢}？",
+      "pinyin": "Wǒ zài yīyuàn, nǐ {ne}?",
+      "text": "I'm at the hospital, {and you}?"
+     }
+    },
+    "fr": {
+     "translation": "particule (et toi ?)",
+     "example": {
+      "zh": "我在医院，你{呢}？",
+      "pinyin": "Wǒ zài yīyuàn, nǐ {ne}?",
+      "text": "Je suis à l'hôpital, {et toi} ?"
+     }
+    },
+    "pt": {
+     "translation": "partícula (e você?)",
+     "example": {
+      "zh": "我在医院，你{呢}？",
+      "pinyin": "Wǒ zài yīyuàn, nǐ {ne}?",
+      "text": "Eu estou no hospital, {e você}?"
+     }
+    },
+    "de": {
+     "translation": "Partikel (und du?)",
+     "example": {
+      "zh": "我在医院，你{呢}？",
+      "pinyin": "Wǒ zài yīyuàn, nǐ {ne}?",
+      "text": "Ich bin im Krankenhaus, {und du}?"
+     }
+    },
+    "it": {
+     "translation": "particella (e tu?)",
+     "example": {
+      "zh": "我在医院，你{呢}？",
+      "pinyin": "Wǒ zài yīyuàn, nǐ {ne}?",
+      "text": "Io sono in ospedale, {e tu}?"
+     }
+    }
+   }
+  },
+  {
+   "chars": "工作",
+   "pinyin": "gōngzuò",
+   "ipa": "kʊŋ˥ tswɔ˥˩",
+   "labels": [
+    "lesson8",
+    "verbs",
+    "nouns"
+   ],
+   "lang": {
+    "es": {
+     "translation": "trabajar; trabajo",
+     "example": {
+      "zh": "我爸爸在医院{工作}。",
+      "pinyin": "Wǒ bàba zài yīyuàn {gōngzuò}.",
+      "text": "Mi padre {trabaja} en el hospital."
+     }
+    },
+    "en": {
+     "translation": "to work; work",
+     "example": {
+      "zh": "我爸爸在医院{工作}。",
+      "pinyin": "Wǒ bàba zài yīyuàn {gōngzuò}.",
+      "text": "My father {works} at the hospital."
+     }
+    },
+    "fr": {
+     "translation": "travailler; travail",
+     "example": {
+      "zh": "我爸爸在医院{工作}。",
+      "pinyin": "Wǒ bàba zài yīyuàn {gōngzuò}.",
+      "text": "Mon père {travaille} à l'hôpital."
+     }
+    },
+    "pt": {
+     "translation": "trabalhar; trabalho",
+     "example": {
+      "zh": "我爸爸在医院{工作}。",
+      "pinyin": "Wǒ bàba zài yīyuàn {gōngzuò}.",
+      "text": "Meu pai {trabalha} no hospital."
+     }
+    },
+    "de": {
+     "translation": "arbeiten; Arbeit",
+     "example": {
+      "zh": "我爸爸在医院{工作}。",
+      "pinyin": "Wǒ bàba zài yīyuàn {gōngzuò}.",
+      "text": "Mein Vater {arbeitet} im Krankenhaus."
+     }
+    },
+    "it": {
+     "translation": "lavorare; lavoro",
+     "example": {
+      "zh": "我爸爸在医院{工作}。",
+      "pinyin": "Wǒ bàba zài yīyuàn {gōngzuò}.",
+      "text": "Mio padre {lavora} in ospedale."
+     }
+    }
+   }
+  },
+  {
+   "chars": "有",
+   "pinyin": "yǒu",
+   "ipa": "joʊ˧˩˧",
+   "labels": [
+    "lesson8",
+    "verbs"
+   ],
+   "lang": {
+    "es": {
+     "translation": "tener",
+     "example": {
+      "zh": "我{有}一个姐姐。",
+      "pinyin": "Wǒ {yǒu} yí ge jiějie.",
+      "text": "{Tengo} una hermana mayor."
+     }
+    },
+    "en": {
+     "translation": "to have",
+     "example": {
+      "zh": "我{有}一个姐姐。",
+      "pinyin": "Wǒ {yǒu} yí ge jiějie.",
+      "text": "I {have} an older sister."
+     }
+    },
+    "fr": {
+     "translation": "avoir",
+     "example": {
+      "zh": "我{有}一个姐姐。",
+      "pinyin": "Wǒ {yǒu} yí ge jiějie.",
+      "text": "J'{ai} une grande sœur."
+     }
+    },
+    "pt": {
+     "translation": "ter",
+     "example": {
+      "zh": "我{有}一个姐姐。",
+      "pinyin": "Wǒ {yǒu} yí ge jiějie.",
+      "text": "Eu {tenho} uma irmã mais velha."
+     }
+    },
+    "de": {
+     "translation": "haben",
+     "example": {
+      "zh": "我{有}一个姐姐。",
+      "pinyin": "Wǒ {yǒu} yí ge jiějie.",
+      "text": "Ich {habe} eine ältere Schwester."
+     }
+    },
+    "it": {
+     "translation": "avere",
+     "example": {
+      "zh": "我{有}一个姐姐。",
+      "pinyin": "Wǒ {yǒu} yí ge jiějie.",
+      "text": "Io {ho} una sorella maggiore."
+     }
+    }
+   }
+  },
+  {
+   "chars": "个",
+   "pinyin": "gè",
+   "ipa": "kɤ˥˩",
+   "labels": [
+    "lesson8",
+    "measure-words"
+   ],
+   "lang": {
+    "es": {
+     "translation": "clasificador general",
+     "example": {
+      "zh": "我有三{个}学生。",
+      "pinyin": "Wǒ yǒu sān {ge} xuésheng.",
+      "text": "Tengo {tres} estudiantes."
+     }
+    },
+    "en": {
+     "translation": "general measure word",
+     "example": {
+      "zh": "我有三{个}学生。",
+      "pinyin": "Wǒ yǒu sān {ge} xuésheng.",
+      "text": "I have {three} students."
+     }
+    },
+    "fr": {
+     "translation": "classificateur général",
+     "example": {
+      "zh": "我有三{个}学生。",
+      "pinyin": "Wǒ yǒu sān {ge} xuésheng.",
+      "text": "J'ai {trois} étudiant(e)s."
+     }
+    },
+    "pt": {
+     "translation": "classificador geral",
+     "example": {
+      "zh": "我有三{个}学生。",
+      "pinyin": "Wǒ yǒu sān {ge} xuésheng.",
+      "text": "Eu tenho {três} estudantes."
+     }
+    },
+    "de": {
+     "translation": "allgemeines Zählwort",
+     "example": {
+      "zh": "我有三{个}学生。",
+      "pinyin": "Wǒ yǒu sān {ge} xuésheng.",
+      "text": "Ich habe {drei} Studierende."
+     }
+    },
+    "it": {
+     "translation": "classificatore generico",
+     "example": {
+      "zh": "我有三{个}学生。",
+      "pinyin": "Wǒ yǒu sān {ge} xuésheng.",
+      "text": "Ho {tre} studenti/esse."
+     }
+    }
+   }
+  },
+  {
+   "chars": "医院",
+   "pinyin": "yīyuàn",
+   "ipa": "i˥ ɥœn˥˩",
+   "labels": [
+    "lesson8",
     "nouns",
-    "hsk1"
+    "places"
    ],
    "lang": {
     "es": {
-     "translation": "teléfono",
+     "translation": "hospital",
      "example": {
-      "zh": "请给我打{电话}。",
-      "pinyin": "Qǐng gěi wǒ dǎ {diànhuà}.",
-      "text": "Llámame por {teléfono}, por favor."
+      "zh": "我妈妈在{医院}。",
+      "pinyin": "Wǒ māma zài {yīyuàn}.",
+      "text": "Mi madre está en el {hospital}."
      }
     },
     "en": {
-     "translation": "telephone",
+     "translation": "hospital",
      "example": {
-      "zh": "请给我打{电话}。",
-      "pinyin": "Qǐng gěi wǒ dǎ {diànhuà}.",
-      "text": "Please call me on the {phone}."
+      "zh": "我妈妈在{医院}。",
+      "pinyin": "Wǒ māma zài {yīyuàn}.",
+      "text": "My mother is at the {hospital}."
+     }
+    },
+    "fr": {
+     "translation": "hôpital",
+     "example": {
+      "zh": "我妈妈在{医院}。",
+      "pinyin": "Wǒ māma zài {yīyuàn}.",
+      "text": "Ma mère est à l'{hôpital}."
+     }
+    },
+    "pt": {
+     "translation": "hospital",
+     "example": {
+      "zh": "我妈妈在{医院}。",
+      "pinyin": "Wǒ māma zài {yīyuàn}.",
+      "text": "Minha mãe está no {hospital}."
+     }
+    },
+    "de": {
+     "translation": "Krankenhaus",
+     "example": {
+      "zh": "我妈妈在{医院}。",
+      "pinyin": "Wǒ māma zài {yīyuàn}.",
+      "text": "Meine Mutter ist im {Krankenhaus}."
+     }
+    },
+    "it": {
+     "translation": "ospedale",
+     "example": {
+      "zh": "我妈妈在{医院}。",
+      "pinyin": "Wǒ māma zài {yīyuàn}.",
+      "text": "Mia madre è in {ospedale}."
      }
     }
    }
   },
   {
-   "chars": "图书馆",
-   "pinyin": "túshūguǎn",
-   "ipa": "tʰu˧˥ ʂu˥ kwan˧˩˧",
+   "chars": "医生",
+   "pinyin": "yīshēng",
+   "ipa": "i˥ ʂɤŋ˥",
    "labels": [
-    "places",
+    "lesson8",
     "nouns",
-    "hsk3"
+    "people"
    ],
    "lang": {
     "es": {
-     "translation": "biblioteca",
+     "translation": "médico",
      "example": {
-      "zh": "我们在{图书馆}学习。",
-      "pinyin": "Wǒmen zài {túshūguǎn} xuéxí.",
-      "text": "Estudiamos en la {biblioteca}."
+      "zh": "她是{医生}。",
+      "pinyin": "Tā shì {yīshēng}.",
+      "text": "Ella es {médica}."
      }
     },
     "en": {
-     "translation": "library",
+     "translation": "doctor",
      "example": {
-      "zh": "我们在{图书馆}学习。",
-      "pinyin": "Wǒmen zài {túshūguǎn} xuéxí.",
-      "text": "We study in the {library}."
+      "zh": "她是{医生}。",
+      "pinyin": "Tā shì {yīshēng}.",
+      "text": "She is a {doctor}."
+     }
+    },
+    "fr": {
+     "translation": "médecin",
+     "example": {
+      "zh": "她是{医生}。",
+      "pinyin": "Tā shì {yīshēng}.",
+      "text": "Elle est {médecin}."
+     }
+    },
+    "pt": {
+     "translation": "médico",
+     "example": {
+      "zh": "她是{医生}。",
+      "pinyin": "Tā shì {yīshēng}.",
+      "text": "Ela é {médica}."
+     }
+    },
+    "de": {
+     "translation": "Arzt",
+     "example": {
+      "zh": "她是{医生}。",
+      "pinyin": "Tā shì {yīshēng}.",
+      "text": "Sie ist {Ärztin}."
+     }
+    },
+    "it": {
+     "translation": "medico",
+     "example": {
+      "zh": "她是{医生}。",
+      "pinyin": "Tā shì {yīshēng}.",
+      "text": "Lei è {dottoressa}."
      }
     }
    }
   },
   {
-   "chars": "不客气",
-   "pinyin": "bú kèqi",
-   "ipa": "pu˧˥ kʰɤ˥˩ tɕʰi",
+   "chars": "教授",
+   "pinyin": "jiàoshòu",
+   "ipa": "tɕjɑʊ˥˩ ʂoʊ˥˩",
    "labels": [
-    "phrases",
-    "hsk2"
-   ],
-   "lang": {
-    "es": {
-     "translation": "de nada",
-     "example": {
-      "zh": "谢谢！——{不客气}。",
-      "pinyin": "Xièxie! — {Bú kèqi}.",
-      "text": "¡Gracias! — {De nada}."
-     }
-    },
-    "en": {
-     "translation": "you're welcome",
-     "example": {
-      "zh": "谢谢！——{不客气}。",
-      "pinyin": "Xièxie! — {Bú kèqi}.",
-      "text": "Thank you! — {You're welcome}."
-     }
-    }
-   }
-  },
-  {
-   "chars": "对不起",
-   "pinyin": "duìbuqǐ",
-   "ipa": "tweɪ˥˩ pu tɕʰi˧˩˧",
-   "labels": [
-    "phrases",
-    "hsk1"
-   ],
-   "lang": {
-    "es": {
-     "translation": "lo siento; perdón",
-     "example": {
-      "zh": "{对不起}，我来晚了。",
-      "pinyin": "{Duìbuqǐ}, wǒ lái wǎn le.",
-      "text": "{Lo siento}, he llegado tarde."
-     }
-    },
-    "en": {
-     "translation": "I'm sorry",
-     "example": {
-      "zh": "{对不起}，我来晚了。",
-      "pinyin": "{Duìbuqǐ}, wǒ lái wǎn le.",
-      "text": "{I'm sorry}, I'm late."
-     }
-    }
-   }
-  },
-  {
-   "chars": "没关系",
-   "pinyin": "méi guānxi",
-   "ipa": "meɪ˧˥ kwan˥ ɕi",
-   "labels": [
-    "phrases",
-    "hsk2"
-   ],
-   "lang": {
-    "es": {
-     "translation": "no pasa nada",
-     "example": {
-      "zh": "{没关系}，不用担心。",
-      "pinyin": "{Méi guānxi}, bú yòng dānxīn.",
-      "text": "{No pasa nada}, no te preocupes."
-     }
-    },
-    "en": {
-     "translation": "it doesn't matter",
-     "example": {
-      "zh": "{没关系}，不用担心。",
-      "pinyin": "{Méi guānxi}, bú yòng dānxīn.",
-      "text": "{It doesn't matter}, don't worry."
-     }
-    }
-   }
-  },
-  {
-   "chars": "咖啡馆",
-   "pinyin": "kāfēiguǎn",
-   "ipa": "kʰa˥ feɪ˥ kwan˧˩˧",
-   "labels": [
-    "places",
+    "lesson8",
     "nouns",
-    "hsk3"
+    "people"
    ],
    "lang": {
     "es": {
-     "translation": "cafetería",
+     "translation": "profesor universitario; catedrático",
      "example": {
-      "zh": "我在{咖啡馆}工作。",
-      "pinyin": "Wǒ zài {kāfēiguǎn} gōngzuò.",
-      "text": "Trabajo en una {cafetería}."
+      "zh": "爱琳娜是{教授}。",
+      "pinyin": "Àilínnà shì {jiàoshòu}.",
+      "text": "Elena es {catedrática}."
      }
     },
     "en": {
-     "translation": "café",
+     "translation": "professor",
      "example": {
-      "zh": "我在{咖啡馆}工作。",
-      "pinyin": "Wǒ zài {kāfēiguǎn} gōngzuò.",
-      "text": "I work in a {café}."
+      "zh": "爱琳娜是{教授}。",
+      "pinyin": "Àilínnà shì {jiàoshòu}.",
+      "text": "Elena is a {professor}."
+     }
+    },
+    "fr": {
+     "translation": "professeur d'université",
+     "example": {
+      "zh": "爱琳娜是{教授}。",
+      "pinyin": "Àilínnà shì {jiàoshòu}.",
+      "text": "Elena est {professeure} d'université."
+     }
+    },
+    "pt": {
+     "translation": "professor universitário; catedrático",
+     "example": {
+      "zh": "爱琳娜是{教授}。",
+      "pinyin": "Àilínnà shì {jiàoshòu}.",
+      "text": "Elena é {professora} universitária."
+     }
+    },
+    "de": {
+     "translation": "Professor",
+     "example": {
+      "zh": "爱琳娜是{教授}。",
+      "pinyin": "Àilínnà shì {jiàoshòu}.",
+      "text": "Elena ist {Professorin}."
+     }
+    },
+    "it": {
+     "translation": "professore universitario",
+     "example": {
+      "zh": "爱琳娜是{教授}。",
+      "pinyin": "Àilínnà shì {jiàoshòu}.",
+      "text": "Elena è {professoressa} universitaria."
      }
     }
    }
   },
   {
-   "chars": "出租车",
-   "pinyin": "chūzūchē",
-   "ipa": "ʈʂʰu˥ tsu˥ ʈʂʰɤ˥",
+   "chars": "系",
+   "pinyin": "xì",
+   "ipa": "ɕi˥˩",
    "labels": [
-    "transport",
-    "nouns",
-    "hsk3"
+    "lesson8",
+    "nouns"
    ],
    "lang": {
     "es": {
-     "translation": "taxi",
+     "translation": "departamento; facultad",
      "example": {
-      "zh": "我们坐{出租车}去。",
-      "pinyin": "Wǒmen zuò {chūzūchē} qù.",
-      "text": "Vamos en {taxi}."
+      "zh": "我妈妈在汉语{系}。",
+      "pinyin": "Wǒ māma zài Hànyǔ {xì}.",
+      "text": "Mi madre está en el {departamento} de chino."
      }
     },
     "en": {
-     "translation": "taxi",
+     "translation": "department; faculty",
      "example": {
-      "zh": "我们坐{出租车}去。",
-      "pinyin": "Wǒmen zuò {chūzūchē} qù.",
-      "text": "We are going by {taxi}."
+      "zh": "我妈妈在汉语{系}。",
+      "pinyin": "Wǒ māma zài Hànyǔ {xì}.",
+      "text": "My mother is in the Chinese {department}."
+     }
+    },
+    "fr": {
+     "translation": "département; faculté",
+     "example": {
+      "zh": "我妈妈在汉语{系}。",
+      "pinyin": "Wǒ māma zài Hànyǔ {xì}.",
+      "text": "Ma mère est au {département} de chinois."
+     }
+    },
+    "pt": {
+     "translation": "departamento; faculdade",
+     "example": {
+      "zh": "我妈妈在汉语{系}。",
+      "pinyin": "Wǒ māma zài Hànyǔ {xì}.",
+      "text": "Minha mãe está no {departamento} de chinês."
+     }
+    },
+    "de": {
+     "translation": "Fachbereich; Fakultät",
+     "example": {
+      "zh": "我妈妈在汉语{系}。",
+      "pinyin": "Wǒ māma zài Hànyǔ {xì}.",
+      "text": "Meine Mutter ist im {Fachbereich} Chinesisch."
+     }
+    },
+    "it": {
+     "translation": "dipartimento; facoltà",
+     "example": {
+      "zh": "我妈妈在汉语{系}。",
+      "pinyin": "Wǒ māma zài Hànyǔ {xì}.",
+      "text": "Mia madre è nel {dipartimento} di cinese."
+     }
+    }
+   }
+  },
+  {
+   "chars": "大学",
+   "pinyin": "dàxué",
+   "ipa": "ta˥˩ ɕɥœ˧˥",
+   "labels": [
+    "lesson8",
+    "nouns",
+    "places"
+   ],
+   "lang": {
+    "es": {
+     "translation": "universidad",
+     "example": {
+      "zh": "我姐姐在{大学}学习汉语。",
+      "pinyin": "Wǒ jiějie zài {dàxué} xuéxí Hànyǔ.",
+      "text": "Mi hermana mayor estudia chino en la {universidad}."
+     }
+    },
+    "en": {
+     "translation": "university",
+     "example": {
+      "zh": "我姐姐在{大学}学习汉语。",
+      "pinyin": "Wǒ jiějie zài {dàxué} xuéxí Hànyǔ.",
+      "text": "My older sister studies Chinese at the {university}."
+     }
+    },
+    "fr": {
+     "translation": "université",
+     "example": {
+      "zh": "我姐姐在{大学}学习汉语。",
+      "pinyin": "Wǒ jiějie zài {dàxué} xuéxí Hànyǔ.",
+      "text": "Ma grande sœur étudie le chinois à l'{université}."
+     }
+    },
+    "pt": {
+     "translation": "universidade",
+     "example": {
+      "zh": "我姐姐在{大学}学习汉语。",
+      "pinyin": "Wǒ jiějie zài {dàxué} xuéxí Hànyǔ.",
+      "text": "Minha irmã mais velha estuda chinês na {universidade}."
+     }
+    },
+    "de": {
+     "translation": "Universität",
+     "example": {
+      "zh": "我姐姐在{大学}学习汉语。",
+      "pinyin": "Wǒ jiějie zài {dàxué} xuéxí Hànyǔ.",
+      "text": "Meine ältere Schwester lernt Chinesisch an der {Universität}."
+     }
+    },
+    "it": {
+     "translation": "università",
+     "example": {
+      "zh": "我姐姐在{大学}学习汉语。",
+      "pinyin": "Wǒ jiějie zài {dàxué} xuéxí Hànyǔ.",
+      "text": "Mia sorella maggiore studia cinese all'{università}."
      }
     }
    }
   },
   {
    "chars": "大学生",
-   "pinyin": "dàxuéshēng",
-   "ipa": "ta˥˩ ɕɥœ˧˥ ʂɤŋ˥",
+   "pinyin": "dàxuésheng",
+   "ipa": "ta˥˩ ɕɥœ˧˥ ʂɤŋ",
    "labels": [
-    "people",
+    "lesson8",
     "nouns",
-    "hsk3"
+    "people"
    ],
    "lang": {
     "es": {
-     "translation": "estudiante universitario/a",
+     "translation": "estudiante universitario",
      "example": {
-      "zh": "他是{大学生}。",
-      "pinyin": "Tā shì {dàxuéshēng}.",
-      "text": "Él es {estudiante universitario}."
+      "zh": "我弟弟是{大学生}。",
+      "pinyin": "Wǒ dìdi shì {dàxuésheng}.",
+      "text": "Mi hermano menor es {estudiante universitario}."
      }
     },
     "en": {
      "translation": "university student",
      "example": {
-      "zh": "他是{大学生}。",
-      "pinyin": "Tā shì {dàxuéshēng}.",
-      "text": "He is a {university student}."
+      "zh": "我弟弟是{大学生}。",
+      "pinyin": "Wǒ dìdi shì {dàxuésheng}.",
+      "text": "My younger brother is a {university student}."
+     }
+    },
+    "fr": {
+     "translation": "étudiant (à l'université)",
+     "example": {
+      "zh": "我弟弟是{大学生}。",
+      "pinyin": "Wǒ dìdi shì {dàxuésheng}.",
+      "text": "Mon petit frère est {étudiant à l'université}."
+     }
+    },
+    "pt": {
+     "translation": "estudante universitário",
+     "example": {
+      "zh": "我弟弟是{大学生}。",
+      "pinyin": "Wǒ dìdi shì {dàxuésheng}.",
+      "text": "Meu irmão mais novo é {universitário}."
+     }
+    },
+    "de": {
+     "translation": "Student (an der Universität)",
+     "example": {
+      "zh": "我弟弟是{大学生}。",
+      "pinyin": "Wǒ dìdi shì {dàxuésheng}.",
+      "text": "Mein jüngerer Bruder ist {Student} an der Universität."
+     }
+    },
+    "it": {
+     "translation": "studente universitario",
+     "example": {
+      "zh": "我弟弟是{大学生}。",
+      "pinyin": "Wǒ dìdi shì {dàxuésheng}.",
+      "text": "Mio fratello minore è {studente universitario}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "李芳",
+   "pinyin": "Lǐ Fāng",
+   "ipa": "li˧˩˧ fɑŋ˥",
+   "labels": [
+    "lesson8",
+    "names"
+   ],
+   "lang": {
+    "es": {
+     "translation": "Li Fang",
+     "example": {
+      "zh": "{李芳}学习汉语。",
+      "pinyin": "{Lǐ Fāng} xuéxí Hànyǔ.",
+      "text": "{Li Fang} estudia chino."
+     }
+    },
+    "en": {
+     "translation": "Li Fang",
+     "example": {
+      "zh": "{李芳}学习汉语。",
+      "pinyin": "{Lǐ Fāng} xuéxí Hànyǔ.",
+      "text": "{Li Fang} studies Chinese."
+     }
+    },
+    "fr": {
+     "translation": "Li Fang",
+     "example": {
+      "zh": "{李芳}学习汉语。",
+      "pinyin": "{Lǐ Fāng} xuéxí Hànyǔ.",
+      "text": "{Li Fang} étudie le chinois."
+     }
+    },
+    "pt": {
+     "translation": "Li Fang",
+     "example": {
+      "zh": "{李芳}学习汉语。",
+      "pinyin": "{Lǐ Fāng} xuéxí Hànyǔ.",
+      "text": "{Li Fang} estuda chinês."
+     }
+    },
+    "de": {
+     "translation": "Li Fang",
+     "example": {
+      "zh": "{李芳}学习汉语。",
+      "pinyin": "{Lǐ Fāng} xuéxí Hànyǔ.",
+      "text": "{Li Fang} lernt Chinesisch."
+     }
+    },
+    "it": {
+     "translation": "Li Fang",
+     "example": {
+      "zh": "{李芳}学习汉语。",
+      "pinyin": "{Lǐ Fāng} xuéxí Hànyǔ.",
+      "text": "{Li Fang} studia cinese."
+     }
+    }
+   }
+  },
+  {
+   "chars": "玛丽亚",
+   "pinyin": "Mǎlìyà",
+   "ipa": "ma˧˩˧ li˥˩ ja˥˩",
+   "labels": [
+    "lesson8",
+    "names"
+   ],
+   "lang": {
+    "es": {
+     "translation": "María",
+     "example": {
+      "zh": "{玛丽亚}是我妈妈。",
+      "pinyin": "{Mǎlìyà} shì wǒ māma.",
+      "text": "{María} es mi madre."
+     }
+    },
+    "en": {
+     "translation": "Maria",
+     "example": {
+      "zh": "{玛丽亚}是我妈妈。",
+      "pinyin": "{Mǎlìyà} shì wǒ māma.",
+      "text": "{Maria} is my mother."
+     }
+    },
+    "fr": {
+     "translation": "Maria",
+     "example": {
+      "zh": "{玛丽亚}是我妈妈。",
+      "pinyin": "{Mǎlìyà} shì wǒ māma.",
+      "text": "{Maria} est ma mère."
+     }
+    },
+    "pt": {
+     "translation": "Maria",
+     "example": {
+      "zh": "{玛丽亚}是我妈妈。",
+      "pinyin": "{Mǎlìyà} shì wǒ māma.",
+      "text": "{Maria} é minha mãe."
+     }
+    },
+    "de": {
+     "translation": "Maria",
+     "example": {
+      "zh": "{玛丽亚}是我妈妈。",
+      "pinyin": "{Mǎlìyà} shì wǒ māma.",
+      "text": "{Maria} ist meine Mutter."
+     }
+    },
+    "it": {
+     "translation": "Maria",
+     "example": {
+      "zh": "{玛丽亚}是我妈妈。",
+      "pinyin": "{Mǎlìyà} shì wǒ māma.",
+      "text": "{Maria} è mia madre."
      }
     }
    }
