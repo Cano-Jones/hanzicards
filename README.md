@@ -93,7 +93,7 @@ cd web && python3 -m http.server 8000       # try it at http://localhost:8000
 
 Tap the card to flip it, then swipe right (right) or left (wrong), or use the buttons (keyboard: space, ←, →).
 The card layout adapts to the screen: landscape gets the 7:5 card, portrait a taller one. *Settings* picks the
-language and filters by label; *Ranking* lists the cards by how often you miss them. Progress is stored on the
+language and filters by label; *Card info* (inside Settings) lists the cards by how likely you are to have forgotten them. Progress is stored on the
 device (`localStorage`), per card, regardless of language.
 
 **Publish with GitHub Pages**: push to GitHub, then Settings → Pages → Source: *GitHub Actions*. The workflow in
@@ -190,7 +190,7 @@ Lists appear with a ★ next to the deck labels: in the search (`#`, several can
 
 ## Choosing the next card, history and backup (web app)
 
-`web/js/scheduler.js` picks the next card at random with a probability proportional to how likely it is that you have forgotten it: each card has a stability `S` (days), the chance of remembering is `R = 2^(-t/S)` (`t` = days since you saw it) and the weight is `(1 − R)²`. A failure multiplies `S` by 0.3; a hit multiplies it by `1.2 + 1.0·(1 − R)` (more when the card was almost forgotten). New cards have a fixed weight, so they mix in. There are no daily limits, due dates or counters and the flow never ends; Ranking shows the estimated chance (≈ %) of remembering each card.
+`web/js/scheduler.js` picks the next card at random with a probability proportional to how likely it is that you have forgotten it: each card has a stability `S` (days), the chance of remembering is `R = 2^(-t/S)` (`t` = days since you saw it) and the weight is `(1 − R)²`. A failure multiplies `S` by 0.3; a hit multiplies it by `1.2 + 1.0·(1 − R)` (more when the card was almost forgotten). New cards have a fixed weight, so they mix in. There are no daily limits, due dates or counters and the flow never ends; Settings → Card info shows the estimated chance (≈ %) of remembering each card.
 
 Every answer is also stored with its time in `hanzicards-history-v1`, so the model can be recomputed or re-tuned later. Settings → Data exports everything on the device (progress, history, lists, settings) to a JSON file and imports it back (replacing what is on the device), to keep a backup or move to another device.
 

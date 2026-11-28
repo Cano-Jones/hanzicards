@@ -5,8 +5,8 @@ import * as sch from './scheduler.js';
 
 /* ───────────── UI texts (the card's own texts come from deck.theme) ───────────── */
 const UI = {
-  en: { ranking: 'Ranking', settings: 'Settings', right: '✓ Right', wrong: '✗ Wrong',
-        flip: 'Tap the card to flip it', swipe: '→ right · ← wrong', noCards: 'No cards with these settings.',
+  en: { ranking: 'Card info', settings: 'Settings', right: '✓ Right', wrong: '✗ Wrong',
+        noCards: 'No cards with these settings.',
         language: 'Language of translation and example', labels: 'Labels', all: 'all',
         labelsHelp: 'Pick one or more to study only those cards. With none, all cards are used.',
         active: (n, total) => `${n} of ${total} cards active`, rankNote: 'Cards you fail more and have not seen for longer come up more often. ≈ is the estimated chance you still remember each one.',
@@ -26,8 +26,8 @@ const UI = {
         exportLists: 'Export lists', importLists: 'Import lists', noLists: 'You have no lists to export.', listsImported: (a, b, c, d) => `Lists: ${a} new, ${b} merged. ${c} cards added${d ? `; ${d} not in your deck` : ''}.`,
         cancel: 'Cancel',
         loadError: 'Could not load the deck (deck.json).' },
-  es: { ranking: 'Ranking', settings: 'Ajustes', right: '✓ Acerté', wrong: '✗ Fallé',
-        flip: 'Toca la tarjeta para girarla', swipe: '→ acertada · ← fallada', noCards: 'No hay cartas con estos ajustes.',
+  es: { ranking: 'Info de tarjetas', settings: 'Ajustes', right: '✓ Acerté', wrong: '✗ Fallé',
+        noCards: 'No hay cartas con estos ajustes.',
         language: 'Idioma de la traducción y el ejemplo', labels: 'Etiquetas', all: 'todas',
         labelsHelp: 'Elige una o varias para estudiar solo esas cartas. Sin ninguna, salen todas.',
         active: (n, total) => `${n} de ${total} cartas activas`, rankNote: 'Las tarjetas que más fallas y que hace más que no ves salen con más frecuencia. ≈ es la probabilidad estimada de que aún la recuerdes.',
@@ -47,8 +47,8 @@ const UI = {
         exportLists: 'Exportar listas', importLists: 'Importar listas', noLists: 'No tienes listas que exportar.', listsImported: (a, b, c, d) => `Listas: ${a} nuevas, ${b} fusionadas. ${c} tarjetas añadidas${d ? `; ${d} no están en tu mazo` : ''}.`,
         cancel: 'Cancelar',
         loadError: 'No se pudo cargar el mazo (deck.json).' },
-  fr: { ranking: 'Classement', settings: 'Réglages', right: '✓ Juste', wrong: '✗ Faux',
-        flip: 'Touchez la carte pour la retourner', swipe: '→ juste · ← faux', noCards: 'Aucune carte avec ces réglages.',
+  fr: { ranking: 'Infos des cartes', settings: 'Réglages', right: '✓ Juste', wrong: '✗ Faux',
+        noCards: 'Aucune carte avec ces réglages.',
         language: 'Langue de la traduction et de l’exemple', labels: 'Étiquettes', all: 'toutes',
         labelsHelp: 'Choisissez-en une ou plusieurs pour étudier seulement ces cartes. Sans choix, toutes sont utilisées.',
         active: (n, total) => `${n} cartes actives sur ${total}`, rankNote: "Les cartes que vous ratez le plus et que vous n'avez pas vues depuis longtemps reviennent plus souvent. ≈ est la probabilité estimée de s'en souvenir encore.",
@@ -68,8 +68,8 @@ const UI = {
         exportLists: 'Exporter les listes', importLists: 'Importer des listes', noLists: "Vous n'avez aucune liste à exporter.", listsImported: (a, b, c, d) => `Listes : ${a} nouvelles, ${b} fusionnées. ${c} cartes ajoutées${d ? ` ; ${d} absentes de votre paquet` : ''}.`,
         cancel: 'Annuler',
         loadError: 'Impossible de charger le paquet (deck.json).' },
-  pt: { ranking: 'Ranking', settings: 'Definições', right: '✓ Acertei', wrong: '✗ Errei',
-        flip: 'Toque no cartão para o virar', swipe: '→ certo · ← errado', noCards: 'Não há cartões com estas definições.',
+  pt: { ranking: 'Info dos cartões', settings: 'Definições', right: '✓ Acertei', wrong: '✗ Errei',
+        noCards: 'Não há cartões com estas definições.',
         language: 'Idioma da tradução e do exemplo', labels: 'Etiquetas', all: 'todas',
         labelsHelp: 'Escolha uma ou várias para estudar só esses cartões. Sem nenhuma, saem todos.',
         active: (n, total) => `${n} de ${total} cartões ativos`, rankNote: 'Os cartões que mais erra e que não vê há mais tempo aparecem com mais frequência. ≈ é a probabilidade estimada de ainda se lembrar.',
@@ -89,8 +89,8 @@ const UI = {
         exportLists: 'Exportar listas', importLists: 'Importar listas', noLists: 'Não tem listas para exportar.', listsImported: (a, b, c, d) => `Listas: ${a} novas, ${b} fundidas. ${c} cartões adicionados${d ? `; ${d} não estão no seu baralho` : ''}.`,
         cancel: 'Cancelar',
         loadError: 'Não foi possível carregar o baralho (deck.json).' },
-  de: { ranking: 'Rangliste', settings: 'Einstellungen', right: '✓ Richtig', wrong: '✗ Falsch',
-        flip: 'Karte antippen, um sie umzudrehen', swipe: '→ richtig · ← falsch', noCards: 'Keine Karten mit diesen Einstellungen.',
+  de: { ranking: 'Karteninfo', settings: 'Einstellungen', right: '✓ Richtig', wrong: '✗ Falsch',
+        noCards: 'Keine Karten mit diesen Einstellungen.',
         language: 'Sprache der Übersetzung und des Beispiels', labels: 'Labels', all: 'alle',
         labelsHelp: 'Wähle eines oder mehrere, um nur diese Karten zu lernen. Ohne Auswahl kommen alle Karten.',
         active: (n, total) => `${n} von ${total} Karten aktiv`, rankNote: 'Karten, die du öfter falsch hast und länger nicht gesehen hast, kommen häufiger. ≈ ist die geschätzte Wahrscheinlichkeit, dass du sie noch weißt.',
@@ -110,8 +110,8 @@ const UI = {
         exportLists: 'Listen exportieren', importLists: 'Listen importieren', noLists: 'Du hast keine Listen zum Exportieren.', listsImported: (a, b, c, d) => `Listen: ${a} neu, ${b} zusammengeführt. ${c} Karten hinzugefügt${d ? `; ${d} nicht in deinem Deck` : ''}.`,
         cancel: 'Abbrechen',
         loadError: 'Das Kartenset (deck.json) konnte nicht geladen werden.' },
-  it: { ranking: 'Classifica', settings: 'Impostazioni', right: '✓ Giusto', wrong: '✗ Sbagliato',
-        flip: 'Tocca la carta per girarla', swipe: '→ giusta · ← sbagliata', noCards: 'Nessuna carta con queste impostazioni.',
+  it: { ranking: 'Info carte', settings: 'Impostazioni', right: '✓ Giusto', wrong: '✗ Sbagliato',
+        noCards: 'Nessuna carta con queste impostazioni.',
         language: 'Lingua della traduzione e dell’esempio', labels: 'Etichette', all: 'tutte',
         labelsHelp: 'Scegline una o più per studiare solo quelle carte. Senza scelta, escono tutte.',
         active: (n, total) => `${n} carte attive su ${total}`, rankNote: 'Le carte che sbagli di più e che non vedi da più tempo escono più spesso. ≈ è la probabilità stimata di ricordarle ancora.',
@@ -146,7 +146,7 @@ const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(v
 let lists = [];
 let sched = {}, history = [];
 let deck, stats = {}, settings = { lang: null, labels: [], lists: [], audio: true, rate: 1, autoplay: false, soundFront: false, voice: '' };
-let current = null, flipped = false, recent = [], session = { ok: 0, ko: 0 };
+let current = null, flipped = false, recent = [];
 
 const $ = (id) => document.getElementById(id);
 const cardEl = $('card'), stage = $('stage');
@@ -193,7 +193,7 @@ function stopSound() {
 function flashHint(text) {
   $('hint').textContent = text;
   clearTimeout(hintTimer);
-  hintTimer = setTimeout(() => { $('hint').textContent = flipped ? t('swipe') : t('flip'); }, 4000);
+  hintTimer = setTimeout(() => { $('hint').textContent = ''; }, 4000);
 }
 // `el` is a .snd button of a card (the study card by default); the second tap on the one sounding stops it
 function play(el, card = current, lang = settings.lang) {
@@ -219,11 +219,11 @@ document.addEventListener('pointerdown', () => { if (audioOn()) audio.warmUp(); 
 function applyUiTexts() {
   document.documentElement.lang = uiLang();
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
-  document.querySelectorAll('[data-i18n-label]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nLabel)); el.title = t(el.dataset.i18nLabel); });
+  document.querySelectorAll('[data-i18n-label]').forEach((el) => { const label = t(el.dataset.i18nLabel).replace(/^[✓✗]\s*/, ''); el.setAttribute('aria-label', label); el.title = label; });
   $('q').placeholder = t('searchPlaceholder');
   $('newlist').placeholder = t('newList');
   $('lists-title').textContent = t('lists');
-  $('hint').textContent = flipped ? t('swipe') : t('flip');
+  $('hint').textContent = '';
 }
 
 function layout() {
@@ -246,7 +246,7 @@ function setFlipped(value) {
   flipped = value;
   cardEl.classList.toggle('flipped', value);
   $('ok').disabled = $('ko').disabled = !value;
-  $('hint').textContent = value ? t('swipe') : t('flip');
+  $('hint').textContent = '';
   if (value && settings.autoplay && audioOn()) {
     const button = $('face-back').querySelector('.snd[data-say="word"]');
     if (button) play(button);
@@ -273,9 +273,6 @@ function showCard(card, animate = true) {
 function answer(right) {
   if (!flipped || !current) return;
   record(current.id, right);
-  session[right ? 'ok' : 'ko']++;
-  $('c-ok').textContent = session.ok;
-  $('c-ko').textContent = session.ko;
   const dir = right ? 1 : -1;
   cardEl.classList.remove('dragging', 'snap', 'entering');
   cardEl.classList.add('leaving');
@@ -588,14 +585,13 @@ function openRank() {
   }).join('');
   $('rank').hidden = false;
 }
-$('btn-rank').addEventListener('click', openRank);
+$('btn-rank').addEventListener('click', () => { $('settings').hidden = true; openRank(); });
 $('rank-close').addEventListener('click', () => { $('rank').hidden = true; });
 $('rank').addEventListener('click', (e) => { if (e.target === $('rank')) $('rank').hidden = true; });
 $('reset').addEventListener('click', () => {
   if (!confirm(t('resetAsk'))) return;
   stats = {}; sched = {}; history = [];
-  write(STATS_KEY, stats); write(SCHED_KEY, sched); write(HISTORY_KEY, { log: history }); session = { ok: 0, ko: 0 };
-  $('c-ok').textContent = $('c-ko').textContent = 0;
+  write(STATS_KEY, stats); write(SCHED_KEY, sched); write(HISTORY_KEY, { log: history });
   openRank();
 });
 

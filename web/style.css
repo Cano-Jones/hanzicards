@@ -12,8 +12,6 @@ body{
 }
 header{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;min-height:46px}
 header button{font:inherit;font-weight:600;padding:8px 14px;border-radius:999px;border:1.5px solid var(--red);background:transparent;color:var(--red)}
-#counter{display:flex;gap:14px;font-size:17px}
-#counter .good{color:var(--good)} #counter .bad{color:var(--bad)}
 
 #stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px 10px;position:relative}
 #card{position:relative;touch-action:none;cursor:pointer;perspective:1600px;outline:none;will-change:transform}
@@ -33,7 +31,7 @@ header button{font:inherit;font-weight:600;padding:8px 14px;border-radius:999px;
 .badge.ko{right:16px;color:var(--bad);border-color:var(--bad);transform:rotate(8deg)}
 
 footer{height:76px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px 14px;min-height:76px}
-footer button{font:inherit;font-size:18px;font-weight:700;padding:14px 18px;border-radius:16px;border:0;color:#fff;min-width:118px}
+footer button{font:inherit;font-size:30px;line-height:1;font-weight:700;padding:14px 18px;border-radius:16px;border:0;color:#fff;min-width:118px}
 footer button.good{background:var(--good)} footer button.bad{background:var(--bad)}
 footer button:disabled{opacity:.35}
 #hint{flex:1;text-align:center;font-size:14px;color:#6a5f4c;max-height:2.6em;overflow:hidden}
@@ -60,7 +58,6 @@ footer button:disabled{opacity:.35}
 @media (orientation:landscape) and (max-height:520px){
   header{min-height:34px;padding:4px 12px}
   header button{padding:4px 12px}
-  #counter{font-size:15px}
   footer{position:fixed;left:0;right:0;top:34px;bottom:0;height:auto;padding:0 12px;pointer-events:none;align-items:center}
   footer button{pointer-events:auto;min-width:92px;padding:12px 10px;font-size:16px}
   #hint{display:none}
@@ -137,3 +134,5 @@ header button.icon{padding:8px 11px;display:flex;align-items:center}
 .row .st small{color:#6a5f4c}
 
 #pick-ok:disabled{opacity:.4}
+
+.menu-row{display:block;width:100%;text-align:left;font:inherit;font-size:17px;padding:12px 14px;margin:10px 0 4px;border-radius:12px;border:1.5px solid #cdb48d;background:#fffdf8;color:var(--ink)}

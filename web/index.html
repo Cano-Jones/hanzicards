@@ -40,10 +40,10 @@ window.addEventListener('unhandledrejection', function (e) { fatal(String(e.reas
     <button id="btn-search" type="button" class="icon" data-i18n-label="search" aria-label="Search">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/></svg>
     </button>
-    <button id="btn-rank" type="button" data-i18n="ranking">Ranking</button>
-    <button id="btn-settings" type="button" data-i18n="settings">Settings</button>
   </div>
-  <div id="counter" aria-live="polite"><span class="good">✓ <b id="c-ok">0</b></span><span class="bad">✗ <b id="c-ko">0</b></span></div>
+  <button id="btn-settings" type="button" class="icon" data-i18n-label="settings" aria-label="Settings">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/></svg>
+  </button>
 </header>
 
 <main id="stage">
@@ -58,9 +58,9 @@ window.addEventListener('unhandledrejection', function (e) { fatal(String(e.reas
 </main>
 
 <footer>
-  <button id="ko" type="button" class="bad" data-i18n="wrong" disabled>✗ Wrong</button>
+  <button id="ko" type="button" class="bad" data-i18n-label="wrong" aria-label="Wrong" disabled>✗</button>
   <div id="hint"></div>
-  <button id="ok" type="button" class="good" data-i18n="right" disabled>✓ Right</button>
+  <button id="ok" type="button" class="good" data-i18n-label="right" aria-label="Right" disabled>✓</button>
 </footer>
 
 <section id="search" hidden>
@@ -104,6 +104,7 @@ window.addEventListener('unhandledrejection', function (e) { fatal(String(e.reas
 <section id="settings" hidden>
   <div class="panel">
     <div class="panel-head"><h2 data-i18n="settings">Settings</h2><button id="settings-close" type="button" aria-label="Close">✕</button></div>
+    <button id="btn-rank" type="button" class="menu-row" data-i18n="ranking"></button>
     <div id="lang-box">
       <label class="lbl" for="lang-select" data-i18n="language"></label>
       <select id="lang-select"></select>
