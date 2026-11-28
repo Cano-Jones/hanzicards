@@ -14,6 +14,7 @@ const UI = {
         speedVerySlow: 'Very slow', audioVoice: 'Voice', voiceAuto: 'Automatic',
         audioVoices: (n) => `${n} Chinese voice${n === 1 ? '' : 's'} found.`,
         noVoice: 'No Chinese voice found. Install one in your system’s text-to-speech settings.',
+        voiceOnline: 'online',
         audioNone: 'This browser has no speech synthesis.',
         loadError: 'Could not load the deck (deck.json).' },
   es: { ranking: 'Ranking', settings: 'Ajustes', right: '✓ Acerté', wrong: '✗ Fallé',
@@ -27,6 +28,7 @@ const UI = {
         speedVerySlow: 'Muy lenta', audioVoice: 'Voz', voiceAuto: 'Automática',
         audioVoices: (n) => `${n} ${n === 1 ? 'voz china encontrada' : 'voces chinas encontradas'}.`,
         noVoice: 'No hay ninguna voz china. Instala una en los ajustes de texto a voz del sistema.',
+        voiceOnline: 'en línea',
         audioNone: 'Este navegador no ofrece síntesis de voz.',
         loadError: 'No se pudo cargar el mazo (deck.json).' },
   fr: { ranking: 'Classement', settings: 'Réglages', right: '✓ Juste', wrong: '✗ Faux',
@@ -40,6 +42,7 @@ const UI = {
         speedVerySlow: 'Très lente', audioVoice: 'Voix', voiceAuto: 'Automatique',
         audioVoices: (n) => `${n} voix chinoise${n === 1 ? '' : 's'} trouvée${n === 1 ? '' : 's'}.`,
         noVoice: 'Aucune voix chinoise. Installez-en une dans les réglages de synthèse vocale du système.',
+        voiceOnline: 'en ligne',
         audioNone: 'Ce navigateur ne propose pas de synthèse vocale.',
         loadError: 'Impossible de charger le paquet (deck.json).' },
   pt: { ranking: 'Ranking', settings: 'Definições', right: '✓ Acertei', wrong: '✗ Errei',
@@ -53,6 +56,7 @@ const UI = {
         speedVerySlow: 'Muito lenta', audioVoice: 'Voz', voiceAuto: 'Automática',
         audioVoices: (n) => `${n} ${n === 1 ? 'voz chinesa encontrada' : 'vozes chinesas encontradas'}.`,
         noVoice: 'Não há nenhuma voz chinesa. Instale uma nas definições de texto para voz do sistema.',
+        voiceOnline: 'online',
         audioNone: 'Este navegador não oferece síntese de voz.',
         loadError: 'Não foi possível carregar o baralho (deck.json).' },
   de: { ranking: 'Rangliste', settings: 'Einstellungen', right: '✓ Richtig', wrong: '✗ Falsch',
@@ -66,6 +70,7 @@ const UI = {
         speedVerySlow: 'Sehr langsam', audioVoice: 'Stimme', voiceAuto: 'Automatisch',
         audioVoices: (n) => `${n} chinesische Stimme${n === 1 ? '' : 'n'} gefunden.`,
         noVoice: 'Keine chinesische Stimme gefunden. Installiere eine in den Text-zu-Sprache-Einstellungen des Systems.',
+        voiceOnline: 'online',
         audioNone: 'Dieser Browser bietet keine Sprachausgabe.',
         loadError: 'Das Kartenset (deck.json) konnte nicht geladen werden.' },
   it: { ranking: 'Classifica', settings: 'Impostazioni', right: '✓ Giusto', wrong: '✗ Sbagliato',
@@ -79,6 +84,7 @@ const UI = {
         speedVerySlow: 'Molto lenta', audioVoice: 'Voce', voiceAuto: 'Automatica',
         audioVoices: (n) => `${n} ${n === 1 ? 'voce cinese trovata' : 'voci cinesi trovate'}.`,
         noVoice: 'Nessuna voce cinese trovata. Installane una nelle impostazioni di sintesi vocale del sistema.',
+        voiceOnline: 'online',
         audioNone: 'Questo browser non offre la sintesi vocale.',
         loadError: 'Impossibile caricare il mazzo (deck.json).' },
 };
@@ -155,6 +161,8 @@ function play(el) {
   };
   if (!audio.speak(text, { rate: Number(settings.rate) || 1, voiceURI: settings.voice, onEnd: done })) done();
 }
+
+document.addEventListener('pointerdown', () => { if (audioOn()) audio.warmUp(); }, { once: true });
 
 /* ───────────── Card display ───────────── */
 function applyUiTexts() {
@@ -307,7 +315,7 @@ function renderAudioSettings() {
   $('audio-front').checked = settings.soundFront;
   $('audio-rate').value = String(settings.rate);
   $('audio-voice').innerHTML = `<option value="">${esc(t('voiceAuto'))}</option>` + voices.map((v) =>
-    `<option value="${esc(v.voiceURI)}"${v.voiceURI === settings.voice ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('');
+    `<option value="${esc(v.voiceURI)}"${v.voiceURI === settings.voice ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang)}${v.localService ? '' : ', ' + esc(t('voiceOnline'))})</option>`).join('');
   $('audio-status').textContent = !audio.supported ? t('audioNone') : voices.length ? t('audioVoices', voices.length) : t('noVoice');
   $('audio-status').hidden = audio.supported && !settings.audio;
 }
@@ -344,6 +352,7 @@ async function init() {
     $('hint').textContent = t('loadError');
     return;
   }
+  $('version').textContent = `deck ${deck.version}`;
   const saved = read(SETTINGS_KEY);
   settings.lang = deck.languages.includes(saved.lang) ? saved.lang : deck.default_lang;
   settings.labels = (saved.labels || []).filter((l) => deck.labels.includes(l));

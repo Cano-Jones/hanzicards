@@ -153,3 +153,13 @@ Languages are never hard-coded: they are the keys under `lang` in the JSON. Fixe
 pt, de and it; any other language adds a top-level `"texts"` object to the file (missing keys fall back to English).
 The app's own texts (buttons, settings) are in es, en, fr, pt, de and it (`UI` in `web/js/app.js`; any other language falls back to the browser language, then English). The app lists the languages found in the deck and only shows the cards that have the selected language.
 Cards may have different sets of languages; `--check` only warns about the missing ones.
+
+## Sound buttons (web app)
+
+Each card back has two speaker buttons, one next to the pinyin (reads the word) and one in the example box (reads the
+sentence). They use the Chinese voices the device already has (Web Speech API), so there are no audio files and the PDFs
+are unchanged. Settings has: buttons on/off, speed, read the word when the card flips, button on the front too, and the
+voice. If the speech engine misreads a single character (a polyphonic one, such as 教), give the card an optional
+`"tts"` text that is read instead of the characters, e.g. `"tts": "教书"`. The button colors (`sound`, `sound_on`) are in
+`config.py`. Voices depend on the device: Chrome on Android needs a Chinese voice installed in the system text-to-speech
+settings, and some in-app browsers (such as the Claude app's) do not offer speech synthesis at all.

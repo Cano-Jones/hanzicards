@@ -11,7 +11,8 @@ JSON format (see data/cards.json):
                {"blank": 2}]}
 Characters, pinyin, IPA and strokes are shared by all languages; translation and example are per
 language. {braces} mark the word to highlight in an example. {"blank": n} is an empty card for
-n characters, to fill in by hand.
+n characters, to fill in by hand. An optional "tts" string on a card is the text the web app reads
+aloud for the word (e.g. "教书" when the speech engine misreads 教 alone).
 """
 import json
 from dataclasses import dataclass, field
@@ -31,6 +32,7 @@ class Card:
     ipa: str = ""
     labels: frozenset[str] = frozenset()
     lang: dict[str, dict] = field(default_factory=dict)   # ISO code -> {"translation", "example"}
+    tts: str = ""   # optional text the web app reads aloud instead of the characters (for polyphonic ones)
     blank: bool = False
 
     @property
@@ -56,13 +58,14 @@ class Card:
             chars=[c for c in raw["chars"] if not c.isspace()],
             pinyin=raw.get("pinyin", ""),
             ipa=raw.get("ipa", ""),
+            tts=raw.get("tts", ""),
             labels=frozenset(filter(None, map(norm_label, raw.get("labels", [])))),
             lang={code: _lang_entry(code, entry) for code, entry in lang.items()},
         )
 
     def to_json(self) -> dict:
         return {"id": self.id, "chars": self.chars, "pinyin": self.pinyin, "ipa": self.ipa,
-                "labels": sorted(self.labels), "lang": self.lang}
+                "labels": sorted(self.labels), "lang": self.lang, **({"tts": self.tts} if self.tts else {})}
 
 
 def _lang_entry(code: str, entry: dict) -> dict:

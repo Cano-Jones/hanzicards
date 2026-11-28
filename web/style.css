@@ -78,3 +78,5 @@ footer button:disabled{opacity:.35}
 .check{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:15px}
 .check input{width:20px;height:20px;accent-color:var(--red);flex:none}
 #settings .panel{overflow:auto}
+#fatal{position:fixed;left:12px;right:12px;top:12px;z-index:50;background:#fff4f2;border:2px solid var(--red);border-radius:12px;padding:12px;font-size:14px}
+#fatal button{margin-top:8px;font:inherit;padding:8px 12px;border-radius:10px;border:1.5px solid var(--red);background:#fff;color:var(--red)}

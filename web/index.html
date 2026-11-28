@@ -13,6 +13,28 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="fatal" hidden></div>
+<script>
+// Shows start-up errors on screen (otherwise a failure looks like an endless loading screen)
+function fatal(msg) {
+  var box = document.getElementById('fatal');
+  if (!box || !box.hidden) return;
+  box.innerHTML = '<b>Could not start the app.</b><br><span id="fatal-msg"></span><br><button type="button" id="repair">Clear cache and reload</button>';
+  document.getElementById('fatal-msg').textContent = msg;
+  document.getElementById('repair').onclick = function () {
+    var jobs = [];
+    if (window.caches) jobs.push(caches.keys().then(function (k) { return Promise.all(k.map(function (n) { return caches.delete(n); })); }));
+    if (navigator.serviceWorker) jobs.push(navigator.serviceWorker.getRegistrations().then(function (r) { return Promise.all(r.map(function (x) { return x.unregister(); })); }));
+    Promise.all(jobs).then(function () { location.reload(); }, function () { location.reload(); });
+  };
+  box.hidden = false;
+}
+window.addEventListener('error', function (e) {
+  var t = e.target;
+  fatal(t && t.src ? 'could not load ' + t.src.split('/').slice(-2).join('/') : (e.message || 'unknown error'));
+}, true);
+window.addEventListener('unhandledrejection', function (e) { fatal(String(e.reason && e.reason.message || e.reason)); });
+</script>
 <header>
   <div class="hbtns">
     <button id="btn-rank" type="button" data-i18n="ranking">Ranking</button>
@@ -77,6 +99,7 @@
       <p id="audio-status" class="note"></p>
     </div>
     <p id="active-count" class="note"></p>
+    <p id="version" class="note"></p>
   </div>
 </section>
 

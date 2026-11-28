@@ -23,8 +23,10 @@ BOX_LINE = "#cdb48d"
 WRITE_LINE = "#b8996a"
 PAPER = "#fffdf8"
 CLOUD = "#ece2cd"
+SOUND, SOUND_ON = "#8a6a55", "#a6473f"   # sound button: resting / playing (web app only)
 COLORS = {"bg": BG, "red": RED, "ink": INK, "label": LABEL, "box_fill": BOX_FILL,
-          "box_line": BOX_LINE, "write_line": WRITE_LINE, "paper": PAPER, "cloud": CLOUD}
+          "box_line": BOX_LINE, "write_line": WRITE_LINE, "paper": PAPER, "cloud": CLOUD,
+          "sound": SOUND, "sound_on": SOUND_ON}
 
 # Landscape background of the front side
 MOUNTAINS = [
