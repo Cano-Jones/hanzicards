@@ -79,6 +79,14 @@ window.addEventListener('unhandledrejection', function (e) { fatal(String(e.reas
   </div>
 </section>
 
+<section id="pick" hidden>
+  <div class="panel">
+    <div class="panel-head"><h2 data-i18n="exportLists"></h2><button id="pick-close" type="button" aria-label="Close">✕</button></div>
+    <div id="pick-body"></div>
+    <div class="data-btns"><button id="pick-ok" type="button" class="chip on" data-i18n="exportBtn"></button><button id="pick-cancel" type="button" class="chip" data-i18n="cancel"></button></div>
+  </div>
+</section>
+
 <section id="viewer" hidden>
   <button id="viewer-close" type="button" class="x" aria-label="Close">✕</button>
   <div id="viewer-card"></div>
@@ -126,7 +134,9 @@ window.addEventListener('unhandledrejection', function (e) { fatal(String(e.reas
       <div class="lbl" data-i18n="data"></div>
       <p class="note" data-i18n="dataHelp"></p>
       <div class="data-btns"><button id="data-export" type="button" class="chip" data-i18n="exportBtn"></button><button id="data-import" type="button" class="chip" data-i18n="importBtn"></button></div>
+      <div class="data-btns"><button id="lists-export" type="button" class="chip" data-i18n="exportLists"></button><button id="lists-import" type="button" class="chip" data-i18n="importLists"></button></div>
       <input id="data-file" type="file" accept="application/json,.json" hidden>
+      <input id="lists-file" type="file" accept="application/json,.json" hidden>
     </div>
     <p id="active-count" class="note"></p>
     <p id="version" class="note"></p>

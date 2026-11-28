@@ -23,6 +23,8 @@ const UI = {
         random: 'random order',
         lists: 'Lists', listsEmpty: 'No lists yet. Create one with the field above.', newList: 'New list', renameAsk: 'New name', deleteAsk: (n) => `Delete the list “${n}”?`,
         data: 'Data', dataHelp: 'A file with your progress, history, lists and settings: a backup, or a way to move to another device.', exportBtn: 'Export', importBtn: 'Import', importAsk: 'Replace the progress, lists and settings on this device with the ones in the file?', importBad: 'That file is not a Hanzi cards backup.',
+        exportLists: 'Export lists', importLists: 'Import lists', noLists: 'You have no lists to export.', listsImported: (a, b, c, d) => `Lists: ${a} new, ${b} merged. ${c} cards added${d ? `; ${d} not in your deck` : ''}.`,
+        cancel: 'Cancel',
         loadError: 'Could not load the deck (deck.json).' },
   es: { ranking: 'Ranking', settings: 'Ajustes', right: '✓ Acerté', wrong: '✗ Fallé',
         flip: 'Toca la tarjeta para girarla', swipe: '→ acertada · ← fallada', noCards: 'No hay cartas con estos ajustes.',
@@ -42,6 +44,8 @@ const UI = {
         random: 'orden aleatorio',
         lists: 'Listas', listsEmpty: 'Aún no hay listas. Crea una con el campo de arriba.', newList: 'Nueva lista', renameAsk: 'Nuevo nombre', deleteAsk: (n) => `¿Borrar la lista «${n}»?`,
         data: 'Datos', dataHelp: 'Un archivo con tu progreso, historial, listas y ajustes: una copia de seguridad o una forma de pasarlo a otro dispositivo.', exportBtn: 'Exportar', importBtn: 'Importar', importAsk: '¿Reemplazar el progreso, las listas y los ajustes de este dispositivo por los del archivo?', importBad: 'Ese archivo no es una copia de Hanzi cards.',
+        exportLists: 'Exportar listas', importLists: 'Importar listas', noLists: 'No tienes listas que exportar.', listsImported: (a, b, c, d) => `Listas: ${a} nuevas, ${b} fusionadas. ${c} tarjetas añadidas${d ? `; ${d} no están en tu mazo` : ''}.`,
+        cancel: 'Cancelar',
         loadError: 'No se pudo cargar el mazo (deck.json).' },
   fr: { ranking: 'Classement', settings: 'Réglages', right: '✓ Juste', wrong: '✗ Faux',
         flip: 'Touchez la carte pour la retourner', swipe: '→ juste · ← faux', noCards: 'Aucune carte avec ces réglages.',
@@ -61,6 +65,8 @@ const UI = {
         random: 'ordre aléatoire',
         lists: 'Listes', listsEmpty: 'Pas encore de liste. Créez-en une avec le champ ci-dessus.', newList: 'Nouvelle liste', renameAsk: 'Nouveau nom', deleteAsk: (n) => `Supprimer la liste « ${n} » ?`,
         data: 'Données', dataHelp: 'Un fichier avec votre progression, historique, listes et réglages : une sauvegarde, ou un moyen de passer à un autre appareil.', exportBtn: 'Exporter', importBtn: 'Importer', importAsk: 'Remplacer la progression, les listes et les réglages de cet appareil par ceux du fichier ?', importBad: "Ce fichier n'est pas une sauvegarde de Hanzi cards.",
+        exportLists: 'Exporter les listes', importLists: 'Importer des listes', noLists: "Vous n'avez aucune liste à exporter.", listsImported: (a, b, c, d) => `Listes : ${a} nouvelles, ${b} fusionnées. ${c} cartes ajoutées${d ? ` ; ${d} absentes de votre paquet` : ''}.`,
+        cancel: 'Annuler',
         loadError: 'Impossible de charger le paquet (deck.json).' },
   pt: { ranking: 'Ranking', settings: 'Definições', right: '✓ Acertei', wrong: '✗ Errei',
         flip: 'Toque no cartão para o virar', swipe: '→ certo · ← errado', noCards: 'Não há cartões com estas definições.',
@@ -80,6 +86,8 @@ const UI = {
         random: 'ordem aleatória',
         lists: 'Listas', listsEmpty: 'Ainda não há listas. Crie uma no campo acima.', newList: 'Nova lista', renameAsk: 'Novo nome', deleteAsk: (n) => `Apagar a lista “${n}”?`,
         data: 'Dados', dataHelp: 'Um ficheiro com o seu progresso, histórico, listas e definições: uma cópia de segurança ou uma forma de passar para outro dispositivo.', exportBtn: 'Exportar', importBtn: 'Importar', importAsk: 'Substituir o progresso, as listas e as definições deste dispositivo pelos do ficheiro?', importBad: 'Esse ficheiro não é uma cópia do Hanzi cards.',
+        exportLists: 'Exportar listas', importLists: 'Importar listas', noLists: 'Não tem listas para exportar.', listsImported: (a, b, c, d) => `Listas: ${a} novas, ${b} fundidas. ${c} cartões adicionados${d ? `; ${d} não estão no seu baralho` : ''}.`,
+        cancel: 'Cancelar',
         loadError: 'Não foi possível carregar o baralho (deck.json).' },
   de: { ranking: 'Rangliste', settings: 'Einstellungen', right: '✓ Richtig', wrong: '✗ Falsch',
         flip: 'Karte antippen, um sie umzudrehen', swipe: '→ richtig · ← falsch', noCards: 'Keine Karten mit diesen Einstellungen.',
@@ -99,6 +107,8 @@ const UI = {
         random: 'zufällige Reihenfolge',
         lists: 'Listen', listsEmpty: 'Noch keine Listen. Lege oben eine an.', newList: 'Neue Liste', renameAsk: 'Neuer Name', deleteAsk: (n) => `Liste „${n}“ löschen?`,
         data: 'Daten', dataHelp: 'Eine Datei mit Fortschritt, Verlauf, Listen und Einstellungen: ein Backup oder der Weg auf ein anderes Gerät.', exportBtn: 'Exportieren', importBtn: 'Importieren', importAsk: 'Fortschritt, Listen und Einstellungen auf diesem Gerät durch die der Datei ersetzen?', importBad: 'Diese Datei ist kein Hanzi-cards-Backup.',
+        exportLists: 'Listen exportieren', importLists: 'Listen importieren', noLists: 'Du hast keine Listen zum Exportieren.', listsImported: (a, b, c, d) => `Listen: ${a} neu, ${b} zusammengeführt. ${c} Karten hinzugefügt${d ? `; ${d} nicht in deinem Deck` : ''}.`,
+        cancel: 'Abbrechen',
         loadError: 'Das Kartenset (deck.json) konnte nicht geladen werden.' },
   it: { ranking: 'Classifica', settings: 'Impostazioni', right: '✓ Giusto', wrong: '✗ Sbagliato',
         flip: 'Tocca la carta per girarla', swipe: '→ giusta · ← sbagliata', noCards: 'Nessuna carta con queste impostazioni.',
@@ -118,6 +128,8 @@ const UI = {
         random: 'ordine casuale',
         lists: 'Liste', listsEmpty: 'Ancora nessuna lista. Creane una nel campo qui sopra.', newList: 'Nuova lista', renameAsk: 'Nuovo nome', deleteAsk: (n) => `Eliminare la lista «${n}»?`,
         data: 'Dati', dataHelp: 'Un file con progressi, cronologia, liste e impostazioni: un backup o un modo per passare a un altro dispositivo.', exportBtn: 'Esporta', importBtn: 'Importa', importAsk: 'Sostituire progressi, liste e impostazioni di questo dispositivo con quelli del file?', importBad: 'Quel file non è un backup di Hanzi cards.',
+        exportLists: 'Esporta liste', importLists: 'Importa liste', noLists: 'Non hai liste da esportare.', listsImported: (a, b, c, d) => `Liste: ${a} nuove, ${b} unite. ${c} carte aggiunte${d ? `; ${d} non sono nel tuo mazzo` : ''}.`,
+        cancel: 'Annulla',
         loadError: 'Impossibile caricare il mazzo (deck.json).' },
 };
 
@@ -313,9 +325,9 @@ let resizeTimer;
 window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(layout, 80); });
 window.addEventListener('orientationchange', () => setTimeout(layout, 200));
 window.addEventListener('keydown', (e) => {
-  const panel = ['lists', 'viewer', 'search', 'rank', 'settings'].map($).find((p) => !p.hidden);
+  const panel = ['pick', 'lists', 'viewer', 'search', 'rank', 'settings'].map($).find((p) => !p.hidden);
   if (panel) {
-    if (e.key === 'Escape') panel.id === 'lists' ? closeLists() : panel.id === 'viewer' ? closeViewer() : panel.id === 'search' ? closeSearch() : (panel.hidden = true);
+    if (e.key === 'Escape') panel.id === 'pick' ? closePick() : panel.id === 'lists' ? closeLists() : panel.id === 'viewer' ? closeViewer() : panel.id === 'search' ? closeSearch() : (panel.hidden = true);
     else if (e.key === 'Enter' && e.target === $('q')) { const first = $('search-body').querySelector('.srow'); if (first) first.click(); }
     return;
   }
@@ -327,6 +339,7 @@ window.addEventListener('keydown', (e) => {
 /* ───────────── Personal lists ───────────── */
 const BOOKMARK_HTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 7v14l-6 -4l-6 4v-14a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4z"/></svg>';
 const isMarked = (id) => lists.some((l) => l.ids.includes(id));
+const newListId = () => 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 const saveLists = () => write(LISTS_KEY, { lists });
 let sheetCard = null;
 
@@ -344,7 +357,7 @@ function renderSheet() {
   $('lists-body').innerHTML = lists.length ? lists.map((l) =>
     `<div class="lrow"><input type="checkbox" id="lk-${l.id}" data-list="${l.id}"${l.ids.includes(sheetCard.id) ? ' checked' : ''}>
      <label for="lk-${l.id}">${esc(l.name)} <small>${l.ids.length}</small></label>
-     <button type="button" data-ren="${l.id}" aria-label="✎">✎</button><button type="button" data-del="${l.id}" aria-label="🗑">🗑</button></div>`).join('')
+     <button type="button" data-exp="${l.id}" aria-label="⤓">⤓</button><button type="button" data-ren="${l.id}" aria-label="✎">✎</button><button type="button" data-del="${l.id}" aria-label="🗑">🗑</button></div>`).join('')
     : `<p class="note">${esc(t('listsEmpty'))}</p>`;
 }
 function openLists(card) {
@@ -358,7 +371,7 @@ function closeLists() { $('lists').hidden = true; sheetCard = null; refreshMarks
 function addList() {
   const name = $('newlist').value.trim().slice(0, 40);
   if (!name || lists.some((l) => l.name.toLowerCase() === name.toLowerCase())) return;
-  lists.push({ id: 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name, ids: [sheetCard.id] });
+  lists.push({ id: newListId(), name, ids: [sheetCard.id] });
   saveLists();
   $('newlist').value = '';
   renderSheet();
@@ -375,8 +388,9 @@ $('lists-body').addEventListener('change', (e) => {
   refreshMarks();
 });
 $('lists-body').addEventListener('click', (e) => {
-  const ren = e.target.closest('[data-ren]'), del = e.target.closest('[data-del]');
-  if (ren) {
+  const ren = e.target.closest('[data-ren]'), del = e.target.closest('[data-del]'), exp = e.target.closest('[data-exp]');
+  if (exp) exportLists([lists.find((l) => l.id === exp.dataset.exp)]);
+  else if (ren) {
     const list = lists.find((l) => l.id === ren.dataset.ren), name = (prompt(t('renameAsk'), list.name) || '').trim().slice(0, 40);
     if (name && !lists.some((l) => l !== list && l.name.toLowerCase() === name.toLowerCase())) { list.name = name; saveLists(); renderSheet(); }
   } else if (del) {
@@ -643,23 +657,28 @@ $('audio-voice').addEventListener('change', (e) => { settings.voice = e.target.v
 
 /* ───────────── Backup: export / import everything stored on this device ───────────── */
 const BACKUP_KEYS = [SETTINGS_KEY, STATS_KEY, SCHED_KEY, HISTORY_KEY, LISTS_KEY, RECENT_KEY];
+function download(name, content) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'hanzicards', format: 1, exported: new Date().toISOString(), ...content })], { type: 'application/json' }));
+  a.download = `${name}-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+const readFileJson = async (input) => {
+  const file = input.files[0];
+  input.value = '';
+  if (!file) return undefined;
+  try { return JSON.parse(await file.text()); } catch { return null; }
+};
 $('data-export').addEventListener('click', () => {
   const data = {};
   for (const key of BACKUP_KEYS) { try { const v = JSON.parse(localStorage.getItem(key)); if (v) data[key] = v; } catch { /* skip */ } }
-  const file = JSON.stringify({ app: 'hanzicards', format: 1, exported: new Date().toISOString(), data });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([file], { type: 'application/json' }));
-  a.download = `hanzicards-backup-${new Date().toISOString().slice(0, 10)}.json`;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  download('hanzicards-backup', { data });
 });
 $('data-import').addEventListener('click', () => $('data-file').click());
 $('data-file').addEventListener('change', async (e) => {
-  const file = e.target.files[0];
-  e.target.value = '';
-  if (!file) return;
-  let backup;
-  try { backup = JSON.parse(await file.text()); } catch { backup = null; }
+  const backup = await readFileJson(e.target);
+  if (backup === undefined) return;
   if (!backup || backup.app !== 'hanzicards' || typeof backup.data !== 'object' || !backup.data) return alert(t('importBad'));
   if (!confirm(t('importAsk'))) return;
   for (const key of BACKUP_KEYS) {
@@ -667,6 +686,52 @@ $('data-file').addEventListener('change', async (e) => {
     else try { localStorage.removeItem(key); } catch { /* skip */ }
   }
   location.reload();
+});
+
+// Only the personal lists: a small file to share or keep; importing merges (same name = union of cards)
+function exportLists(chosen) {
+  const slug = chosen.length === 1 ? '-' + (chosen[0].name.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 30) || 'list') : 's';
+  download(`hanzicards-list${slug}`, { type: 'lists', lists: chosen.map(({ name, ids }) => ({ name, ids })) });
+}
+// Several lists: a window to choose which ones; with a single list it is exported straight away
+$('lists-export').addEventListener('click', () => {
+  if (!lists.length) return alert(t('noLists'));
+  if (lists.length === 1) return exportLists(lists);
+  $('pick-body').innerHTML = lists.map((l) =>
+    `<div class="lrow"><input type="checkbox" id="pk-${l.id}" data-pick="${l.id}" checked><label for="pk-${l.id}">${esc(l.name)} <small>${l.ids.length}</small></label></div>`).join('');
+  $('pick-ok').disabled = false;
+  $('pick').hidden = false;
+});
+$('pick-body').addEventListener('change', () => { $('pick-ok').disabled = !$('pick-body').querySelector('input:checked'); });
+$('pick-ok').addEventListener('click', () => {
+  const ids = [...$('pick-body').querySelectorAll('input:checked')].map((i) => i.dataset.pick);
+  $('pick').hidden = true;
+  exportLists(lists.filter((l) => ids.includes(l.id)));
+});
+const closePick = () => { $('pick').hidden = true; };
+$('pick-cancel').addEventListener('click', closePick);
+$('pick-close').addEventListener('click', closePick);
+$('pick').addEventListener('click', (e) => { if (e.target === $('pick')) closePick(); });
+$('lists-import').addEventListener('click', () => $('lists-file').click());
+$('lists-file').addEventListener('change', async (e) => {
+  const file = await readFileJson(e.target);
+  if (file === undefined) return;
+  const source = file && file.app === 'hanzicards' ? (file.type === 'lists' ? file.lists : file.data?.[LISTS_KEY]?.lists) : null;
+  if (!Array.isArray(source)) return alert(t('importBad'));
+  let created = 0, merged = 0, added = 0, skipped = 0;
+  for (const item of source) {
+    const name = String(item?.name || '').trim().slice(0, 40);
+    if (!name || !Array.isArray(item.ids)) continue;
+    const valid = [...new Set(item.ids.filter((id) => cardsById.has(id)))];
+    skipped += new Set(item.ids).size - valid.length;
+    const list = lists.find((l) => l.name.toLowerCase() === name.toLowerCase());
+    if (list) { const before = list.ids.length; list.ids = [...new Set([...list.ids, ...valid])]; added += list.ids.length - before; merged++; }
+    else { lists.push({ id: newListId(), name, ids: valid }); created++; added += valid.length; }
+  }
+  saveLists();
+  renderSettings();
+  refreshMarks();
+  alert(t('listsImported', created, merged, added, skipped));
 });
 
 /* ───────────── Start ───────────── */

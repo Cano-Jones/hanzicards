@@ -116,9 +116,9 @@ header button.icon{padding:8px 11px;display:flex;align-items:center}
 .rc{cursor:pointer}
 
 /* ───────────── Personal lists ───────────── */
-#lists{position:fixed;inset:0;background:rgba(30,20,10,.55);display:flex;align-items:flex-end;justify-content:center;z-index:8}
-#lists[hidden]{display:none}
-#lists .panel{overflow:auto}
+#lists,#pick{position:fixed;inset:0;background:rgba(30,20,10,.55);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+#lists[hidden],#pick[hidden]{display:none}
+#lists .panel,#pick .panel{overflow:auto}
 .newlist{display:flex;gap:8px;margin:10px 0}
 #newlist{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 14px;border-radius:999px;border:1.5px solid #cdb48d;background:#fffdf8;color:var(--ink);user-select:text;-webkit-user-select:text}
 .lrow{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid #e1d4bb}
@@ -135,3 +135,5 @@ header button.icon{padding:8px 11px;display:flex;align-items:center}
 
 .data-btns{display:flex;gap:10px;margin:4px 0 12px}
 .row .st small{color:#6a5f4c}
+
+#pick-ok:disabled{opacity:.4}
