@@ -1,4 +1,5 @@
 import { renderCard } from './card-svg.js';
+import * as audio from './audio.js';
 
 /* ───────────── UI texts (the card's own texts come from deck.theme) ───────────── */
 const UI = {
@@ -8,6 +9,12 @@ const UI = {
         labelsHelp: 'Pick one or more to study only those cards. With none, all cards are used.',
         active: (n, total) => `${n} of ${total} cards active`, rankNote: 'The cards you miss most come up more often.',
         unseen: 'not seen', reset: 'Reset progress', resetAsk: 'Delete all progress (rights and wrongs)?',
+        audio: 'Audio', audioOn: 'Sound buttons', audioAuto: 'Read the word when the card flips',
+        audioFront: 'Also show the button on the front', audioSpeed: 'Speed', speedNormal: 'Normal', speedSlow: 'Slow',
+        speedVerySlow: 'Very slow', audioVoice: 'Voice', voiceAuto: 'Automatic',
+        audioVoices: (n) => `${n} Chinese voice${n === 1 ? '' : 's'} found.`,
+        noVoice: 'No Chinese voice found. Install one in your system’s text-to-speech settings.',
+        audioNone: 'This browser has no speech synthesis.',
         loadError: 'Could not load the deck (deck.json).' },
   es: { ranking: 'Ranking', settings: 'Ajustes', right: '✓ Acerté', wrong: '✗ Fallé',
         flip: 'Toca la tarjeta para girarla', swipe: '→ acertada · ← fallada', noCards: 'No hay cartas con estos ajustes.',
@@ -15,6 +22,12 @@ const UI = {
         labelsHelp: 'Elige una o varias para estudiar solo esas cartas. Sin ninguna, salen todas.',
         active: (n, total) => `${n} de ${total} cartas activas`, rankNote: 'Las cartas que más fallas salen más a menudo.',
         unseen: 'sin ver', reset: 'Reiniciar progreso', resetAsk: '¿Borrar todo el progreso (aciertos y fallos)?',
+        audio: 'Audio', audioOn: 'Botones de sonido', audioAuto: 'Leer la palabra al girar la carta',
+        audioFront: 'Mostrar también el botón en el anverso', audioSpeed: 'Velocidad', speedNormal: 'Normal', speedSlow: 'Lenta',
+        speedVerySlow: 'Muy lenta', audioVoice: 'Voz', voiceAuto: 'Automática',
+        audioVoices: (n) => `${n} ${n === 1 ? 'voz china encontrada' : 'voces chinas encontradas'}.`,
+        noVoice: 'No hay ninguna voz china. Instala una en los ajustes de texto a voz del sistema.',
+        audioNone: 'Este navegador no ofrece síntesis de voz.',
         loadError: 'No se pudo cargar el mazo (deck.json).' },
   fr: { ranking: 'Classement', settings: 'Réglages', right: '✓ Juste', wrong: '✗ Faux',
         flip: 'Touchez la carte pour la retourner', swipe: '→ juste · ← faux', noCards: 'Aucune carte avec ces réglages.',
@@ -22,6 +35,12 @@ const UI = {
         labelsHelp: 'Choisissez-en une ou plusieurs pour étudier seulement ces cartes. Sans choix, toutes sont utilisées.',
         active: (n, total) => `${n} cartes actives sur ${total}`, rankNote: 'Les cartes que vous ratez le plus reviennent plus souvent.',
         unseen: 'pas vue', reset: 'Réinitialiser', resetAsk: 'Effacer toute la progression ?',
+        audio: 'Audio', audioOn: 'Boutons de son', audioAuto: 'Lire le mot quand la carte se retourne',
+        audioFront: 'Afficher aussi le bouton au recto', audioSpeed: 'Vitesse', speedNormal: 'Normale', speedSlow: 'Lente',
+        speedVerySlow: 'Très lente', audioVoice: 'Voix', voiceAuto: 'Automatique',
+        audioVoices: (n) => `${n} voix chinoise${n === 1 ? '' : 's'} trouvée${n === 1 ? '' : 's'}.`,
+        noVoice: 'Aucune voix chinoise. Installez-en une dans les réglages de synthèse vocale du système.',
+        audioNone: 'Ce navigateur ne propose pas de synthèse vocale.',
         loadError: 'Impossible de charger le paquet (deck.json).' },
   pt: { ranking: 'Ranking', settings: 'Definições', right: '✓ Acertei', wrong: '✗ Errei',
         flip: 'Toque no cartão para o virar', swipe: '→ certo · ← errado', noCards: 'Não há cartões com estas definições.',
@@ -29,6 +48,12 @@ const UI = {
         labelsHelp: 'Escolha uma ou várias para estudar só esses cartões. Sem nenhuma, saem todos.',
         active: (n, total) => `${n} de ${total} cartões ativos`, rankNote: 'Os cartões que mais erra aparecem com mais frequência.',
         unseen: 'por ver', reset: 'Repor progresso', resetAsk: 'Apagar todo o progresso (acertos e erros)?',
+        audio: 'Áudio', audioOn: 'Botões de som', audioAuto: 'Ler a palavra ao virar o cartão',
+        audioFront: 'Mostrar também o botão na frente', audioSpeed: 'Velocidade', speedNormal: 'Normal', speedSlow: 'Lenta',
+        speedVerySlow: 'Muito lenta', audioVoice: 'Voz', voiceAuto: 'Automática',
+        audioVoices: (n) => `${n} ${n === 1 ? 'voz chinesa encontrada' : 'vozes chinesas encontradas'}.`,
+        noVoice: 'Não há nenhuma voz chinesa. Instale uma nas definições de texto para voz do sistema.',
+        audioNone: 'Este navegador não oferece síntese de voz.',
         loadError: 'Não foi possível carregar o baralho (deck.json).' },
   de: { ranking: 'Rangliste', settings: 'Einstellungen', right: '✓ Richtig', wrong: '✗ Falsch',
         flip: 'Karte antippen, um sie umzudrehen', swipe: '→ richtig · ← falsch', noCards: 'Keine Karten mit diesen Einstellungen.',
@@ -36,6 +61,12 @@ const UI = {
         labelsHelp: 'Wähle eines oder mehrere, um nur diese Karten zu lernen. Ohne Auswahl kommen alle Karten.',
         active: (n, total) => `${n} von ${total} Karten aktiv`, rankNote: 'Karten, die du am häufigsten falsch hast, kommen öfter.',
         unseen: 'nicht gesehen', reset: 'Fortschritt zurücksetzen', resetAsk: 'Gesamten Fortschritt (Richtige und Falsche) löschen?',
+        audio: 'Audio', audioOn: 'Ton-Schaltflächen', audioAuto: 'Wort beim Umdrehen der Karte vorlesen',
+        audioFront: 'Schaltfläche auch auf der Vorderseite zeigen', audioSpeed: 'Geschwindigkeit', speedNormal: 'Normal', speedSlow: 'Langsam',
+        speedVerySlow: 'Sehr langsam', audioVoice: 'Stimme', voiceAuto: 'Automatisch',
+        audioVoices: (n) => `${n} chinesische Stimme${n === 1 ? '' : 'n'} gefunden.`,
+        noVoice: 'Keine chinesische Stimme gefunden. Installiere eine in den Text-zu-Sprache-Einstellungen des Systems.',
+        audioNone: 'Dieser Browser bietet keine Sprachausgabe.',
         loadError: 'Das Kartenset (deck.json) konnte nicht geladen werden.' },
   it: { ranking: 'Classifica', settings: 'Impostazioni', right: '✓ Giusto', wrong: '✗ Sbagliato',
         flip: 'Tocca la carta per girarla', swipe: '→ giusta · ← sbagliata', noCards: 'Nessuna carta con queste impostazioni.',
@@ -43,16 +74,22 @@ const UI = {
         labelsHelp: 'Scegline una o più per studiare solo quelle carte. Senza scelta, escono tutte.',
         active: (n, total) => `${n} carte attive su ${total}`, rankNote: 'Le carte che sbagli di più escono più spesso.',
         unseen: 'non vista', reset: 'Azzera i progressi', resetAsk: 'Eliminare tutti i progressi (giuste e sbagliate)?',
+        audio: 'Audio', audioOn: 'Pulsanti audio', audioAuto: 'Leggi la parola quando la carta si gira',
+        audioFront: 'Mostra il pulsante anche sul fronte', audioSpeed: 'Velocità', speedNormal: 'Normale', speedSlow: 'Lenta',
+        speedVerySlow: 'Molto lenta', audioVoice: 'Voce', voiceAuto: 'Automatica',
+        audioVoices: (n) => `${n} ${n === 1 ? 'voce cinese trovata' : 'voci cinesi trovate'}.`,
+        noVoice: 'Nessuna voce cinese trovata. Installane una nelle impostazioni di sintesi vocale del sistema.',
+        audioNone: 'Questo browser non offre la sintesi vocale.',
         loadError: 'Impossibile caricare il mazzo (deck.json).' },
 };
 
 /* ───────────── State ───────────── */
 const STATS_KEY = 'hanzicards-progress-v1';   // { cardId: {ok, ko, w} }
-const SETTINGS_KEY = 'hanzicards-settings-v1';  // { lang, labels }
+const SETTINGS_KEY = 'hanzicards-settings-v1';  // { lang, labels, audio, rate, autoplay, soundFront, voice }
 const read = (key) => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } };
 const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage unavailable */ } };
 
-let deck, stats = {}, settings = { lang: null, labels: [] };
+let deck, stats = {}, settings = { lang: null, labels: [], audio: true, rate: 1, autoplay: false, soundFront: false, voice: '' };
 let current = null, flipped = false, recent = [], session = { ok: 0, ko: 0 };
 
 const $ = (id) => document.getElementById(id);
@@ -66,7 +103,7 @@ const activeCards = () => deck.cards.filter((c) => c.lang[settings.lang] &&
   (!settings.labels.length || c.labels.some((l) => settings.labels.includes(l))));
 const view = (c) => {
   const d = c.lang[settings.lang] || {}, ex = d.example || {};
-  return { chars: c.chars, pinyin: c.pinyin, ipa: c.ipa, translation: d.translation || '',
+  return { chars: c.chars, pinyin: c.pinyin, ipa: c.ipa, tts: c.tts || '', translation: d.translation || '',
            example: { zh: ex.zh || '', pinyin: ex.pinyin || '', text: ex.text || '' } };
 };
 
@@ -86,6 +123,39 @@ function pickNext() {
   return pool[pool.length - 1];
 }
 
+/* ───────────── Sound ───────────── */
+const audioOn = () => audio.supported && settings.audio;
+let playing = null, token = 0, hintTimer;
+const paint = (el, on) => el && el.querySelector('.ico')?.setAttribute('stroke', deck.theme.colors[on ? 'sound_on' : 'sound']);
+function stopSound() {
+  token++;
+  audio.stop();
+  paint(playing, false);
+  playing = null;
+}
+function flashHint(text) {
+  $('hint').textContent = text;
+  clearTimeout(hintTimer);
+  hintTimer = setTimeout(() => { $('hint').textContent = flipped ? t('swipe') : t('flip'); }, 4000);
+}
+// `el` is a .snd button of the card; the second tap on the one that is sounding stops it
+function play(el) {
+  if (!current) return;
+  if (playing === el) return stopSound();
+  stopSound();
+  const text = el.dataset.say === 'example' ? view(current).example.zh : (current.tts || current.chars.join(''));
+  const mine = ++token;
+  playing = el;
+  paint(el, true);
+  const done = (error) => {
+    if (mine !== token) return;
+    paint(el, false);
+    playing = null;
+    if (error && !/interrupted|canceled/.test(error)) flashHint(t('noVoice'));
+  };
+  if (!audio.speak(text, { rate: Number(settings.rate) || 1, voiceURI: settings.voice, onEnd: done })) done();
+}
+
 /* ───────────── Card display ───────────── */
 function applyUiTexts() {
   document.documentElement.lang = uiLang();
@@ -94,12 +164,14 @@ function applyUiTexts() {
 }
 
 function layout() {
+  stopSound();
   if (!current) return;
   const cs = getComputedStyle(stage);
   const availW = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   const availH = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
   if (availW < 50 || availH < 50) return;
-  const card = renderCard(view(current), deck.glyphs, deck.theme, settings.lang, availW, availH);
+  const card = renderCard(view(current), deck.glyphs, deck.theme, settings.lang, availW, availH,
+    { back: audioOn(), front: audioOn() && settings.soundFront });
   const scale = Math.min(availW / card.W, availH / card.H);
   cardEl.style.width = `${Math.floor(card.W * scale)}px`;
   cardEl.style.height = `${Math.floor(card.H * scale)}px`;
@@ -112,6 +184,10 @@ function setFlipped(value) {
   cardEl.classList.toggle('flipped', value);
   $('ok').disabled = $('ko').disabled = !value;
   $('hint').textContent = value ? t('swipe') : t('flip');
+  if (value && settings.autoplay && audioOn()) {
+    const button = $('face-back').querySelector('.snd[data-say="word"]');
+    if (button) play(button);
+  }
 }
 
 function showCard(card, animate = true) {
@@ -143,6 +219,8 @@ function answer(right) {
 let drag = null, dragX = 0;
 cardEl.addEventListener('pointerdown', (e) => {
   if (cardEl.classList.contains('leaving')) return;
+  const button = e.target.closest('.snd');
+  if (button) { play(button); return; }   // a sound button neither flips nor drags the card
   drag = { x: e.clientX, moved: false };
   cardEl.setPointerCapture(e.pointerId);
   cardEl.classList.remove('snap', 'entering');
@@ -217,7 +295,21 @@ function renderSettings() {
   $('labels-box').hidden = !deck.labels.length;
   $('label-chips').innerHTML = deck.labels.map((l) =>
     `<button type="button" class="chip${settings.labels.includes(l) ? ' on' : ''}" data-label="${esc(l)}">#${esc(l)}</button>`).join('');
+  renderAudioSettings();
   $('active-count').textContent = t('active', activeCards().length, deck.cards.filter((c) => c.lang[settings.lang]).length);
+}
+function renderAudioSettings() {
+  const voices = audio.chineseVoices();
+  $('audio-on').checked = settings.audio;
+  $('audio-on').disabled = !audio.supported;
+  $('audio-opts').hidden = !audioOn();
+  $('audio-auto').checked = settings.autoplay;
+  $('audio-front').checked = settings.soundFront;
+  $('audio-rate').value = String(settings.rate);
+  $('audio-voice').innerHTML = `<option value="">${esc(t('voiceAuto'))}</option>` + voices.map((v) =>
+    `<option value="${esc(v.voiceURI)}"${v.voiceURI === settings.voice ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('');
+  $('audio-status').textContent = !audio.supported ? t('audioNone') : voices.length ? t('audioVoices', voices.length) : t('noVoice');
+  $('audio-status').hidden = audio.supported && !settings.audio;
 }
 function applySettings() {
   write(SETTINGS_KEY, settings);
@@ -237,6 +329,11 @@ $('label-chips').addEventListener('click', (e) => {
   applySettings();
 });
 $('labels-clear').addEventListener('click', () => { settings.labels = []; applySettings(); });
+$('audio-on').addEventListener('change', (e) => { settings.audio = e.target.checked; applySettings(); });
+$('audio-auto').addEventListener('change', (e) => { settings.autoplay = e.target.checked; write(SETTINGS_KEY, settings); });
+$('audio-front').addEventListener('change', (e) => { settings.soundFront = e.target.checked; applySettings(); });
+$('audio-rate').addEventListener('change', (e) => { settings.rate = Number(e.target.value); write(SETTINGS_KEY, settings); });
+$('audio-voice').addEventListener('change', (e) => { settings.voice = e.target.value; write(SETTINGS_KEY, settings); });
 
 /* ───────────── Start ───────────── */
 async function init() {
@@ -250,6 +347,12 @@ async function init() {
   const saved = read(SETTINGS_KEY);
   settings.lang = deck.languages.includes(saved.lang) ? saved.lang : deck.default_lang;
   settings.labels = (saved.labels || []).filter((l) => deck.labels.includes(l));
+  settings.audio = saved.audio !== false;
+  settings.rate = [1, 0.7, 0.5].includes(saved.rate) ? saved.rate : 1;
+  settings.autoplay = saved.autoplay === true;
+  settings.soundFront = saved.soundFront === true;
+  settings.voice = typeof saved.voice === 'string' ? saved.voice : '';
+  audio.watchVoices(() => { if (!$('settings').hidden) renderAudioSettings(); });
   stats = read(STATS_KEY);
   const ids = new Set(deck.cards.map((c) => c.id));
   for (const id of Object.keys(stats)) if (!ids.has(id)) delete stats[id];   // cards removed from the deck

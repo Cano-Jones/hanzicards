@@ -59,6 +59,23 @@
       <p class="note" data-i18n="labelsHelp"></p>
       <div id="label-chips"></div>
     </div>
+    <div id="audio-box">
+      <div class="lbl" data-i18n="audio"></div>
+      <label class="check"><input type="checkbox" id="audio-on"><span data-i18n="audioOn"></span></label>
+      <div id="audio-opts">
+        <label class="check"><input type="checkbox" id="audio-auto"><span data-i18n="audioAuto"></span></label>
+        <label class="check"><input type="checkbox" id="audio-front"><span data-i18n="audioFront"></span></label>
+        <label class="lbl" for="audio-rate" data-i18n="audioSpeed"></label>
+        <select id="audio-rate">
+          <option value="1" data-i18n="speedNormal"></option>
+          <option value="0.7" data-i18n="speedSlow"></option>
+          <option value="0.5" data-i18n="speedVerySlow"></option>
+        </select>
+        <label class="lbl" for="audio-voice" data-i18n="audioVoice"></label>
+        <select id="audio-voice"></select>
+      </div>
+      <p id="audio-status" class="note"></p>
+    </div>
     <p id="active-count" class="note"></p>
   </div>
 </section>

@@ -69,8 +69,12 @@ footer button:disabled{opacity:.35}
 
 .hbtns{display:flex;gap:8px}
 .lbl{display:block;font-weight:600;margin:12px 0 6px}
-#lang-select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1.5px solid #cdb48d;background:#fffdf8;width:100%}
+#lang-select,#audio-rate,#audio-voice{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1.5px solid #cdb48d;background:#fffdf8;width:100%}
 #label-chips{display:flex;flex-wrap:wrap;gap:8px;overflow:auto;max-height:42vh;padding-bottom:4px}
 .chip{font:inherit;font-size:15px;padding:7px 13px;border-radius:999px;border:1.5px solid #cdb48d;background:#fffdf8;color:var(--ink)}
 .chip.on{background:var(--red);border-color:var(--red);color:#fff}
 .link{font:inherit;font-size:13px;font-weight:500;border:0;background:transparent;color:var(--red);text-decoration:underline;margin-left:6px}
+
+.check{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:15px}
+.check input{width:20px;height:20px;accent-color:var(--red);flex:none}
+#settings .panel{overflow:auto}

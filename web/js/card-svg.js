@@ -12,6 +12,7 @@ const IPA_FONT = { 1: 20, 2: 18, 3: 15 };
 
 let C;   // theme colors of the card being drawn
 let L;   // fixed texts (labels) in the card language
+let SND = {};   // which sound buttons to draw: {back, front}
 
 /* ───────────── SVG helpers ───────────── */
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -69,6 +70,23 @@ function glyph(paths, cx, cy, size, start, end) {
   return g + '</g>';
 }
 
+// Sound button (Tabler "volume-2", outline): no background; the hit area is larger than the drawing.
+// `say` = 'word' or 'example'; the app reads it from data-say. Colors come from the theme.
+const SPEAKER = '<path d="M15 8a5 5 0 0 1 0 8"/><path d="M17.7 5a9 9 0 0 1 0 14"/>' +
+  '<path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5"/>';
+const speaker = (cx, cy, size, say) => {
+  const hit = size * 1.7;
+  return `<g class="snd" data-say="${say}" transform="translate(${n2(cx - size / 2)},${n2(cy - size / 2)})" style="cursor:pointer">` +
+    `<rect x="${n2(-(hit - size) / 2)}" y="${n2(-(hit - size) / 2)}" width="${n2(hit)}" height="${n2(hit)}" fill="none" pointer-events="all"/>` +
+    `<g class="ico" transform="scale(${n2(size / 24)})" fill="none" stroke="${C.sound}" stroke-width="2" ` +
+    `stroke-linecap="round" stroke-linejoin="round">${SPEAKER}</g></g>`;
+};
+// Button in the top-right corner of a box whose label has size `ls`
+const cornerSpeaker = (x, y, w, ls, say) => {
+  const size = ls * 2.2;
+  return SND.back && say ? speaker(x + w - size * 0.85 - 8, y + 8 + size / 2, size, say) : '';
+};
+
 const box = (x, y, w, h) =>
   `<rect x="${n2(x)}" y="${n2(y)}" width="${n2(w)}" height="${n2(h)}" rx="12" fill="${C.box_fill}" stroke="${C.box_line}"/>`;
 
@@ -81,10 +99,11 @@ function charSquare(x, y, size, paths) {
 }
 
 // Box with a small label, a centered value (plus IPA below) and a writing line. `ls` = label size.
-function field(label, value, x, y, w, h, size, ls, ipa = '', ipaSize = 0) {
+function field(label, value, x, y, w, h, size, ls, ipa = '', ipaSize = 0, say = '') {
   const cx = x + w / 2, top = y + 14 + ls, bottom = y + h - 10;
   size = fit(value, size, w - 28);
-  let s = box(x, y, w, h) + text(cx, y + 9 + ls, label, ls, C.label, 'middle') + line(x + 14, bottom, x + w - 14, bottom, C.write_line);
+  let s = box(x, y, w, h) + text(cx, y + 9 + ls, label, ls, C.label, 'middle') + line(x + 14, bottom, x + w - 14, bottom, C.write_line) +
+    cornerSpeaker(x, y, w, ls, say);
   if (!ipa) return s + text(cx, (top + bottom) / 2 + size * 0.35, value, size, C.ink, 'middle');
   ipa = `[${ipa}]`;
   ipaSize = fit(ipa, ipaSize, w - 28);
@@ -94,7 +113,7 @@ function field(label, value, x, y, w, h, size, ls, ipa = '', ipaSize = 0) {
 
 // Example box: Chinese, pinyin and translated sentence on three writing lines. `sizes` = [zh, pinyin, text]
 function exampleBox(x, y, w, h, ex, ls, sizes) {
-  let s = box(x, y, w, h) + text(x + 16, y + 9 + ls, L.example, ls, C.label);
+  let s = box(x, y, w, h) + text(x + 16, y + 9 + ls, L.example, ls, C.label) + cornerSpeaker(x, y, w, ls, 'example');
   const rowH = (h - (ls + 38)) / 3;
   [[ex.zh, sizes[0], C.ink, FONT_CJK], [ex.pinyin, sizes[1], C.label, FONT_UI], [ex.text, sizes[2], C.ink, FONT_UI]]
     .forEach(([v, size, color, font], i) => {
@@ -137,7 +156,7 @@ function backLandscape(v, glyphs) {
   const fieldGap = count === 3 ? 8 : 12, avail = square - fieldGap;
   const pinH = v.ipa && count > 1 ? avail * 0.58 : avail / 2;
   const [pinSize, trSize] = FIELD_FONT[count];
-  s += field(v.ipa ? L.pinyin_ipa : L.pinyin, v.pinyin, rx, PAD, rw, pinH, pinSize, 12, v.ipa, IPA_FONT[count]);
+  s += field(v.ipa ? L.pinyin_ipa : L.pinyin, v.pinyin, rx, PAD, rw, pinH, pinSize, 12, v.ipa, IPA_FONT[count], 'word');
   s += field(L.translation, v.translation, rx, PAD + pinH + fieldGap, rw, avail - pinH, trSize, 12);
 
   const exY = PAD + square + 16, exH = rowsY - 16 - exY, k = Math.min(1.3, Math.max(1, exH / 200));
@@ -169,7 +188,7 @@ function backPortrait(v, glyphs, target) {
   const x0 = (W - (count * sq + (count - 1) * 10)) / 2;
   v.chars.forEach((c, i) => { s += charSquare(x0 + i * (sq + 10), y, sq, glyphs[c] || []); });
   y += sq + gap;
-  s += field(v.ipa ? L.pinyin_ipa : L.pinyin, v.pinyin, PAD, y, inner, pinH, 46, 18, v.ipa, 26);
+  s += field(v.ipa ? L.pinyin_ipa : L.pinyin, v.pinyin, PAD, y, inner, pinH, 46, 18, v.ipa, 26, 'word');
   y += pinH + gap;
   s += field(L.translation, v.translation, PAD, y, inner, trH, 36, 18);
   y += trH + gap;
@@ -197,6 +216,7 @@ function front(v, glyphs, theme, W, H) {
     `<g transform="translate(0,${n2(H - 640 * k)}) scale(${n2(k)})">` +
     theme.mountains.map(([color, d]) => `<path d="${d}" fill="${color}"/>`).join('') + '</g></g>' + frame(W, H, false);
   v.chars.forEach((c, i) => { s += glyph(glyphs[c] || [], W / 2 + (i - (count - 1) / 2) * pitch, cy, size); });
+  if (SND.front) s += speaker(W - 58, H - 58, landscape ? 30 : 38, 'word');
   return svgWrap(W, H, s);
 }
 
@@ -205,10 +225,12 @@ function front(v, glyphs, theme, W, H) {
  * @param v      {chars, pinyin, ipa, translation, example: {zh, pinyin, text}}
  * @param glyphs character -> stroke paths
  * @param theme  deck.theme ({colors, mountains, labels})
+ * @param sound  {back, front}: draw the sound buttons on that side
  * @returns {W, H, back, front}  SVG markup and design size (the card is scaled to fit by the caller)
  */
-export function renderCard(v, glyphs, theme, lang, availW, availH) {
+export function renderCard(v, glyphs, theme, lang, availW, availH, sound = {}) {
   C = theme.colors;
+  SND = sound;
   L = theme.labels[lang] || theme.labels.en;
   const landscape = availW / availH >= 1.2;
   const back = landscape ? backLandscape(v, glyphs) : backPortrait(v, glyphs, Math.min(1320, Math.max(820, 640 * availH / availW)));
