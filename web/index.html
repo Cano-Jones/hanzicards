@@ -37,6 +37,9 @@ window.addEventListener('unhandledrejection', function (e) { fatal(String(e.reas
 </script>
 <header>
   <div class="hbtns">
+    <button id="btn-search" type="button" class="icon" data-i18n-label="search" aria-label="Search">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/></svg>
+    </button>
     <button id="btn-rank" type="button" data-i18n="ranking">Ranking</button>
     <button id="btn-settings" type="button" data-i18n="settings">Settings</button>
   </div>
@@ -59,6 +62,19 @@ window.addEventListener('unhandledrejection', function (e) { fatal(String(e.reas
   <div id="hint"></div>
   <button id="ok" type="button" class="good" data-i18n="right" disabled>✓ Right</button>
 </footer>
+
+<section id="search" hidden>
+  <div class="sbar">
+    <input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+    <button id="search-close" type="button" class="x" aria-label="Close">✕</button>
+  </div>
+  <div id="search-body"></div>
+</section>
+
+<section id="viewer" hidden>
+  <button id="viewer-close" type="button" class="x" aria-label="Close">✕</button>
+  <div id="viewer-card"></div>
+</section>
 
 <section id="rank" hidden>
   <div class="panel">

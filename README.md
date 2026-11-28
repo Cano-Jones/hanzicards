@@ -163,3 +163,13 @@ voice. If the speech engine misreads a single character (a polyphonic one, such 
 `"tts"` text that is read instead of the characters, e.g. `"tts": "教书"`. The button colors (`sound`, `sound_on`) are in
 `config.py`. Voices depend on the device: Chrome on Android needs a Chinese voice installed in the system text-to-speech
 settings, and some in-app browsers (such as the Claude app's) do not offer speech synthesis at all.
+
+## Character search (web app)
+
+The magnifier button in the header opens a search screen. It looks only inside `deck.json` (so inside your own deck) and matches:
+
+- **Hanzi**: `你好` finds the card for 你好 and the cards for its characters.
+- **Pinyin**, with or without tones, with or without spaces: `ta` finds 他 and 她 first, then 他们 and 她们; `tā`, `ta1`, `ni3 hao`, `zhongguo` also work (`v` stands for `ü`).
+- **Translations in every language of the deck**: `este`, `esta` and `esto` all find 这, `papa` finds 爸爸 (accents are ignored). When a hit comes from a language other than the one you study in, the row says so.
+
+Results appear as you type, so they double as suggestions (prefixes work: `zho` → 中国). Tap a result to see the back of its card; the sound buttons work there. The first time, only the input shows; afterwards the cards of the last 5 results you opened are stacked below it (stored in `localStorage`, with a "Clear" link). The search logic lives in `web/js/search.js` and is tested with node (`tests/test_search.py`).

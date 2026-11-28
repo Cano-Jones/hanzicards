@@ -1,5 +1,6 @@
 import { renderCard } from './card-svg.js';
 import * as audio from './audio.js';
+import { buildIndex, search } from './search.js';
 
 /* ───────────── UI texts (the card's own texts come from deck.theme) ───────────── */
 const UI = {
@@ -16,6 +17,7 @@ const UI = {
         noVoice: 'No Chinese voice found. Install one in your system’s text-to-speech settings.',
         voiceOnline: 'online',
         audioNone: 'This browser has no speech synthesis.',
+        search: 'Search', searchPlaceholder: 'Hanzi, pinyin or meaning', recentTitle: 'Recent searches', noResults: 'No results', clearRecent: 'Clear',
         loadError: 'Could not load the deck (deck.json).' },
   es: { ranking: 'Ranking', settings: 'Ajustes', right: '✓ Acerté', wrong: '✗ Fallé',
         flip: 'Toca la tarjeta para girarla', swipe: '→ acertada · ← fallada', noCards: 'No hay cartas con estos ajustes.',
@@ -30,6 +32,7 @@ const UI = {
         noVoice: 'No hay ninguna voz china. Instala una en los ajustes de texto a voz del sistema.',
         voiceOnline: 'en línea',
         audioNone: 'Este navegador no ofrece síntesis de voz.',
+        search: 'Buscar', searchPlaceholder: 'Hanzi, pinyin o significado', recentTitle: 'Últimas búsquedas', noResults: 'Sin resultados', clearRecent: 'Borrar',
         loadError: 'No se pudo cargar el mazo (deck.json).' },
   fr: { ranking: 'Classement', settings: 'Réglages', right: '✓ Juste', wrong: '✗ Faux',
         flip: 'Touchez la carte pour la retourner', swipe: '→ juste · ← faux', noCards: 'Aucune carte avec ces réglages.',
@@ -44,6 +47,7 @@ const UI = {
         noVoice: 'Aucune voix chinoise. Installez-en une dans les réglages de synthèse vocale du système.',
         voiceOnline: 'en ligne',
         audioNone: 'Ce navigateur ne propose pas de synthèse vocale.',
+        search: 'Rechercher', searchPlaceholder: 'Hanzi, pinyin ou sens', recentTitle: 'Dernières recherches', noResults: 'Aucun résultat', clearRecent: 'Effacer',
         loadError: 'Impossible de charger le paquet (deck.json).' },
   pt: { ranking: 'Ranking', settings: 'Definições', right: '✓ Acertei', wrong: '✗ Errei',
         flip: 'Toque no cartão para o virar', swipe: '→ certo · ← errado', noCards: 'Não há cartões com estas definições.',
@@ -58,6 +62,7 @@ const UI = {
         noVoice: 'Não há nenhuma voz chinesa. Instale uma nas definições de texto para voz do sistema.',
         voiceOnline: 'online',
         audioNone: 'Este navegador não oferece síntese de voz.',
+        search: 'Pesquisar', searchPlaceholder: 'Hanzi, pinyin ou significado', recentTitle: 'Últimas pesquisas', noResults: 'Sem resultados', clearRecent: 'Limpar',
         loadError: 'Não foi possível carregar o baralho (deck.json).' },
   de: { ranking: 'Rangliste', settings: 'Einstellungen', right: '✓ Richtig', wrong: '✗ Falsch',
         flip: 'Karte antippen, um sie umzudrehen', swipe: '→ richtig · ← falsch', noCards: 'Keine Karten mit diesen Einstellungen.',
@@ -72,6 +77,7 @@ const UI = {
         noVoice: 'Keine chinesische Stimme gefunden. Installiere eine in den Text-zu-Sprache-Einstellungen des Systems.',
         voiceOnline: 'online',
         audioNone: 'Dieser Browser bietet keine Sprachausgabe.',
+        search: 'Suchen', searchPlaceholder: 'Hanzi, Pinyin oder Bedeutung', recentTitle: 'Letzte Suchen', noResults: 'Keine Ergebnisse', clearRecent: 'Löschen',
         loadError: 'Das Kartenset (deck.json) konnte nicht geladen werden.' },
   it: { ranking: 'Classifica', settings: 'Impostazioni', right: '✓ Giusto', wrong: '✗ Sbagliato',
         flip: 'Tocca la carta per girarla', swipe: '→ giusta · ← sbagliata', noCards: 'Nessuna carta con queste impostazioni.',
@@ -86,11 +92,13 @@ const UI = {
         noVoice: 'Nessuna voce cinese trovata. Installane una nelle impostazioni di sintesi vocale del sistema.',
         voiceOnline: 'online',
         audioNone: 'Questo browser non offre la sintesi vocale.',
+        search: 'Cerca', searchPlaceholder: 'Hanzi, pinyin o significato', recentTitle: 'Ultime ricerche', noResults: 'Nessun risultato', clearRecent: 'Cancella',
         loadError: 'Impossibile caricare il mazzo (deck.json).' },
 };
 
 /* ───────────── State ───────────── */
 const STATS_KEY = 'hanzicards-progress-v1';   // { cardId: {ok, ko, w} }
+const RECENT_KEY = 'hanzicards-recent-v1';      // { ids: [cardId, …] } last searches opened, newest first
 const SETTINGS_KEY = 'hanzicards-settings-v1';  // { lang, labels, audio, rate, autoplay, soundFront, voice }
 const read = (key) => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } };
 const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage unavailable */ } };
@@ -107,8 +115,8 @@ const t = (key, ...args) => { const s = UI[uiLang()][key]; return typeof s === '
 const statOf = (id) => stats[id] || (stats[id] = { ok: 0, ko: 0, w: 2 });   // new cards weigh more
 const activeCards = () => deck.cards.filter((c) => c.lang[settings.lang] &&
   (!settings.labels.length || c.labels.some((l) => settings.labels.includes(l))));
-const view = (c) => {
-  const d = c.lang[settings.lang] || {}, ex = d.example || {};
+const view = (c, lang = settings.lang) => {
+  const d = c.lang[lang] || {}, ex = d.example || {};
   return { chars: c.chars, pinyin: c.pinyin, ipa: c.ipa, tts: c.tts || '', translation: d.translation || '',
            example: { zh: ex.zh || '', pinyin: ex.pinyin || '', text: ex.text || '' } };
 };
@@ -144,12 +152,12 @@ function flashHint(text) {
   clearTimeout(hintTimer);
   hintTimer = setTimeout(() => { $('hint').textContent = flipped ? t('swipe') : t('flip'); }, 4000);
 }
-// `el` is a .snd button of the card; the second tap on the one that is sounding stops it
-function play(el) {
-  if (!current) return;
+// `el` is a .snd button of a card (the study card by default); the second tap on the one sounding stops it
+function play(el, card = current, lang = settings.lang) {
+  if (!card) return;
   if (playing === el) return stopSound();
   stopSound();
-  const text = el.dataset.say === 'example' ? view(current).example.zh : (current.tts || current.chars.join(''));
+  const text = el.dataset.say === 'example' ? view(card, lang).example.zh : (card.tts || card.chars.join(''));
   const mine = ++token;
   playing = el;
   paint(el, true);
@@ -168,6 +176,8 @@ document.addEventListener('pointerdown', () => { if (audioOn()) audio.warmUp(); 
 function applyUiTexts() {
   document.documentElement.lang = uiLang();
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-label]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nLabel)); el.title = t(el.dataset.i18nLabel); });
+  $('q').placeholder = t('searchPlaceholder');
   $('hint').textContent = flipped ? t('swipe') : t('flip');
 }
 
@@ -264,12 +274,102 @@ let resizeTimer;
 window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(layout, 80); });
 window.addEventListener('orientationchange', () => setTimeout(layout, 200));
 window.addEventListener('keydown', (e) => {
-  const panel = ['rank', 'settings'].map($).find((p) => !p.hidden);
-  if (panel) { if (e.key === 'Escape') panel.hidden = true; return; }
+  const panel = ['viewer', 'search', 'rank', 'settings'].map($).find((p) => !p.hidden);
+  if (panel) {
+    if (e.key === 'Escape') panel.id === 'viewer' ? closeViewer() : panel.id === 'search' ? closeSearch() : (panel.hidden = true);
+    else if (e.key === 'Enter' && e.target === $('q')) { const first = $('search-body').querySelector('.srow'); if (first) first.click(); }
+    return;
+  }
   if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setFlipped(!flipped); }
   else if (e.key === 'ArrowRight') answer(true);
   else if (e.key === 'ArrowLeft') answer(false);
 });
+
+/* ───────────── Search: hanzi, pinyin and translations, only inside the deck ───────────── */
+let searchIndex = [], recentIds = [], cardsById = new Map();
+// A card without the chosen language is shown in the deck's default one (or the first it has)
+const cardLang = (c) => c.lang[settings.lang] ? settings.lang
+  : c.lang[deck.default_lang] ? deck.default_lang : Object.keys(c.lang)[0];
+
+function cardBack(c, availW, availH) {
+  const lang = cardLang(c);
+  return { ...renderCard(view(c, lang), deck.glyphs, deck.theme, lang, availW, availH, { back: audioOn() }), lang };
+}
+function resultRow({ card, hit }) {
+  const lang = cardLang(card), tr = view(card, lang).translation;
+  const why = hit.kind === 'tr' && hit.lang !== lang ? `${hit.lang}: ${hit.text}` : '';
+  return `<button type="button" class="srow" data-id="${esc(card.id)}"><span class="hz">${esc(card.chars.join(''))}</span>
+    <span><div class="py">${esc(card.pinyin)}</div><div class="tr">${esc(tr)}</div></span><span class="why">${esc(why)}</span></button>`;
+}
+function renderSearch() {
+  stopSound();
+  const body = $('search-body'), q = $('q').value.trim();
+  if (q) {
+    const found = search(searchIndex, q, settings.lang);
+    body.innerHTML = found.length ? found.map(resultRow).join('') : `<p class="snone">${esc(t('noResults'))}</p>`;
+    return;
+  }
+  const cards = recentIds.map((id) => cardsById.get(id)).filter(Boolean);
+  if (!cards.length) { body.innerHTML = ''; return; }
+  const w = Math.min(body.clientWidth - 24, 460);
+  body.innerHTML = `<div class="shead"><span>${esc(t('recentTitle'))}</span><button type="button" id="recent-clear">${esc(t('clearRecent'))}</button></div>` +
+    cards.map((c) => {
+      const r = cardBack(c, w, w / 1.5);   // always the landscape layout, whatever the screen
+      return `<div class="rc" data-card="${esc(c.id)}" data-lang="${r.lang}" style="width:${w}px;height:${Math.round(w * r.H / r.W)}px">${r.back}</div>`;
+    }).join('');
+}
+function openSearch() {
+  $('q').value = '';
+  $('search').hidden = false;
+  renderSearch();
+  $('q').focus();
+}
+function closeSearch() { stopSound(); $('search').hidden = true; $('q').blur(); }
+
+function openViewer(c) {
+  recentIds = [c.id, ...recentIds.filter((id) => id !== c.id)].slice(0, 5);
+  write(RECENT_KEY, { ids: recentIds });
+  $('viewer').hidden = false;
+  layoutViewer(c);
+}
+let viewing = null;
+function layoutViewer(c = viewing) {
+  stopSound();
+  viewing = c;
+  const box = $('viewer-card');
+  const availW = $('viewer').clientWidth - 24, availH = $('viewer').clientHeight - 24;
+  const r = cardBack(c, availW, availH);
+  const scale = Math.min(availW / r.W, availH / r.H);
+  box.dataset.card = c.id; box.dataset.lang = r.lang;
+  box.style.width = `${Math.floor(r.W * scale)}px`;
+  box.style.height = `${Math.floor(r.H * scale)}px`;
+  box.innerHTML = r.back;
+}
+function closeViewer() { stopSound(); $('viewer').hidden = true; viewing = null; }
+
+$('btn-search').addEventListener('click', openSearch);
+$('search-close').addEventListener('click', closeSearch);
+$('viewer-close').addEventListener('click', closeViewer);
+$('viewer').addEventListener('click', (e) => { if (e.target === $('viewer')) closeViewer(); });
+$('q').addEventListener('input', renderSearch);
+$('search-body').addEventListener('click', (e) => {
+  if (e.target.closest('#recent-clear')) { recentIds = []; write(RECENT_KEY, { ids: [] }); return renderSearch(); }
+  const row = e.target.closest('.srow');
+  if (row) { $('q').blur(); openViewer(cardsById.get(row.dataset.id)); }
+});
+// Sound buttons of the stacked recent cards and of the viewer
+for (const host of [$('search-body'), $('viewer')]) {
+  host.addEventListener('pointerdown', (e) => {
+    const button = e.target.closest('.snd'), box = button && button.closest('[data-card]');
+    if (!box) return;
+    e.preventDefault();
+    play(button, cardsById.get(box.dataset.card), box.dataset.lang);
+  });
+}
+window.addEventListener('resize', () => setTimeout(() => {
+  if (!$('viewer').hidden) layoutViewer();
+  else if (!$('search').hidden && !$('q').value.trim()) renderSearch();
+}, 100));
 
 /* ───────────── Ranking panel ───────────── */
 function openRank() {
@@ -363,6 +463,9 @@ async function init() {
   settings.voice = typeof saved.voice === 'string' ? saved.voice : '';
   audio.watchVoices(() => { if (!$('settings').hidden) renderAudioSettings(); });
   stats = read(STATS_KEY);
+  searchIndex = buildIndex(deck.cards);
+  cardsById = new Map(deck.cards.map((c) => [c.id, c]));
+  recentIds = (read(RECENT_KEY).ids || []).filter((id) => cardsById.has(id)).slice(0, 5);
   const ids = new Set(deck.cards.map((c) => c.id));
   for (const id of Object.keys(stats)) if (!ids.has(id)) delete stats[id];   // cards removed from the deck
   applyUiTexts();
