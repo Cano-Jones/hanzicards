@@ -1,7 +1,7 @@
 // Service worker: network first (so updates arrive as soon as the app is opened online),
 // falling back to the cache when offline.
-const CACHE = 'hanzicards-v3';
-const FILES = ['./', 'index.html', 'style.css', 'js/app.js', 'js/card-svg.js', 'js/audio.js', 'js/search.js', 'deck.json',
+const CACHE = 'hanzicards-v4';
+const FILES = ['./', 'index.html', 'style.css', 'js/app.js', 'js/card-svg.js', 'js/audio.js', 'js/search.js', 'js/scheduler.js', 'deck.json',
                'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
 
 self.addEventListener('install', (e) => {

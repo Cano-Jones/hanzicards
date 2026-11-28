@@ -132,3 +132,6 @@ header button.icon{padding:8px 11px;display:flex;align-items:center}
 .rmark{border:0;background:transparent;color:#8a6a55;padding:6px;display:flex}
 .rmark.on{color:#a6473f}
 .rmark.on svg{fill:currentColor}
+
+.data-btns{display:flex;gap:10px;margin:4px 0 12px}
+.row .st small{color:#6a5f4c}

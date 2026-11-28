@@ -183,3 +183,13 @@ Results appear as you type, so they double as suggestions (prefixes work: `zho` 
 Every card shows a bookmark in the corner of its translation box (filled when the card is in some list); result rows in the search have one too, and a long press on a row, a stacked card or the viewer opens the same sheet. The sheet has a check box per list, so a card can be in several lists, and a field to create a new list (the card is added to it). Lists can be renamed (✎) or deleted (🗑) there.
 
 Lists appear with a ★ next to the deck labels: in the search (`#`, several can be combined with labels, showing the cards that are in any of them) and in Settings, where picking them restricts the study to those cards. Lists are stored in `localStorage` (`hanzicards-lists-v1`) on each device.
+
+## Scheduling simulation
+
+`scripts/simulate_scheduling.py` compares ways of choosing the next card with a virtual student (power-law forgetting, per-card difficulty): `python scripts/simulate_scheduling.py [seeds] [cards] [days] [answers_per_day]`. It is a design aid; the real constants should be re-tuned with the answer history of the app.
+
+## Choosing the next card, history and backup (web app)
+
+`web/js/scheduler.js` picks the next card at random with a probability proportional to how likely it is that you have forgotten it: each card has a stability `S` (days), the chance of remembering is `R = 2^(-t/S)` (`t` = days since you saw it) and the weight is `(1 − R)²`. A failure multiplies `S` by 0.3; a hit multiplies it by `1.2 + 1.0·(1 − R)` (more when the card was almost forgotten). New cards have a fixed weight, so they mix in. There are no daily limits, due dates or counters and the flow never ends; Ranking shows the estimated chance (≈ %) of remembering each card.
+
+Every answer is also stored with its time in `hanzicards-history-v1`, so the model can be recomputed or re-tuned later. Settings → Data exports everything on the device (progress, history, lists, settings) to a JSON file and imports it back (replacing what is on the device), to keep a backup or move to another device.

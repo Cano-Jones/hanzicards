@@ -1,6 +1,7 @@
 import { renderCard } from './card-svg.js';
 import * as audio from './audio.js';
 import { buildIndex, search, fold } from './search.js';
+import * as sch from './scheduler.js';
 
 /* ───────────── UI texts (the card's own texts come from deck.theme) ───────────── */
 const UI = {
@@ -8,7 +9,7 @@ const UI = {
         flip: 'Tap the card to flip it', swipe: '→ right · ← wrong', noCards: 'No cards with these settings.',
         language: 'Language of translation and example', labels: 'Labels', all: 'all',
         labelsHelp: 'Pick one or more to study only those cards. With none, all cards are used.',
-        active: (n, total) => `${n} of ${total} cards active`, rankNote: 'The cards you miss most come up more often.',
+        active: (n, total) => `${n} of ${total} cards active`, rankNote: 'Cards you fail more and have not seen for longer come up more often. ≈ is the estimated chance you still remember each one.',
         unseen: 'not seen', reset: 'Reset progress', resetAsk: 'Delete all progress (rights and wrongs)?',
         audio: 'Audio', audioOn: 'Sound buttons', audioAuto: 'Read the word when the card flips',
         audioFront: 'Also show the button on the front', audioSpeed: 'Speed', speedNormal: 'Normal', speedSlow: 'Slow',
@@ -21,12 +22,13 @@ const UI = {
         cardsCount: (n) => `${n} cards`,
         random: 'random order',
         lists: 'Lists', listsEmpty: 'No lists yet. Create one with the field above.', newList: 'New list', renameAsk: 'New name', deleteAsk: (n) => `Delete the list “${n}”?`,
+        data: 'Data', dataHelp: 'A file with your progress, history, lists and settings: a backup, or a way to move to another device.', exportBtn: 'Export', importBtn: 'Import', importAsk: 'Replace the progress, lists and settings on this device with the ones in the file?', importBad: 'That file is not a Hanzi cards backup.',
         loadError: 'Could not load the deck (deck.json).' },
   es: { ranking: 'Ranking', settings: 'Ajustes', right: '✓ Acerté', wrong: '✗ Fallé',
         flip: 'Toca la tarjeta para girarla', swipe: '→ acertada · ← fallada', noCards: 'No hay cartas con estos ajustes.',
         language: 'Idioma de la traducción y el ejemplo', labels: 'Etiquetas', all: 'todas',
         labelsHelp: 'Elige una o varias para estudiar solo esas cartas. Sin ninguna, salen todas.',
-        active: (n, total) => `${n} de ${total} cartas activas`, rankNote: 'Las cartas que más fallas salen más a menudo.',
+        active: (n, total) => `${n} de ${total} cartas activas`, rankNote: 'Las tarjetas que más fallas y que hace más que no ves salen con más frecuencia. ≈ es la probabilidad estimada de que aún la recuerdes.',
         unseen: 'sin ver', reset: 'Reiniciar progreso', resetAsk: '¿Borrar todo el progreso (aciertos y fallos)?',
         audio: 'Audio', audioOn: 'Botones de sonido', audioAuto: 'Leer la palabra al girar la carta',
         audioFront: 'Mostrar también el botón en el anverso', audioSpeed: 'Velocidad', speedNormal: 'Normal', speedSlow: 'Lenta',
@@ -39,12 +41,13 @@ const UI = {
         cardsCount: (n) => `${n} tarjetas`,
         random: 'orden aleatorio',
         lists: 'Listas', listsEmpty: 'Aún no hay listas. Crea una con el campo de arriba.', newList: 'Nueva lista', renameAsk: 'Nuevo nombre', deleteAsk: (n) => `¿Borrar la lista «${n}»?`,
+        data: 'Datos', dataHelp: 'Un archivo con tu progreso, historial, listas y ajustes: una copia de seguridad o una forma de pasarlo a otro dispositivo.', exportBtn: 'Exportar', importBtn: 'Importar', importAsk: '¿Reemplazar el progreso, las listas y los ajustes de este dispositivo por los del archivo?', importBad: 'Ese archivo no es una copia de Hanzi cards.',
         loadError: 'No se pudo cargar el mazo (deck.json).' },
   fr: { ranking: 'Classement', settings: 'Réglages', right: '✓ Juste', wrong: '✗ Faux',
         flip: 'Touchez la carte pour la retourner', swipe: '→ juste · ← faux', noCards: 'Aucune carte avec ces réglages.',
         language: 'Langue de la traduction et de l’exemple', labels: 'Étiquettes', all: 'toutes',
         labelsHelp: 'Choisissez-en une ou plusieurs pour étudier seulement ces cartes. Sans choix, toutes sont utilisées.',
-        active: (n, total) => `${n} cartes actives sur ${total}`, rankNote: 'Les cartes que vous ratez le plus reviennent plus souvent.',
+        active: (n, total) => `${n} cartes actives sur ${total}`, rankNote: "Les cartes que vous ratez le plus et que vous n'avez pas vues depuis longtemps reviennent plus souvent. ≈ est la probabilité estimée de s'en souvenir encore.",
         unseen: 'pas vue', reset: 'Réinitialiser', resetAsk: 'Effacer toute la progression ?',
         audio: 'Audio', audioOn: 'Boutons de son', audioAuto: 'Lire le mot quand la carte se retourne',
         audioFront: 'Afficher aussi le bouton au recto', audioSpeed: 'Vitesse', speedNormal: 'Normale', speedSlow: 'Lente',
@@ -57,12 +60,13 @@ const UI = {
         cardsCount: (n) => `${n} cartes`,
         random: 'ordre aléatoire',
         lists: 'Listes', listsEmpty: 'Pas encore de liste. Créez-en une avec le champ ci-dessus.', newList: 'Nouvelle liste', renameAsk: 'Nouveau nom', deleteAsk: (n) => `Supprimer la liste « ${n} » ?`,
+        data: 'Données', dataHelp: 'Un fichier avec votre progression, historique, listes et réglages : une sauvegarde, ou un moyen de passer à un autre appareil.', exportBtn: 'Exporter', importBtn: 'Importer', importAsk: 'Remplacer la progression, les listes et les réglages de cet appareil par ceux du fichier ?', importBad: "Ce fichier n'est pas une sauvegarde de Hanzi cards.",
         loadError: 'Impossible de charger le paquet (deck.json).' },
   pt: { ranking: 'Ranking', settings: 'Definições', right: '✓ Acertei', wrong: '✗ Errei',
         flip: 'Toque no cartão para o virar', swipe: '→ certo · ← errado', noCards: 'Não há cartões com estas definições.',
         language: 'Idioma da tradução e do exemplo', labels: 'Etiquetas', all: 'todas',
         labelsHelp: 'Escolha uma ou várias para estudar só esses cartões. Sem nenhuma, saem todos.',
-        active: (n, total) => `${n} de ${total} cartões ativos`, rankNote: 'Os cartões que mais erra aparecem com mais frequência.',
+        active: (n, total) => `${n} de ${total} cartões ativos`, rankNote: 'Os cartões que mais erra e que não vê há mais tempo aparecem com mais frequência. ≈ é a probabilidade estimada de ainda se lembrar.',
         unseen: 'por ver', reset: 'Repor progresso', resetAsk: 'Apagar todo o progresso (acertos e erros)?',
         audio: 'Áudio', audioOn: 'Botões de som', audioAuto: 'Ler a palavra ao virar o cartão',
         audioFront: 'Mostrar também o botão na frente', audioSpeed: 'Velocidade', speedNormal: 'Normal', speedSlow: 'Lenta',
@@ -75,12 +79,13 @@ const UI = {
         cardsCount: (n) => `${n} cartões`,
         random: 'ordem aleatória',
         lists: 'Listas', listsEmpty: 'Ainda não há listas. Crie uma no campo acima.', newList: 'Nova lista', renameAsk: 'Novo nome', deleteAsk: (n) => `Apagar a lista “${n}”?`,
+        data: 'Dados', dataHelp: 'Um ficheiro com o seu progresso, histórico, listas e definições: uma cópia de segurança ou uma forma de passar para outro dispositivo.', exportBtn: 'Exportar', importBtn: 'Importar', importAsk: 'Substituir o progresso, as listas e as definições deste dispositivo pelos do ficheiro?', importBad: 'Esse ficheiro não é uma cópia do Hanzi cards.',
         loadError: 'Não foi possível carregar o baralho (deck.json).' },
   de: { ranking: 'Rangliste', settings: 'Einstellungen', right: '✓ Richtig', wrong: '✗ Falsch',
         flip: 'Karte antippen, um sie umzudrehen', swipe: '→ richtig · ← falsch', noCards: 'Keine Karten mit diesen Einstellungen.',
         language: 'Sprache der Übersetzung und des Beispiels', labels: 'Labels', all: 'alle',
         labelsHelp: 'Wähle eines oder mehrere, um nur diese Karten zu lernen. Ohne Auswahl kommen alle Karten.',
-        active: (n, total) => `${n} von ${total} Karten aktiv`, rankNote: 'Karten, die du am häufigsten falsch hast, kommen öfter.',
+        active: (n, total) => `${n} von ${total} Karten aktiv`, rankNote: 'Karten, die du öfter falsch hast und länger nicht gesehen hast, kommen häufiger. ≈ ist die geschätzte Wahrscheinlichkeit, dass du sie noch weißt.',
         unseen: 'nicht gesehen', reset: 'Fortschritt zurücksetzen', resetAsk: 'Gesamten Fortschritt (Richtige und Falsche) löschen?',
         audio: 'Audio', audioOn: 'Ton-Schaltflächen', audioAuto: 'Wort beim Umdrehen der Karte vorlesen',
         audioFront: 'Schaltfläche auch auf der Vorderseite zeigen', audioSpeed: 'Geschwindigkeit', speedNormal: 'Normal', speedSlow: 'Langsam',
@@ -93,12 +98,13 @@ const UI = {
         cardsCount: (n) => `${n} Karten`,
         random: 'zufällige Reihenfolge',
         lists: 'Listen', listsEmpty: 'Noch keine Listen. Lege oben eine an.', newList: 'Neue Liste', renameAsk: 'Neuer Name', deleteAsk: (n) => `Liste „${n}“ löschen?`,
+        data: 'Daten', dataHelp: 'Eine Datei mit Fortschritt, Verlauf, Listen und Einstellungen: ein Backup oder der Weg auf ein anderes Gerät.', exportBtn: 'Exportieren', importBtn: 'Importieren', importAsk: 'Fortschritt, Listen und Einstellungen auf diesem Gerät durch die der Datei ersetzen?', importBad: 'Diese Datei ist kein Hanzi-cards-Backup.',
         loadError: 'Das Kartenset (deck.json) konnte nicht geladen werden.' },
   it: { ranking: 'Classifica', settings: 'Impostazioni', right: '✓ Giusto', wrong: '✗ Sbagliato',
         flip: 'Tocca la carta per girarla', swipe: '→ giusta · ← sbagliata', noCards: 'Nessuna carta con queste impostazioni.',
         language: 'Lingua della traduzione e dell’esempio', labels: 'Etichette', all: 'tutte',
         labelsHelp: 'Scegline una o più per studiare solo quelle carte. Senza scelta, escono tutte.',
-        active: (n, total) => `${n} carte attive su ${total}`, rankNote: 'Le carte che sbagli di più escono più spesso.',
+        active: (n, total) => `${n} carte attive su ${total}`, rankNote: 'Le carte che sbagli di più e che non vedi da più tempo escono più spesso. ≈ è la probabilità stimata di ricordarle ancora.',
         unseen: 'non vista', reset: 'Azzera i progressi', resetAsk: 'Eliminare tutti i progressi (giuste e sbagliate)?',
         audio: 'Audio', audioOn: 'Pulsanti audio', audioAuto: 'Leggi la parola quando la carta si gira',
         audioFront: 'Mostra il pulsante anche sul fronte', audioSpeed: 'Velocità', speedNormal: 'Normale', speedSlow: 'Lenta',
@@ -111,11 +117,14 @@ const UI = {
         cardsCount: (n) => `${n} carte`,
         random: 'ordine casuale',
         lists: 'Liste', listsEmpty: 'Ancora nessuna lista. Creane una nel campo qui sopra.', newList: 'Nuova lista', renameAsk: 'Nuovo nome', deleteAsk: (n) => `Eliminare la lista «${n}»?`,
+        data: 'Dati', dataHelp: 'Un file con progressi, cronologia, liste e impostazioni: un backup o un modo per passare a un altro dispositivo.', exportBtn: 'Esporta', importBtn: 'Importa', importAsk: 'Sostituire progressi, liste e impostazioni di questo dispositivo con quelli del file?', importBad: 'Quel file non è un backup di Hanzi cards.',
         loadError: 'Impossibile caricare il mazzo (deck.json).' },
 };
 
 /* ───────────── State ───────────── */
 const STATS_KEY = 'hanzicards-progress-v1';   // { cardId: {ok, ko, w} }
+const SCHED_KEY = 'hanzicards-sched-v1';        // { cardId: {S, last} } memory stability of each card (see scheduler.js)
+const HISTORY_KEY = 'hanzicards-history-v1';    // { log: [[time_ms, cardId, 1 right | 0 wrong], …] } every answer
 const LISTS_KEY = 'hanzicards-lists-v1';        // { lists: [{id, name, ids: [cardId, …]}] } personal lists
 const RECENT_KEY = 'hanzicards-recent-v1';      // { ids: [cardId, …] } last searches opened, newest first
 const SETTINGS_KEY = 'hanzicards-settings-v1';  // { lang, labels, audio, rate, autoplay, soundFront, voice }
@@ -123,6 +132,7 @@ const read = (key) => { try { return JSON.parse(localStorage.getItem(key)) || {}
 const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage unavailable */ } };
 
 let lists = [];
+let sched = {}, history = [];
 let deck, stats = {}, settings = { lang: null, labels: [], lists: [], audio: true, rate: 1, autoplay: false, soundFront: false, voice: '' };
 let current = null, flipped = false, recent = [], session = { ok: 0, ko: 0 };
 
@@ -132,7 +142,6 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const uiLang = () => (UI[settings.lang] ? settings.lang : UI[navigator.language.slice(0, 2)] ? navigator.language.slice(0, 2) : 'en');
 const t = (key, ...args) => { const s = UI[uiLang()][key]; return typeof s === 'function' ? s(...args) : s; };
 
-const statOf = (id) => stats[id] || (stats[id] = { ok: 0, ko: 0, w: 2 });   // new cards weigh more
 const activeCards = () => {
   const own = new Set(lists.filter((l) => settings.lists.includes(l.id)).flatMap((l) => l.ids));
   const any = settings.labels.length || settings.lists.length;
@@ -145,20 +154,18 @@ const view = (c, lang = settings.lang) => {
            example: { zh: ex.zh || '', pinyin: ex.pinyin || '', text: ex.text || '' } };
 };
 
-// Weighted choice: a miss doubles a card's weight (max 20), a hit cuts it by 40% (min 0.15)
+// Every answer: counters for the ranking, the card's memory state and the history log
 function record(id, right) {
-  const st = statOf(id);
-  if (right) { st.ok++; st.w = Math.max(st.w * 0.6, 0.15); } else { st.ko++; st.w = Math.min(st.w * 2 + 0.5, 20); }
-  write(STATS_KEY, stats);
+  const now = Date.now(), st = stats[id] || (stats[id] = { ok: 0, ko: 0 });
+  st[right ? 'ok' : 'ko']++;
+  sched[id] = sch.update(sched[id], right, now);
+  history.push([now, id, right ? 1 : 0]);
+  write(STATS_KEY, stats); write(SCHED_KEY, sched); write(HISTORY_KEY, { log: history });
 }
 function pickNext() {
   const cards = activeCards();
   if (!cards.length) return null;
-  const avoid = new Set(recent.slice(-Math.min(2, cards.length - 1)));
-  const pool = cards.filter((c) => !avoid.has(c.id));
-  let r = Math.random() * pool.reduce((sum, c) => sum + statOf(c.id).w, 0);
-  for (const c of pool) { r -= statOf(c.id).w; if (r <= 0) return c; }
-  return pool[pool.length - 1];
+  return sch.pick(cards, sched, Date.now(), recent.slice(-Math.min(2, cards.length - 1)));
 }
 
 /* ───────────── Sound ───────────── */
@@ -555,14 +562,15 @@ window.addEventListener('resize', () => setTimeout(() => {
 
 /* ───────────── Ranking panel ───────────── */
 function openRank() {
-  const rows = activeCards().map((c) => ({ c, st: stats[c.id] || { ok: 0, ko: 0, w: 2 } }))
-    .sort((a, b) => b.st.w - a.st.w || b.st.ko - a.st.ko);
-  $('rank-list').innerHTML = rows.map(({ c, st }) => {
+  const now = Date.now();
+  const rows = activeCards().map((c) => ({ c, st: stats[c.id] || { ok: 0, ko: 0 }, w: sch.weight(sched[c.id], now), r: sch.retention(sched[c.id], now) }))
+    .sort((a, b) => b.w - a.w || b.st.ko - a.st.ko);
+  $('rank-list').innerHTML = rows.map(({ c, st, r }) => {
     const n = st.ok + st.ko;
     return `<div class="row"><div class="hz">${esc(c.chars.join(''))}</div>
       <div><div class="py">${esc(c.pinyin)}</div><div class="tr">${esc(view(c).translation)}</div>
       <div class="bar"><i style="width:${n ? Math.round((st.ko / n) * 100) : 0}%"></i></div></div>
-      <div class="st">${n ? `<span class="g">✓ ${st.ok}</span> &nbsp;<span class="r">✗ ${st.ko}</span>` : t('unseen')}</div></div>`;
+      <div class="st">${n ? `<span class="g">✓ ${st.ok}</span> &nbsp;<span class="r">✗ ${st.ko}</span><br><small>≈ ${Math.round(r * 100)} %</small>` : t('unseen')}</div></div>`;
   }).join('');
   $('rank').hidden = false;
 }
@@ -571,7 +579,8 @@ $('rank-close').addEventListener('click', () => { $('rank').hidden = true; });
 $('rank').addEventListener('click', (e) => { if (e.target === $('rank')) $('rank').hidden = true; });
 $('reset').addEventListener('click', () => {
   if (!confirm(t('resetAsk'))) return;
-  stats = {}; write(STATS_KEY, stats); session = { ok: 0, ko: 0 };
+  stats = {}; sched = {}; history = [];
+  write(STATS_KEY, stats); write(SCHED_KEY, sched); write(HISTORY_KEY, { log: history }); session = { ok: 0, ko: 0 };
   $('c-ok').textContent = $('c-ko').textContent = 0;
   openRank();
 });
@@ -632,6 +641,34 @@ $('audio-front').addEventListener('change', (e) => { settings.soundFront = e.tar
 $('audio-rate').addEventListener('change', (e) => { settings.rate = Number(e.target.value); write(SETTINGS_KEY, settings); });
 $('audio-voice').addEventListener('change', (e) => { settings.voice = e.target.value; write(SETTINGS_KEY, settings); });
 
+/* ───────────── Backup: export / import everything stored on this device ───────────── */
+const BACKUP_KEYS = [SETTINGS_KEY, STATS_KEY, SCHED_KEY, HISTORY_KEY, LISTS_KEY, RECENT_KEY];
+$('data-export').addEventListener('click', () => {
+  const data = {};
+  for (const key of BACKUP_KEYS) { try { const v = JSON.parse(localStorage.getItem(key)); if (v) data[key] = v; } catch { /* skip */ } }
+  const file = JSON.stringify({ app: 'hanzicards', format: 1, exported: new Date().toISOString(), data });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([file], { type: 'application/json' }));
+  a.download = `hanzicards-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+$('data-import').addEventListener('click', () => $('data-file').click());
+$('data-file').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  let backup;
+  try { backup = JSON.parse(await file.text()); } catch { backup = null; }
+  if (!backup || backup.app !== 'hanzicards' || typeof backup.data !== 'object' || !backup.data) return alert(t('importBad'));
+  if (!confirm(t('importAsk'))) return;
+  for (const key of BACKUP_KEYS) {
+    if (backup.data[key] && typeof backup.data[key] === 'object') write(key, backup.data[key]);
+    else try { localStorage.removeItem(key); } catch { /* skip */ }
+  }
+  location.reload();
+});
+
 /* ───────────── Start ───────────── */
 async function init() {
   try {
@@ -654,11 +691,18 @@ async function init() {
   settings.voice = typeof saved.voice === 'string' ? saved.voice : '';
   audio.watchVoices(() => { if (!$('settings').hidden) renderAudioSettings(); });
   stats = read(STATS_KEY);
+  sched = read(SCHED_KEY);
+  history = Array.isArray(read(HISTORY_KEY).log) ? read(HISTORY_KEY).log : [];
   searchIndex = buildIndex(deck.cards);
   cardsById = new Map(deck.cards.map((c) => [c.id, c]));
   recentIds = (read(RECENT_KEY).ids || []).filter((id) => cardsById.has(id)).slice(0, 5);
   const ids = new Set(deck.cards.map((c) => c.id));
   for (const id of Object.keys(stats)) if (!ids.has(id)) delete stats[id];   // cards removed from the deck
+  for (const id of Object.keys(sched)) if (!ids.has(id)) delete sched[id];
+  if (!Object.keys(sched).length) {   // progress from before the scheduler: start the cards already seen at a modest stability
+    for (const [id, st] of Object.entries(stats)) if (st.ok + st.ko > 0) sched[id] = { S: st.ok >= st.ko ? 1 : 0.5, last: Date.now() - 86400000 };
+    write(SCHED_KEY, sched);
+  }
   applyUiTexts();
   showCard(pickNext(), false);
 }

@@ -122,6 +122,12 @@ window.addEventListener('unhandledrejection', function (e) { fatal(String(e.reas
       </div>
       <p id="audio-status" class="note"></p>
     </div>
+    <div id="data-box">
+      <div class="lbl" data-i18n="data"></div>
+      <p class="note" data-i18n="dataHelp"></p>
+      <div class="data-btns"><button id="data-export" type="button" class="chip" data-i18n="exportBtn"></button><button id="data-import" type="button" class="chip" data-i18n="importBtn"></button></div>
+      <input id="data-file" type="file" accept="application/json,.json" hidden>
+    </div>
     <p id="active-count" class="note"></p>
     <p id="version" class="note"></p>
   </div>
