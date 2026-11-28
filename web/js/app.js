@@ -213,10 +213,14 @@ function showCard(card, animate = true) {
   current = card;
   if (!card) { setFlipped(false); $('hint').textContent = t('noCards'); return; }
   recent = [...recent, card.id].slice(-6);
+  // Come back to the front instantly: with the flip animation running, the new card's answer would show for a moment
+  cardEl.classList.add('reset');
   cardEl.classList.remove('leaving', 'snap', 'flipped', 'entering');
   cardEl.style.transform = '';
   setFlipped(false);
   layout();
+  void cardEl.offsetWidth;
+  cardEl.classList.remove('reset');
   if (animate) { void cardEl.offsetWidth; cardEl.classList.add('entering'); }
 }
 
