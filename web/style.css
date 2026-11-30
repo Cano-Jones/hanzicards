@@ -142,3 +142,4 @@ header button.icon{padding:8px 11px;display:flex;align-items:center}
 #rank-sort{font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:1.5px solid #cdb48d;background:#fffdf8;color:var(--ink)}
 #rank-filters{display:flex;flex-wrap:wrap;gap:8px}
 #rank-filters .chip{padding:5px 11px;font-size:14px}
+#q::placeholder{font-size:15px}
