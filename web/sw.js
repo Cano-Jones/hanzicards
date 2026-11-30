@@ -1,8 +1,33 @@
 // Service worker: network first (so updates arrive as soon as the app is opened online),
 // falling back to the cache when offline.
-const CACHE = 'hanzicards-v4';
-const FILES = ['./', 'index.html', 'style.css', 'js/app.js', 'js/card-svg.js', 'js/audio.js', 'js/search.js', 'js/scheduler.js', 'deck.json',
-               'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
+const CACHE = 'hanzicards-v5';
+const FILES = ['./', 'index.html', 'style.css', 'deck.json', 'manifest.webmanifest',
+               'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
+               'js/app.js',
+               'js/audio.js',
+               'js/backup.js',
+               'js/card-svg.js',
+               'js/cards.js',
+               'js/dom.js',
+               'js/events.js',
+               'js/files.js',
+               'js/i18n.js',
+               'js/i18n/de.js',
+               'js/i18n/en.js',
+               'js/i18n/es.js',
+               'js/i18n/fr.js',
+               'js/i18n/it.js',
+               'js/i18n/pt.js',
+               'js/lists.js',
+               'js/panels.js',
+               'js/rank.js',
+               'js/scheduler.js',
+               'js/search-ui.js',
+               'js/search.js',
+               'js/settings.js',
+               'js/sound.js',
+               'js/state.js',
+               'js/study.js'];
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
