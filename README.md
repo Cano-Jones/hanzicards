@@ -197,3 +197,5 @@ Every answer is also stored with its time in `hanzicards-history-v1`, so the mod
 **Lists only:** Settings → Data also has *Export lists* / *Import lists*. The file (`hanzicards-lists-….json`) holds each list's name and card ids. Importing merges: a list with the same name (any case) gets the new cards added, other lists are created, and cards that are not in your deck are skipped (the message says how many). A full backup file is accepted too; only its lists are used.
 
 *Export lists* opens a window to choose which lists go into the file (all are checked by default; with a single list it is exported directly). Each row of the Lists sheet (bookmark) also has a ⤓ button that exports just that list, to a file named after it.
+
+**Card info** (Settings): a summary line, a sort selector (coming up next, most missed, least remembered now, last seen), quick filters (missed, not seen, low < 50 %; they add up), and one row per card with the estimated chance of remembering it (green ≥ 80 %, amber, red < 50 %), the ✓/✗ totals and when it was last seen. Tapping a row opens the card (without adding it to the search history).

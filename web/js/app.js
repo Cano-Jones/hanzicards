@@ -9,7 +9,7 @@ const UI = {
         noCards: 'No cards with these settings.',
         language: 'Language of translation and example', labels: 'Labels', all: 'all',
         labelsHelp: 'Pick one or more to study only those cards. With none, all cards are used.',
-        active: (n, total) => `${n} of ${total} cards active`, rankNote: 'Cards you fail more and have not seen for longer come up more often. ≈ is the estimated chance you still remember each one.',
+        active: (n, total) => `${n} of ${total} cards active`, rankNote: 'Cards you fail more and have not seen for longer come up more often. The % is the estimated chance you still remember each one.',
         unseen: 'not seen', reset: 'Reset progress', resetAsk: 'Delete all progress (rights and wrongs)?',
         audio: 'Audio', audioOn: 'Sound buttons', audioAuto: 'Read the word when the card flips',
         audioFront: 'Also show the button on the front', audioSpeed: 'Speed', speedNormal: 'Normal', speedSlow: 'Slow',
@@ -25,12 +25,14 @@ const UI = {
         data: 'Data', dataHelp: 'A file with your progress, history, lists and settings: a backup, or a way to move to another device.', exportBtn: 'Export', importBtn: 'Import', importAsk: 'Replace the progress, lists and settings on this device with the ones in the file?', importBad: 'That file is not a Hanzi cards backup.',
         exportLists: 'Export lists', importLists: 'Import lists', noLists: 'You have no lists to export.', listsImported: (a, b, c, d) => `Lists: ${a} new, ${b} merged. ${c} cards added${d ? `; ${d} not in your deck` : ''}.`,
         cancel: 'Cancel',
+        sort_soon: 'Coming up next', sort_missed: 'Most missed', sort_low: 'Least remembered now', sort_recent: 'Last seen',
+        flt_failed: 'Missed', flt_unseen: 'Not seen', flt_low: 'Low (< 50 %)', rankTap: 'Tap a row to open the card.', rankSum: (n, a, b) => `${n} cards · ${a} seen · ${b} low`,
         loadError: 'Could not load the deck (deck.json).' },
   es: { ranking: 'Info de tarjetas', settings: 'Ajustes', right: '✓ Acerté', wrong: '✗ Fallé',
         noCards: 'No hay cartas con estos ajustes.',
         language: 'Idioma de la traducción y el ejemplo', labels: 'Etiquetas', all: 'todas',
         labelsHelp: 'Elige una o varias para estudiar solo esas cartas. Sin ninguna, salen todas.',
-        active: (n, total) => `${n} de ${total} cartas activas`, rankNote: 'Las tarjetas que más fallas y que hace más que no ves salen con más frecuencia. ≈ es la probabilidad estimada de que aún la recuerdes.',
+        active: (n, total) => `${n} de ${total} cartas activas`, rankNote: 'Las tarjetas que más fallas y que hace más que no ves salen con más frecuencia. El % es la probabilidad estimada de que aún la recuerdes.',
         unseen: 'sin ver', reset: 'Reiniciar progreso', resetAsk: '¿Borrar todo el progreso (aciertos y fallos)?',
         audio: 'Audio', audioOn: 'Botones de sonido', audioAuto: 'Leer la palabra al girar la carta',
         audioFront: 'Mostrar también el botón en el anverso', audioSpeed: 'Velocidad', speedNormal: 'Normal', speedSlow: 'Lenta',
@@ -46,12 +48,14 @@ const UI = {
         data: 'Datos', dataHelp: 'Un archivo con tu progreso, historial, listas y ajustes: una copia de seguridad o una forma de pasarlo a otro dispositivo.', exportBtn: 'Exportar', importBtn: 'Importar', importAsk: '¿Reemplazar el progreso, las listas y los ajustes de este dispositivo por los del archivo?', importBad: 'Ese archivo no es una copia de Hanzi cards.',
         exportLists: 'Exportar listas', importLists: 'Importar listas', noLists: 'No tienes listas que exportar.', listsImported: (a, b, c, d) => `Listas: ${a} nuevas, ${b} fusionadas. ${c} tarjetas añadidas${d ? `; ${d} no están en tu mazo` : ''}.`,
         cancel: 'Cancelar',
+        sort_soon: 'Próximas a salir', sort_missed: 'Más falladas', sort_low: 'Menos recordadas ahora', sort_recent: 'Últimas vistas',
+        flt_failed: 'Falladas', flt_unseen: 'Sin ver', flt_low: 'Bajas (< 50 %)', rankTap: 'Toca una fila para abrir la tarjeta.', rankSum: (n, a, b) => `${n} tarjetas · ${a} vistas · ${b} con recuerdo bajo`,
         loadError: 'No se pudo cargar el mazo (deck.json).' },
   fr: { ranking: 'Infos des cartes', settings: 'Réglages', right: '✓ Juste', wrong: '✗ Faux',
         noCards: 'Aucune carte avec ces réglages.',
         language: 'Langue de la traduction et de l’exemple', labels: 'Étiquettes', all: 'toutes',
         labelsHelp: 'Choisissez-en une ou plusieurs pour étudier seulement ces cartes. Sans choix, toutes sont utilisées.',
-        active: (n, total) => `${n} cartes actives sur ${total}`, rankNote: "Les cartes que vous ratez le plus et que vous n'avez pas vues depuis longtemps reviennent plus souvent. ≈ est la probabilité estimée de s'en souvenir encore.",
+        active: (n, total) => `${n} cartes actives sur ${total}`, rankNote: "Les cartes que vous ratez le plus et que vous n'avez pas vues depuis longtemps reviennent plus souvent. Le % est la probabilité estimée de s'en souvenir encore.",
         unseen: 'pas vue', reset: 'Réinitialiser', resetAsk: 'Effacer toute la progression ?',
         audio: 'Audio', audioOn: 'Boutons de son', audioAuto: 'Lire le mot quand la carte se retourne',
         audioFront: 'Afficher aussi le bouton au recto', audioSpeed: 'Vitesse', speedNormal: 'Normale', speedSlow: 'Lente',
@@ -67,12 +71,14 @@ const UI = {
         data: 'Données', dataHelp: 'Un fichier avec votre progression, historique, listes et réglages : une sauvegarde, ou un moyen de passer à un autre appareil.', exportBtn: 'Exporter', importBtn: 'Importer', importAsk: 'Remplacer la progression, les listes et les réglages de cet appareil par ceux du fichier ?', importBad: "Ce fichier n'est pas une sauvegarde de Hanzi cards.",
         exportLists: 'Exporter les listes', importLists: 'Importer des listes', noLists: "Vous n'avez aucune liste à exporter.", listsImported: (a, b, c, d) => `Listes : ${a} nouvelles, ${b} fusionnées. ${c} cartes ajoutées${d ? ` ; ${d} absentes de votre paquet` : ''}.`,
         cancel: 'Annuler',
+        sort_soon: 'Prochaines à sortir', sort_missed: 'Les plus ratées', sort_low: 'Les moins retenues', sort_recent: 'Dernières vues',
+        flt_failed: 'Ratées', flt_unseen: 'Non vues', flt_low: 'Faibles (< 50 %)', rankTap: 'Touchez une ligne pour ouvrir la carte.', rankSum: (n, a, b) => `${n} cartes · ${a} vues · ${b} faibles`,
         loadError: 'Impossible de charger le paquet (deck.json).' },
   pt: { ranking: 'Info dos cartões', settings: 'Definições', right: '✓ Acertei', wrong: '✗ Errei',
         noCards: 'Não há cartões com estas definições.',
         language: 'Idioma da tradução e do exemplo', labels: 'Etiquetas', all: 'todas',
         labelsHelp: 'Escolha uma ou várias para estudar só esses cartões. Sem nenhuma, saem todos.',
-        active: (n, total) => `${n} de ${total} cartões ativos`, rankNote: 'Os cartões que mais erra e que não vê há mais tempo aparecem com mais frequência. ≈ é a probabilidade estimada de ainda se lembrar.',
+        active: (n, total) => `${n} de ${total} cartões ativos`, rankNote: 'Os cartões que mais erra e que não vê há mais tempo aparecem com mais frequência. O % é a probabilidade estimada de ainda se lembrar.',
         unseen: 'por ver', reset: 'Repor progresso', resetAsk: 'Apagar todo o progresso (acertos e erros)?',
         audio: 'Áudio', audioOn: 'Botões de som', audioAuto: 'Ler a palavra ao virar o cartão',
         audioFront: 'Mostrar também o botão na frente', audioSpeed: 'Velocidade', speedNormal: 'Normal', speedSlow: 'Lenta',
@@ -88,12 +94,14 @@ const UI = {
         data: 'Dados', dataHelp: 'Um ficheiro com o seu progresso, histórico, listas e definições: uma cópia de segurança ou uma forma de passar para outro dispositivo.', exportBtn: 'Exportar', importBtn: 'Importar', importAsk: 'Substituir o progresso, as listas e as definições deste dispositivo pelos do ficheiro?', importBad: 'Esse ficheiro não é uma cópia do Hanzi cards.',
         exportLists: 'Exportar listas', importLists: 'Importar listas', noLists: 'Não tem listas para exportar.', listsImported: (a, b, c, d) => `Listas: ${a} novas, ${b} fundidas. ${c} cartões adicionados${d ? `; ${d} não estão no seu baralho` : ''}.`,
         cancel: 'Cancelar',
+        sort_soon: 'Próximos a sair', sort_missed: 'Mais erradas', sort_low: 'Menos lembradas agora', sort_recent: 'Últimas vistas',
+        flt_failed: 'Erradas', flt_unseen: 'Por ver', flt_low: 'Baixas (< 50 %)', rankTap: 'Toque numa linha para abrir o cartão.', rankSum: (n, a, b) => `${n} cartões · ${a} vistos · ${b} com memória baixa`,
         loadError: 'Não foi possível carregar o baralho (deck.json).' },
   de: { ranking: 'Karteninfo', settings: 'Einstellungen', right: '✓ Richtig', wrong: '✗ Falsch',
         noCards: 'Keine Karten mit diesen Einstellungen.',
         language: 'Sprache der Übersetzung und des Beispiels', labels: 'Labels', all: 'alle',
         labelsHelp: 'Wähle eines oder mehrere, um nur diese Karten zu lernen. Ohne Auswahl kommen alle Karten.',
-        active: (n, total) => `${n} von ${total} Karten aktiv`, rankNote: 'Karten, die du öfter falsch hast und länger nicht gesehen hast, kommen häufiger. ≈ ist die geschätzte Wahrscheinlichkeit, dass du sie noch weißt.',
+        active: (n, total) => `${n} von ${total} Karten aktiv`, rankNote: 'Karten, die du öfter falsch hast und länger nicht gesehen hast, kommen häufiger. Das % ist die geschätzte Wahrscheinlichkeit, dass du sie noch weißt.',
         unseen: 'nicht gesehen', reset: 'Fortschritt zurücksetzen', resetAsk: 'Gesamten Fortschritt (Richtige und Falsche) löschen?',
         audio: 'Audio', audioOn: 'Ton-Schaltflächen', audioAuto: 'Wort beim Umdrehen der Karte vorlesen',
         audioFront: 'Schaltfläche auch auf der Vorderseite zeigen', audioSpeed: 'Geschwindigkeit', speedNormal: 'Normal', speedSlow: 'Langsam',
@@ -109,12 +117,14 @@ const UI = {
         data: 'Daten', dataHelp: 'Eine Datei mit Fortschritt, Verlauf, Listen und Einstellungen: ein Backup oder der Weg auf ein anderes Gerät.', exportBtn: 'Exportieren', importBtn: 'Importieren', importAsk: 'Fortschritt, Listen und Einstellungen auf diesem Gerät durch die der Datei ersetzen?', importBad: 'Diese Datei ist kein Hanzi-cards-Backup.',
         exportLists: 'Listen exportieren', importLists: 'Listen importieren', noLists: 'Du hast keine Listen zum Exportieren.', listsImported: (a, b, c, d) => `Listen: ${a} neu, ${b} zusammengeführt. ${c} Karten hinzugefügt${d ? `; ${d} nicht in deinem Deck` : ''}.`,
         cancel: 'Abbrechen',
+        sort_soon: 'Als Nächstes', sort_missed: 'Am häufigsten falsch', sort_low: 'Am wenigsten erinnert', sort_recent: 'Zuletzt gesehen',
+        flt_failed: 'Falsch', flt_unseen: 'Ungesehen', flt_low: 'Niedrig (< 50 %)', rankTap: 'Tippe auf eine Zeile, um die Karte zu öffnen.', rankSum: (n, a, b) => `${n} Karten · ${a} gesehen · ${b} niedrig`,
         loadError: 'Das Kartenset (deck.json) konnte nicht geladen werden.' },
   it: { ranking: 'Info carte', settings: 'Impostazioni', right: '✓ Giusto', wrong: '✗ Sbagliato',
         noCards: 'Nessuna carta con queste impostazioni.',
         language: 'Lingua della traduzione e dell’esempio', labels: 'Etichette', all: 'tutte',
         labelsHelp: 'Scegline una o più per studiare solo quelle carte. Senza scelta, escono tutte.',
-        active: (n, total) => `${n} carte attive su ${total}`, rankNote: 'Le carte che sbagli di più e che non vedi da più tempo escono più spesso. ≈ è la probabilità stimata di ricordarle ancora.',
+        active: (n, total) => `${n} carte attive su ${total}`, rankNote: 'Le carte che sbagli di più e che non vedi da più tempo escono più spesso. Il % è la probabilità stimata di ricordarle ancora.',
         unseen: 'non vista', reset: 'Azzera i progressi', resetAsk: 'Eliminare tutti i progressi (giuste e sbagliate)?',
         audio: 'Audio', audioOn: 'Pulsanti audio', audioAuto: 'Leggi la parola quando la carta si gira',
         audioFront: 'Mostra il pulsante anche sul fronte', audioSpeed: 'Velocità', speedNormal: 'Normale', speedSlow: 'Lenta',
@@ -130,6 +140,8 @@ const UI = {
         data: 'Dati', dataHelp: 'Un file con progressi, cronologia, liste e impostazioni: un backup o un modo per passare a un altro dispositivo.', exportBtn: 'Esporta', importBtn: 'Importa', importAsk: 'Sostituire progressi, liste e impostazioni di questo dispositivo con quelli del file?', importBad: 'Quel file non è un backup di Hanzi cards.',
         exportLists: 'Esporta liste', importLists: 'Importa liste', noLists: 'Non hai liste da esportare.', listsImported: (a, b, c, d) => `Liste: ${a} nuove, ${b} unite. ${c} carte aggiunte${d ? `; ${d} non sono nel tuo mazzo` : ''}.`,
         cancel: 'Annulla',
+        sort_soon: 'Prossime a uscire', sort_missed: 'Più sbagliate', sort_low: 'Meno ricordate ora', sort_recent: 'Ultime viste',
+        flt_failed: 'Sbagliate', flt_unseen: 'Non viste', flt_low: 'Basse (< 50 %)', rankTap: 'Tocca una riga per aprire la carta.', rankSum: (n, a, b) => `${n} carte · ${a} viste · ${b} basse`,
         loadError: 'Impossibile caricare il mazzo (deck.json).' },
 };
 
@@ -512,9 +524,11 @@ function openSearch() {
 }
 function closeSearch() { stopSound(); $('search').hidden = true; $('q').blur(); }
 
-function openViewer(c) {
-  recentIds = [c.id, ...recentIds.filter((id) => id !== c.id)].slice(0, 5);
-  write(RECENT_KEY, { ids: recentIds });
+function openViewer(c, remember = true) {
+  if (remember) {
+    recentIds = [c.id, ...recentIds.filter((id) => id !== c.id)].slice(0, 5);
+    write(RECENT_KEY, { ids: recentIds });
+  }
   $('viewer').hidden = false;
   layoutViewer(c);
 }
@@ -572,19 +586,60 @@ window.addEventListener('resize', () => setTimeout(() => {
 }, 100));
 
 /* ───────────── Ranking panel ───────────── */
-function openRank() {
+// ── Card info: summary, sort, quick filters and one row per card (tap to open it) ──
+let rankSort = 'soon', rankFilters = [];
+const LOW = 0.5;
+function ago(ms) {
+  const rtf = new Intl.RelativeTimeFormat(uiLang(), { numeric: 'auto' }), min = Math.max(0, Math.round(ms / 60000));
+  if (min < 60) return rtf.format(-min, 'minute');
+  if (min < 1440) return rtf.format(-Math.round(min / 60), 'hour');
+  return rtf.format(-Math.round(min / 1440), 'day');
+}
+function renderRank() {
   const now = Date.now();
-  const rows = activeCards().map((c) => ({ c, st: stats[c.id] || { ok: 0, ko: 0 }, w: sch.weight(sched[c.id], now), r: sch.retention(sched[c.id], now) }))
-    .sort((a, b) => b.w - a.w || b.st.ko - a.st.ko);
-  $('rank-list').innerHTML = rows.map(({ c, st, r }) => {
-    const n = st.ok + st.ko;
-    return `<div class="row"><div class="hz">${esc(c.chars.join(''))}</div>
+  const all = activeCards().map((c) => {
+    const st = stats[c.id] || { ok: 0, ko: 0 }, state = sched[c.id], n = st.ok + st.ko;
+    return { c, st, n, last: state ? state.last : null, w: sch.weight(state, now), r: sch.retention(state, now) };
+  });
+  const seen = all.filter((x) => x.n), low = seen.filter((x) => x.r < LOW);
+  $('rank-sum').textContent = t('rankSum', all.length, seen.length, low.length);
+  $('rank-note').textContent = `${t('rankNote')} ${t('rankTap')}`;
+  $('rank-sort').innerHTML = ['soon', 'missed', 'low', 'recent'].map((k) =>
+    `<option value="${k}"${k === rankSort ? ' selected' : ''}>${esc(t('sort_' + k))}</option>`).join('');
+  $('rank-filters').innerHTML = ['failed', 'unseen', 'low'].map((k) =>
+    `<button type="button" class="chip${rankFilters.includes(k) ? ' on' : ''}" data-rf="${k}">${esc(t('flt_' + k))}</button>`).join('');
+  const keep = { failed: (x) => x.st.ko > 0, unseen: (x) => !x.n, low: (x) => x.n && x.r < LOW };   // chips add up (any of them)
+  let rows = rankFilters.length ? all.filter((x) => rankFilters.some((k) => keep[k](x))) : all;
+  const order = {
+    soon: (a, b) => b.w - a.w || b.st.ko - a.st.ko,
+    missed: (a, b) => b.st.ko - a.st.ko || (b.st.ko / (b.n || 1)) - (a.st.ko / (a.n || 1)) || b.n - a.n,
+    low: (a, b) => (a.n ? a.r : 2) - (b.n ? b.r : 2) || b.st.ko - a.st.ko,
+    recent: (a, b) => (b.last || 0) - (a.last || 0),
+  }[rankSort];
+  rows = [...rows].sort(order);
+  $('rank-list').innerHTML = rows.map(({ c, st, n, last, r }) => {
+    const pct = Math.round(r * 100), cls = r >= 0.8 ? 'hi' : r >= LOW ? 'mid' : 'lo';
+    return `<div class="row" data-id="${esc(c.id)}"><div class="hz">${esc(c.chars.join(''))}</div>
       <div><div class="py">${esc(c.pinyin)}</div><div class="tr">${esc(view(c).translation)}</div>
-      <div class="bar"><i style="width:${n ? Math.round((st.ko / n) * 100) : 0}%"></i></div></div>
-      <div class="st">${n ? `<span class="g">✓ ${st.ok}</span> &nbsp;<span class="r">✗ ${st.ko}</span><br><small>≈ ${Math.round(r * 100)} %</small>` : t('unseen')}</div></div>`;
+      ${n ? `<div class="meta"><span class="g">✓ ${st.ok}</span> <span class="r">✗ ${st.ko}</span> · ${esc(ago(now - last))}</div>` : ''}</div>
+      ${n ? `<div class="pct ${cls}">${pct} %</div>` : `<div class="pct none">${esc(t('unseen'))}</div>`}</div>`;
   }).join('');
+}
+function openRank() {
+  renderRank();
   $('rank').hidden = false;
 }
+$('rank-sort').addEventListener('change', (e) => { rankSort = e.target.value; renderRank(); });
+$('rank-filters').addEventListener('click', (e) => {
+  const k = e.target.closest('[data-rf]')?.dataset.rf;
+  if (!k) return;
+  rankFilters = rankFilters.includes(k) ? rankFilters.filter((x) => x !== k) : [...rankFilters, k];
+  renderRank();
+});
+$('rank-list').addEventListener('click', (e) => {
+  const row = e.target.closest('.row');
+  if (row) openViewer(cardsById.get(row.dataset.id), false);   // not a search: it does not enter the search history
+});
 $('btn-rank').addEventListener('click', () => { $('settings').hidden = true; openRank(); });
 $('rank-close').addEventListener('click', () => { $('rank').hidden = true; });
 $('rank').addEventListener('click', (e) => { if (e.target === $('rank')) $('rank').hidden = true; });

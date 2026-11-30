@@ -95,7 +95,9 @@ window.addEventListener('unhandledrejection', function (e) { fatal(String(e.reas
 <section id="rank" hidden>
   <div class="panel">
     <div class="panel-head"><h2 data-i18n="ranking">Ranking</h2><button id="rank-close" type="button" aria-label="Close">✕</button></div>
-    <p class="note" data-i18n="rankNote"></p>
+    <p class="note" id="rank-note"></p>
+    <p id="rank-sum" class="sum"></p>
+    <div id="rank-tools"><select id="rank-sort"></select><div id="rank-filters"></div></div>
     <div id="rank-list"></div>
     <button id="reset" type="button" class="reset" data-i18n="reset">Reset progress</button>
   </div>

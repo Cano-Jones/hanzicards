@@ -48,10 +48,11 @@ footer button:disabled{opacity:.35}
 .row .hz{font-size:28px;font-family:'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif;text-align:center}
 .row .py{font-size:15px}
 .row .tr{font-size:13px;color:#6a5f4c}
-.row .st{font-size:14px;text-align:right;white-space:nowrap}
-.row .st .g{color:var(--good)} .row .st .r{color:var(--bad)}
-.bar{height:5px;border-radius:3px;background:#e1d4bb;margin-top:4px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--bad)}
+.row{cursor:pointer}
+.row .meta{font-size:12px;color:#6a5f4c;margin-top:2px}
+.row .meta .g{color:var(--good)} .row .meta .r{color:var(--bad)}
+.pct{font-size:14px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;text-align:center;min-width:58px}
+.pct.hi{background:rgba(74,124,89,.18);color:#2f6341} .pct.mid{background:rgba(184,134,43,.2);color:#7a5410} .pct.lo{background:rgba(179,57,47,.16);color:#9a2f27} .pct.none{background:#e9dfc9;color:#6a5f4c;font-weight:500;font-size:12px}
 .reset{margin-top:12px;font:inherit;padding:11px;border-radius:12px;border:1.5px solid var(--bad);background:transparent;color:var(--bad)}
 
 /* Landscape phones: little height, so the buttons move to the sides to leave room for the card */
@@ -131,8 +132,13 @@ header button.icon{padding:8px 11px;display:flex;align-items:center}
 .rmark.on svg{fill:currentColor}
 
 .data-btns{display:flex;gap:10px;margin:4px 0 12px}
-.row .st small{color:#6a5f4c}
 
 #pick-ok:disabled{opacity:.4}
 
 .menu-row{display:block;width:100%;text-align:left;font:inherit;font-size:17px;padding:12px 14px;margin:10px 0 4px;border-radius:12px;border:1.5px solid #cdb48d;background:#fffdf8;color:var(--ink)}
+
+.sum{margin:0 0 8px;font-size:14px;font-weight:600}
+#rank-tools{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+#rank-sort{font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:1.5px solid #cdb48d;background:#fffdf8;color:var(--ink)}
+#rank-filters{display:flex;flex-wrap:wrap;gap:8px}
+#rank-filters .chip{padding:5px 11px;font-size:14px}
