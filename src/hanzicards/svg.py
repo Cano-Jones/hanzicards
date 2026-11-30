@@ -3,7 +3,20 @@ import math
 import re
 from xml.sax.saxutils import escape
 
-from .config import (BG, BOX_FILL, BOX_LINE, CARD_MM, H, INK, LABEL, PAPER, RADIUS, RED, W, WRITE_LINE)
+from .config import (
+    BG,
+    BOX_FILL,
+    BOX_LINE,
+    CARD_MM,
+    INK,
+    LABEL,
+    PAPER,
+    RADIUS,
+    RED,
+    WRITE_LINE,
+    H,
+    W,
+)
 
 
 def num(v: float) -> str:

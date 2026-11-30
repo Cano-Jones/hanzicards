@@ -1,6 +1,22 @@
 """Back side of a card: characters, pinyin/IPA, translation, example and stroke order."""
-from .config import (field_texts, BOX_LINE, FIELD_FONT, H, INK, IPA_FONT, LABEL, MAX_STEPS, PAD,
-                     PAPER, RED, ROW_GAP, SQUARE, STEP_GAP, W, WRITE_LINE)
+from .config import (
+    BOX_LINE,
+    FIELD_FONT,
+    INK,
+    IPA_FONT,
+    LABEL,
+    MAX_STEPS,
+    PAD,
+    PAPER,
+    RED,
+    ROW_GAP,
+    SQUARE,
+    STEP_GAP,
+    WRITE_LINE,
+    H,
+    W,
+    field_texts,
+)
 from .model import Card
 from .strokes import group_steps
 from .svg import box, char_square, field, fit_size, frame, glyph, line, text

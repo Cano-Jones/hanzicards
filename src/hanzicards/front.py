@@ -1,5 +1,5 @@
 """Front side of a card: only the character(s), over a mountain landscape."""
-from .config import BG, CLOUD, FRONT_CY, FRONT_GAP, FRONT_SIZE, H, MOUNTAINS, RADIUS, W
+from .config import BG, CLOUD, FRONT_CY, FRONT_GAP, FRONT_SIZE, MOUNTAINS, RADIUS, H, W
 from .model import Card
 from .svg import frame, glyph
 

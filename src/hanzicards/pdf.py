@@ -5,7 +5,7 @@ from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
 
-from .config import A4_MM, CARD_MM, H, SHEET_COLS, SHEET_GAP_MM, SHEET_ROWS, W
+from .config import A4_MM, CARD_MM, SHEET_COLS, SHEET_GAP_MM, SHEET_ROWS, W
 from .svg import root
 
 Pair = tuple[str, str]          # (front body, back body) of one card

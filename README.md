@@ -114,7 +114,7 @@ src/hanzicards/
   check.py      --vocab and --check
   config.py     colors, sizes, fixed texts (also exported to the web app)
 data/cards.json the deck (lessons 1, 6, 7, 8 and section 3; es, en, fr, pt, de, it)
-web/            the web app (index.html, js/app.js, js/card-svg.js, sw.js, manifest, icons, deck.json)
+web/            the web app (index.html, style.css, sw.js, manifest, icons, deck.json, js/ — see "Web app code")
 scripts/        make_icons.py, ipa.py
 .claude/        card-designer agent and /card command
 tests/          pytest (offline: stroke data is faked)
@@ -151,7 +151,7 @@ uv run --with dragonmapper python scripts/ipa.py "nǐ hǎo"   # IPA with third-t
 
 Languages are never hard-coded: they are the keys under `lang` in the JSON. Fixed card texts exist for es, en, fr,
 pt, de and it; any other language adds a top-level `"texts"` object to the file (missing keys fall back to English).
-The app's own texts (buttons, settings) are in es, en, fr, pt, de and it (`UI` in `web/js/app.js`; any other language falls back to the browser language, then English). The app lists the languages found in the deck and only shows the cards that have the selected language.
+The app's own texts (buttons, settings) are in es, en, fr, pt, de and it (one file per language in `web/js/i18n/`, all with the same keys — a test checks it; any other language falls back to the browser language, then English). The app lists the languages found in the deck and only shows the cards that have the selected language.
 Cards may have different sets of languages; `--check` only warns about the missing ones.
 
 ## Sound buttons (web app)
@@ -201,3 +201,25 @@ Every answer is also stored with its time in `hanzicards-history-v1`, so the mod
 **Card info** (Settings): a summary line, a sort selector (coming up next, most missed, least remembered now, last seen), quick filters (missed, not seen, low < 50 %; they add up), and one row per card with the estimated chance of remembering it (green ≥ 80 %, amber, red < 50 %), the ✓/✗ totals and when it was last seen. Tapping a row opens the card (without adding it to the search history).
 
 The search box says so in its placeholder (`#label`), Settings → Labels mentions it, and typing `#` shows a short hint about labels, lists and `#all`.
+
+
+## Web app code
+
+ES modules without a bundler; every module has one job and they share a single `state` object (`state.js`).
+Modules never import each other in circles: when one must react to another (e.g. a list was deleted) it uses `events.js`.
+
+| File | Role |
+|---|---|
+| `app.js` | entry point: loads the deck and the saved data, starts the study screen |
+| `state.js` | the shared `state`, the `localStorage` keys, load / save / reset |
+| `i18n.js`, `i18n/<lang>.js` | interface texts (`t(key)`) |
+| `panels.js` | every overlay: close button `X-close`, backdrop click and Escape handled in one place |
+| `cards.js`, `sound.js`, `files.js`, `dom.js`, `events.js` | small helpers |
+| `study.js` | the study card: flip, drag, answers, scheduler call |
+| `lists.js` | personal lists sheet, bookmarks, long press |
+| `search-ui.js` | search screen, `#labels`, `#all`, recent searches, card viewer |
+| `rank.js` | Card info panel |
+| `settings.js`, `backup.js` | Settings panel; backup and list import / export |
+| `card-svg.js`, `audio.js`, `search.js`, `scheduler.js` | card drawing, speech, search scoring, scheduling |
+
+A new `.js` file must also be added to `FILES` in `sw.js` (a test fails otherwise).
