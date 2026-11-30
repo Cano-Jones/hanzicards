@@ -14,7 +14,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:8px
 header button{font:inherit;font-weight:600;padding:8px 14px;border-radius:999px;border:1.5px solid var(--red);background:transparent;color:var(--red)}
 
 #stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px 10px;position:relative}
-#card{position:relative;touch-action:none;cursor:pointer;perspective:1600px;outline:none;will-change:transform}
+#card{position:relative;touch-action:none;cursor:pointer;perspective:1600px;outline:none}
 #card.dragging{transition:none}
 #card.leaving{transition:transform .28s ease-in,opacity .28s ease-in;opacity:0}
 #card.entering{animation:enter .28s ease-out}
@@ -22,10 +22,10 @@ header button{font:inherit;font-weight:600;padding:8px 14px;border-radius:999px;
 #card.snap{transition:transform .22s ease-out}
 #inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
 #card.flipped #inner{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r,0);box-shadow:0 6px 12px rgba(40,25,10,.28)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(0);border-radius:var(--r,0);box-shadow:0 6px 12px rgba(40,25,10,.28)}
 /* The shadow is a box-shadow, not an SVG filter: filtered layers are painted tile by tile on phones while they flip */
 .face svg{width:100%;height:100%;display:block}
-.face.back{transform:rotateY(180deg)}
+.face.back{transform:rotateY(180deg) translateZ(0)}
 .badge{position:absolute;top:14px;font-size:54px;font-weight:800;line-height:1;opacity:0;pointer-events:none;
   padding:2px 14px;border-radius:14px;border:4px solid;background:rgba(255,253,248,.85)}
 .badge.ok{left:16px;color:var(--good);border-color:var(--good);transform:rotate(-8deg)}

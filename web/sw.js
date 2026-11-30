@@ -1,6 +1,6 @@
 // Service worker: network first (so updates arrive as soon as the app is opened online),
 // falling back to the cache when offline.
-const CACHE = 'hanzicards-v6';
+const CACHE = 'hanzicards-v7';
 const FILES = ['./', 'index.html', 'style.css', 'deck.json', 'manifest.webmanifest',
                'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
                'js/app.js',

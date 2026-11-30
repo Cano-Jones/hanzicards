@@ -25,6 +25,15 @@ export function pickNext() {
   return sch.pick(cards, state.sched, Date.now(), recentPicks.slice(-Math.min(2, cards.length - 1)));
 }
 
+let lastSize = '';
+// Window resizes that do not change the card's room (Android's address bar, for one) must not rebuild the faces:
+// swapping the SVGs while the card is flipping is what made one half turn before the other
+export function layoutIfResized() {
+  if (!current) return;
+  const w = stage.clientWidth, h = stage.clientHeight;
+  if (`${w}x${h}` !== lastSize) layout();
+}
+
 export function layout() {
   stopSound();
   if (!current) return;
@@ -35,6 +44,7 @@ export function layout() {
   const { deck, settings } = state;
   const card = renderCard(view(current), deck.glyphs, deck.theme, settings.lang, availW, availH,
     { back: audioOn(), front: audioOn() && settings.soundFront, mark: true, marked: isMarked(current.id) });
+  lastSize = `${stage.clientWidth}x${stage.clientHeight}`;
   const scale = Math.min(availW / card.W, availH / card.H);
   cardEl.style.width = `${Math.floor(card.W * scale)}px`;
   cardEl.style.height = `${Math.floor(card.H * scale)}px`;
@@ -131,5 +141,5 @@ window.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowLeft') answer(false);
 });
 let resizeTimer;
-window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(layout, 80); });
-window.addEventListener('orientationchange', () => setTimeout(layout, 200));
+window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(layoutIfResized, 80); });
+window.addEventListener('orientationchange', () => setTimeout(layoutIfResized, 200));
