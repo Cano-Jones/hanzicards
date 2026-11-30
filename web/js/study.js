@@ -38,6 +38,7 @@ export function layout() {
   const scale = Math.min(availW / card.W, availH / card.H);
   cardEl.style.width = `${Math.floor(card.W * scale)}px`;
   cardEl.style.height = `${Math.floor(card.H * scale)}px`;
+  cardEl.style.setProperty('--r', `${30 * scale}px`);   // the SVG card's corner radius (30 units), for the shadow
   $('face-front').innerHTML = card.front;
   $('face-back').innerHTML = card.back;
 }
