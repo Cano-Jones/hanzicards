@@ -53,8 +53,12 @@ export function layout() {
   $('face-back').innerHTML = card.back;
 }
 
-function setFlipped(value) {
+const TURNS = ['turn-fwd', 'turn-back'];
+function setFlipped(value, animate = false) {
+  const changed = value !== flipped;
   flipped = value;
+  cardEl.classList.remove(...TURNS);
+  if (animate && changed) { void cardEl.offsetWidth; cardEl.classList.add(value ? 'turn-fwd' : 'turn-back'); }
   cardEl.classList.toggle('flipped', value);
   $('ok').disabled = $('ko').disabled = !value;
   $('hint').textContent = '';
@@ -72,7 +76,7 @@ export function showCard(card, animate = true) {
   recentPicks = [...recentPicks, card.id].slice(-6);
   // Come back to the front instantly: with the flip animation running, the new card's answer would show for a moment
   cardEl.classList.add('reset');
-  cardEl.classList.remove('leaving', 'snap', 'flipped', 'entering');
+  cardEl.classList.remove('leaving', 'snap', 'flipped', 'entering', ...TURNS);
   cardEl.style.transform = '';
   setFlipped(false);
   layout();
@@ -124,7 +128,7 @@ function endDrag() {
   drag = null;
   cardEl.classList.remove('dragging');
   $('badge-ok').style.opacity = $('badge-ko').style.opacity = 0;
-  if (!moved) return setFlipped(!flipped);
+  if (!moved) return setFlipped(!flipped, true);
   if (flipped && Math.abs(dragX) > Math.max(70, cardEl.clientWidth * 0.22)) return answer(dragX > 0);
   cardEl.classList.add('snap');
   cardEl.style.transform = '';
@@ -136,7 +140,7 @@ $('ko').addEventListener('click', () => answer(false));
 
 window.addEventListener('keydown', (e) => {
   if (anyOpen()) return;
-  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setFlipped(!flipped); }
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setFlipped(!flipped, true); }
   else if (e.key === 'ArrowRight') answer(true);
   else if (e.key === 'ArrowLeft') answer(false);
 });
