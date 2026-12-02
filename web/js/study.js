@@ -76,8 +76,9 @@ export function showCard(card, animate = true) {
   recentPicks = [...recentPicks, card.id].slice(-6);
   // Come back to the front instantly: with the flip animation running, the new card's answer would show for a moment
   cardEl.classList.add('reset');
-  cardEl.classList.remove('leaving', 'snap', 'flipped', 'entering', ...TURNS);
+  cardEl.classList.remove('leaving', 'snap', 'moving', 'flipped', 'entering', ...TURNS);
   cardEl.style.transform = '';
+  dragX = 0;
   setFlipped(false);
   layout();
   void cardEl.offsetWidth;
@@ -90,48 +91,79 @@ export function refreshStudy() {
   else showCard(pickNext());
 }
 
-function answer(right) {
+// The card leaves at the speed it was released with (a button or a key press uses a default speed), so it never
+// stops and starts again after the finger lets go. `speed` is in px/ms.
+const LEAVE_SPEED = 1.5, LEAVE_MIN = 150, LEAVE_MAX = 280;
+function answer(right, speed = LEAVE_SPEED) {
   if (!flipped || !current) return;
   record(current.id, right);
-  const dir = right ? 1 : -1;
+  const dir = right ? 1 : -1, target = dir * window.innerWidth;
+  const ms = Math.round(Math.min(LEAVE_MAX, Math.max(LEAVE_MIN, Math.abs(target - dragX) / Math.max(speed, 0.8))));
   cardEl.classList.remove('dragging', 'snap', 'entering');
-  cardEl.classList.add('leaving');
-  cardEl.style.transform = `translateX(${dir * window.innerWidth}px) rotate(${dir * 20}deg)`;
-  setTimeout(() => showCard(pickNext()), 280);
+  void cardEl.offsetWidth;   // the transition starts from where the card really is, not from an earlier frame
+  cardEl.style.setProperty('--leave', `${ms}ms`);
+  cardEl.classList.add('moving', 'leaving');
+  cardEl.style.transform = `translate3d(${target}px,0,0) rotate(${dir * 20}deg)`;
+  setTimeout(() => showCard(pickNext()), ms);
 }
 
 /* ── Gestures ── */
-let drag = null, dragX = 0;
+// The card follows the finger once per screen frame (pointer events can arrive faster or slower than that) and keeps
+// its own layer while it moves. The last 100 ms of the finger are kept to know how fast it was going when released.
+let drag = null, dragX = 0, frame = 0, trail = [];
+const FLICK = 0.45, FLICK_MIN = 24;   // px/ms and px: a quick flick answers even if it was short
+function paintDrag() {
+  frame = 0;
+  cardEl.style.transform = `translate3d(${dragX}px,0,0) rotate(${dragX / 25}deg)`;
+  const progress = Math.min(1, Math.abs(dragX) / 90);
+  $('badge-ok').style.opacity = flipped && dragX > 0 ? progress : 0;
+  $('badge-ko').style.opacity = flipped && dragX < 0 ? progress : 0;
+}
+function speedOf() {   // px/ms over the last 100 ms (+ to the right)
+  const last = trail[trail.length - 1], first = trail.find((p) => last.t - p.t <= 100);
+  return first && last.t - first.t >= 8 ? (last.x - first.x) / (last.t - first.t) : 0;
+}
 cardEl.addEventListener('pointerdown', (e) => {
   if (cardEl.classList.contains('leaving')) return;
   const button = e.target.closest('.snd');
   if (button) { play(button, current); return; }   // a sound button neither flips nor drags the card
   if (e.target.closest('.mk')) return;              // nor does the list bookmark (opened on click)
-  drag = { x: e.clientX, moved: false };
+  drag = { x: e.clientX, moved: false, offset: 0 };
+  trail = [{ t: e.timeStamp, x: e.clientX }];
   cardEl.setPointerCapture(e.pointerId);
   cardEl.classList.remove('snap', 'entering');
   cardEl.classList.add('dragging');
 });
 cardEl.addEventListener('pointermove', (e) => {
   if (!drag) return;
-  dragX = e.clientX - drag.x;
-  if (Math.abs(dragX) > 8) drag.moved = true;
-  if (!drag.moved) return;
-  cardEl.style.transform = `translateX(${dragX}px) rotate(${dragX / 25}deg)`;
-  const progress = Math.min(1, Math.abs(dragX) / 90);
-  $('badge-ok').style.opacity = flipped && dragX > 0 ? progress : 0;
-  $('badge-ko').style.opacity = flipped && dragX < 0 ? progress : 0;
+  const raw = e.clientX - drag.x;
+  trail.push({ t: e.timeStamp, x: e.clientX });
+  if (trail.length > 12) trail.shift();
+  if (!drag.moved) {
+    if (Math.abs(raw) <= 8) return;
+    drag.moved = true;
+    drag.offset = raw;   // the card starts moving from where it is, not 8 px ahead
+    cardEl.classList.add('moving');
+  }
+  dragX = raw - drag.offset;
+  if (!frame) frame = requestAnimationFrame(paintDrag);
 });
 function endDrag() {
   if (!drag) return;
-  const { moved } = drag;
+  const { moved } = drag, speed = trail.length > 1 ? speedOf() : 0;
   drag = null;
+  cancelAnimationFrame(frame);
   cardEl.classList.remove('dragging');
-  $('badge-ok').style.opacity = $('badge-ko').style.opacity = 0;
   if (!moved) return setFlipped(!flipped, true);
-  if (flipped && Math.abs(dragX) > Math.max(70, cardEl.clientWidth * 0.22)) return answer(dragX > 0);
+  paintDrag();
+  $('badge-ok').style.opacity = $('badge-ko').style.opacity = 0;
+  const far = Math.abs(dragX) > Math.max(70, cardEl.clientWidth * 0.22);
+  const flick = Math.abs(dragX) > FLICK_MIN && Math.abs(speed) > FLICK && Math.sign(speed) === Math.sign(dragX);
+  if (flipped && (far || flick)) return answer(dragX > 0, Math.abs(speed));
   cardEl.classList.add('snap');
   cardEl.style.transform = '';
+  dragX = 0;
+  setTimeout(() => { if (!drag && !cardEl.classList.contains('leaving')) cardEl.classList.remove('moving'); }, 260);
 }
 cardEl.addEventListener('pointerup', endDrag);
 cardEl.addEventListener('pointercancel', endDrag);
