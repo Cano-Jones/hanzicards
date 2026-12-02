@@ -2,7 +2,7 @@ import { renderCard } from './card-svg.js';
 import { search, fold } from './search.js';
 import { $, esc, toggle } from './dom.js';
 import { state, save } from './state.js';
-import { on } from './events.js';
+import { on, emit } from './events.js';
 import { t } from './i18n.js';
 import { view, cardLang, isMarked } from './cards.js';
 import { audioOn, stopSound, bindSoundButtons } from './sound.js';
@@ -134,11 +134,16 @@ $('search-body').addEventListener('click', (e) => {
     return;
   }
   const rc = at('.rc'), row = at('.srow');
-  if (rc && !at('.snd')) { $('q').blur(); openViewer(state.cardsById.get(rc.dataset.card)); }
+  if (rc && at('.pr')) emit('practice', state.cardsById.get(rc.dataset.card), Number(at('.pr').dataset.char));
+  else if (rc && !at('.snd')) { $('q').blur(); openViewer(state.cardsById.get(rc.dataset.card)); }
   else if (row) { $('q').blur(); openViewer(state.cardsById.get(row.dataset.id)); }
 });
 bindSoundButtons($('search-body'));
 bindSoundButtons($('viewer'));
+$('viewer-card').addEventListener('click', (e) => {   // the character square of the viewed card: writing practice
+  const square = e.target.closest('.pr');
+  if (square && viewing) emit('practice', viewing, Number(square.dataset.char));
+});
 on('list-deleted', (id) => { tagLists = tagLists.filter((x) => x !== id); });
 window.addEventListener('resize', () => setTimeout(() => {
   const q = $('q').value.trim();

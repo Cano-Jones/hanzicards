@@ -63,4 +63,12 @@ export default {
   tagHint: "Toque numa ou mais etiquetas ou listas para ver os seus cartões. #all mostra todos por ordem aleatória.",
   loadError: "Não foi possível carregar o baralho (deck.json).",
   deckInfo: (date) => `Última atualização: ${date}`,
+  practice: "Prática de escrita",
+  practiceHint: "Escreva o caractere traço a traço",
+  practiceNextChar: "Bem. Próximo caractere…",
+  practiceDone: n => n ? `Concluído · ${n} ${n === 1 ? 'erro' : 'erros'}` : 'Perfeito, sem erros!',
+  practiceAnimate: "Ver traços",
+  practiceRestart: "Reiniciar",
+  practiceGuide: "Mostrar guia",
+  practicePalm: "Rejeitar a palma ao usar caneta",
 };

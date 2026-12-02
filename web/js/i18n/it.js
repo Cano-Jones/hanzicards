@@ -63,4 +63,12 @@ export default {
   tagHint: "Tocca una o più etichette o liste per vedere le loro carte. #all mostra tutte le carte in ordine casuale.",
   loadError: "Impossibile caricare il mazzo (deck.json).",
   deckInfo: (date) => `Ultimo aggiornamento: ${date}`,
+  practice: "Pratica di scrittura",
+  practiceHint: "Scrivi il carattere tratto per tratto",
+  practiceNextChar: "Bene. Carattere successivo…",
+  practiceDone: n => n ? `Completato · ${n} ${n === 1 ? 'errore' : 'errori'}` : 'Perfetto, nessun errore!',
+  practiceAnimate: "Vedi i tratti",
+  practiceRestart: "Ricomincia",
+  practiceGuide: "Mostra la guida",
+  practicePalm: "Ignora il palmo se usi la penna",
 };

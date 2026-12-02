@@ -63,4 +63,12 @@ export default {
   tagHint: "Tippe auf ein oder mehrere Labels oder Listen, um ihre Karten zu sehen. #all zeigt alle Karten in zufälliger Reihenfolge.",
   loadError: "Das Kartenset (deck.json) konnte nicht geladen werden.",
   deckInfo: (date) => `Zuletzt aktualisiert: ${date}`,
+  practice: "Schreibübung",
+  practiceHint: "Schreibe das Zeichen Strich für Strich",
+  practiceNextChar: "Gut. Nächstes Zeichen…",
+  practiceDone: n => n ? `Fertig · ${n} Fehler` : 'Perfekt, ohne Fehler!',
+  practiceAnimate: "Striche zeigen",
+  practiceRestart: "Neu starten",
+  practiceGuide: "Hilfslinien anzeigen",
+  practicePalm: "Handballen bei Stifteingabe ignorieren",
 };

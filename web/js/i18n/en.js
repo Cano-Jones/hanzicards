@@ -63,4 +63,12 @@ export default {
   tagHint: "Tap one or more labels or lists to see their cards. #all shows every card in random order.",
   loadError: "Could not load the deck (deck.json).",
   deckInfo: (date) => `Last updated on ${date}`,
+  practice: "Writing practice",
+  practiceHint: "Write the character stroke by stroke",
+  practiceNextChar: "Good. Next character…",
+  practiceDone: n => n ? `Done · ${n} ${n === 1 ? 'mistake' : 'mistakes'}` : 'Perfect, no mistakes!',
+  practiceAnimate: "Show strokes",
+  practiceRestart: "Restart",
+  practiceGuide: "Show guide",
+  practicePalm: "Reject the palm when using a pen",
 };

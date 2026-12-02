@@ -14,8 +14,8 @@ def cache_dir() -> Path:
     return Path(os.environ.get("HANZICARDS_CACHE", ".hanzi_cache"))
 
 
-def load_strokes(char: str) -> list[str]:
-    """SVG path of every stroke of `char`, in writing order (downloaded once, then cached)."""
+def load_char(char: str) -> dict:
+    """The hanzi-writer-data entry of `char` ("strokes", "medians", …), downloaded once and then cached."""
     path = cache_dir() / f"{char}.json"
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -26,7 +26,17 @@ def load_strokes(char: str) -> list[str]:
             raise SystemExit(f"Could not download the stroke data of '{char}' ({error}). "
                              "Check your connection, or copy the file to the cache folder.") from None
         tmp.replace(path)
-    return json.loads(path.read_text(encoding="utf-8"))["strokes"]
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_strokes(char: str) -> list[str]:
+    """SVG path of every stroke of `char`, in writing order."""
+    return load_char(char)["strokes"]
+
+
+def load_medians(char: str) -> list[list[list[float]]]:
+    """Centre line of every stroke of `char` (the writing practice of the web app compares the drawing to it)."""
+    return load_char(char)["medians"]
 
 
 def group_steps(count: int, cells: int = MAX_STEPS) -> list[tuple[int, int]]:

@@ -6,6 +6,7 @@ import { t } from './i18n.js';
 import { activeCards, view, isMarked } from './cards.js';
 import { audioOn, play, stopSound } from './sound.js';
 import { anyOpen } from './panels.js';
+import { emit } from './events.js';
 
 /* The study screen: one card at a time; tap flips it, dragging a flipped card right / left answers */
 const cardEl = $('card'), stage = $('stage');
@@ -128,7 +129,8 @@ cardEl.addEventListener('pointerdown', (e) => {
   const button = e.target.closest('.snd');
   if (button) { play(button, current); return; }   // a sound button neither flips nor drags the card
   if (e.target.closest('.mk')) return;              // nor does the list bookmark (opened on click)
-  drag = { x: e.clientX, moved: false, offset: 0 };
+  const square = e.target.closest('.pr');   // the character square of the back: a tap opens the writing practice
+  drag = { x: e.clientX, moved: false, offset: 0, char: square ? Number(square.dataset.char) : -1 };
   trail = [{ t: e.timeStamp, x: e.clientX }];
   cardEl.setPointerCapture(e.pointerId);
   cardEl.classList.remove('snap', 'entering');
@@ -148,13 +150,16 @@ cardEl.addEventListener('pointermove', (e) => {
   dragX = raw - drag.offset;
   if (!frame) frame = requestAnimationFrame(paintDrag);
 });
-function endDrag() {
+function endDrag(e) {
   if (!drag) return;
-  const { moved } = drag, speed = trail.length > 1 ? speedOf() : 0;
+  const { moved, char } = drag, speed = trail.length > 1 ? speedOf() : 0;
   drag = null;
   cancelAnimationFrame(frame);
   cardEl.classList.remove('dragging');
-  if (!moved) return setFlipped(!flipped, true);
+  if (!moved) {
+    if (char < 0) return setFlipped(!flipped, true);
+    return e?.type === 'pointerup' && current ? emit('practice', current, char) : undefined;
+  }
   paintDrag();
   $('badge-ok').style.opacity = $('badge-ko').style.opacity = 0;
   const far = Math.abs(dragX) > Math.max(70, cardEl.clientWidth * 0.22);

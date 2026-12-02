@@ -87,6 +87,22 @@ window.addEventListener('unhandledrejection', function (e) { fatal(String(e.reas
   </div>
 </section>
 
+<section id="practice" hidden>
+  <div class="panel">
+    <div class="panel-head"><h2 data-i18n="practice">Writing practice</h2><button id="practice-close" type="button" aria-label="Close">✕</button></div>
+    <div id="pr-prompt"><span id="pr-pinyin"></span> <span id="pr-tr"></span></div>
+    <div id="pr-chars" class="data-btns" hidden></div>
+    <div id="pr-canvas"></div>
+    <p id="pr-status" class="note"></p>
+    <div class="data-btns">
+      <button id="pr-anim" type="button" class="chip" data-i18n="practiceAnimate"></button>
+      <button id="pr-restart" type="button" class="chip" data-i18n="practiceRestart"></button>
+    </div>
+    <label class="check"><input type="checkbox" id="pr-guide"><span data-i18n="practiceGuide"></span></label>
+    <label class="check"><input type="checkbox" id="pr-palm"><span data-i18n="practicePalm"></span></label>
+  </div>
+</section>
+
 <section id="viewer" hidden>
   <button id="viewer-close" type="button" class="x" aria-label="Close">✕</button>
   <div id="viewer-card"></div>

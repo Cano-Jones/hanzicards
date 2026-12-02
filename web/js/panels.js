@@ -2,7 +2,7 @@ import { $ } from './dom.js';
 
 /* Every overlay (bottom sheet or full screen). Each panel `X` has a close button `X-close`;
    clicking its dark backdrop closes it too (except the search screen). Escape closes the top-most one. */
-const ORDER = ['pick', 'lists', 'viewer', 'search', 'rank', 'settings'];   // top-most first
+const ORDER = ['practice', 'pick', 'lists', 'viewer', 'search', 'rank', 'settings'];   // top-most first
 const onClose = {};
 
 export const open = (id) => { $(id).hidden = false; };

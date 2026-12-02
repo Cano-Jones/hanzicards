@@ -8,6 +8,7 @@ import './lists.js';
 import './search-ui.js';
 import './rank.js';
 import './backup.js';
+import './practice.js';
 
 /* Entry point: loads the deck and the saved data, then starts the study screen */
 async function init() {

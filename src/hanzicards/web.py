@@ -7,7 +7,7 @@ from pathlib import Path
 
 from .config import COLORS, DEFAULT_LANG, MOUNTAINS, field_texts
 from .model import Card
-from .strokes import load_strokes
+from .strokes import load_medians, load_strokes
 
 
 def write_deck_json(cards: list[Card], folder: Path, default_lang: str, texts: dict | None = None) -> Path:
@@ -19,6 +19,7 @@ def write_deck_json(cards: list[Card], folder: Path, default_lang: str, texts: d
         "theme": {"colors": COLORS, "mountains": MOUNTAINS, "labels": {code: field_texts(code, texts) for code in languages}},
         "cards": [c.to_json() for c in cards],
         "glyphs": {ch: load_strokes(ch) for c in cards for ch in c.chars},
+        "medians": {ch: load_medians(ch) for c in cards for ch in c.chars},
     }
     data["version"] = hashlib.md5(json.dumps(data, sort_keys=True).encode()).hexdigest()[:8]
     folder.mkdir(parents=True, exist_ok=True)

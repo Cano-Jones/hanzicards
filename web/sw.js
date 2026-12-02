@@ -1,6 +1,7 @@
 // Service worker: network first (so updates arrive as soon as the app is opened online),
-// falling back to the cache when offline.
-const CACHE = 'hanzicards-v8';
+// falling back to the cache when offline. Both the install and every request go past the browser's own HTTP cache
+// (GitHub Pages lets browsers keep files for 10 minutes, which would otherwise keep serving old code).
+const CACHE = 'hanzicards-v10';
 const FILES = ['./', 'index.html', 'style.css', 'deck.json', 'manifest.webmanifest',
                'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
                'js/app.js',
@@ -19,6 +20,8 @@ const FILES = ['./', 'index.html', 'style.css', 'deck.json', 'manifest.webmanife
                'js/i18n/it.js',
                'js/i18n/pt.js',
                'js/lists.js',
+               'js/practice.js',
+               'js/vendor/hanzi-writer.min.js',
                'js/panels.js',
                'js/rank.js',
                'js/scheduler.js',
@@ -31,7 +34,7 @@ const FILES = ['./', 'index.html', 'style.css', 'deck.json', 'manifest.webmanife
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(FILES.map((f) => c.add(new Request(f, { cache: 'reload' }))))));
 });
 
 self.addEventListener('activate', (e) => {
@@ -44,7 +47,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(req)
+    fetch(req, { cache: 'no-cache' })
       .then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); return res; })
       .catch(() => caches.match(req).then((r) => r || caches.match('index.html')))
   );

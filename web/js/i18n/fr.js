@@ -63,4 +63,12 @@ export default {
   tagHint: "Touchez une ou plusieurs étiquettes ou listes pour voir leurs cartes. #all montre toutes les cartes dans un ordre aléatoire.",
   loadError: "Impossible de charger le paquet (deck.json).",
   deckInfo: (date) => `Dernière mise à jour : ${date}`,
+  practice: "Pratique de l'écriture",
+  practiceHint: "Écris le caractère trait par trait",
+  practiceNextChar: "Bien. Caractère suivant…",
+  practiceDone: n => n ? `Terminé · ${n} ${n === 1 ? 'erreur' : 'erreurs'}` : 'Parfait, sans erreur !',
+  practiceAnimate: "Voir les traits",
+  practiceRestart: "Recommencer",
+  practiceGuide: "Afficher le guide",
+  practicePalm: "Rejeter la paume avec un stylet",
 };

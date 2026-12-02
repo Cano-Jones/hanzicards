@@ -52,8 +52,8 @@ footer button.good{background:var(--good)} footer button.bad{background:var(--ba
 footer button:disabled{opacity:.35}
 #hint{flex:1;text-align:center;font-size:14px;color:#6a5f4c;max-height:2.6em;overflow:hidden}
 
-#rank,#settings{position:fixed;inset:0;background:rgba(30,20,10,.55);display:flex;align-items:flex-end;justify-content:center;z-index:5}
-#rank[hidden],#settings[hidden]{display:none}
+#rank,#settings,#practice{position:fixed;inset:0;background:rgba(30,20,10,.55);display:flex;align-items:flex-end;justify-content:center;z-index:5}
+#rank[hidden],#settings[hidden],#practice[hidden]{display:none}
 .panel{background:var(--panel);width:100%;max-width:560px;max-height:88%;border-radius:22px 22px 0 0;padding:16px 16px 22px;display:flex;flex-direction:column}
 .panel-head{display:flex;justify-content:space-between;align-items:center}
 .panel h2{margin:0;font-size:22px}
@@ -159,3 +159,15 @@ header button.icon{padding:8px 11px;display:flex;align-items:center}
 #rank-filters{display:flex;flex-wrap:wrap;gap:8px}
 #rank-filters .chip{padding:5px 11px;font-size:14px}
 #q::placeholder{font-size:15px}
+/* Writing practice (above the card viewer, which is above the search) */
+#practice{z-index:9}
+#pr-prompt{text-align:center;font-size:18px;margin:6px 0 2px}
+#pr-prompt #pr-pinyin{font-weight:700;color:var(--red)}
+#pr-chars{justify-content:center;margin:4px 0}
+#pr-chars .chip{font-size:20px;padding:4px 14px}
+#pr-canvas{position:relative;margin:8px auto;touch-action:none;background:#fffdf8;border:2px solid #cdb48d;border-radius:12px;overflow:hidden;
+  background-image:linear-gradient(to right,transparent calc(50% - 1px),#e6d9bf calc(50% - 1px),#e6d9bf calc(50% + 1px),transparent calc(50% + 1px)),
+    linear-gradient(to bottom,transparent calc(50% - 1px),#e6d9bf calc(50% - 1px),#e6d9bf calc(50% + 1px),transparent calc(50% + 1px))}
+#pr-canvas svg{display:block;touch-action:none}
+#pr-status{text-align:center;min-height:1.4em;margin:2px 0 6px}
+#practice .data-btns{flex-wrap:wrap;justify-content:center}

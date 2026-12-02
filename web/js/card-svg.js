@@ -103,12 +103,13 @@ const cornerSpeaker = (x, y, w, ls, say) => {
 const box = (x, y, w, h) =>
   `<rect x="${n2(x)}" y="${n2(y)}" width="${n2(w)}" height="${n2(h)}" rx="12" fill="${C.box_fill}" stroke="${C.box_line}"/>`;
 
-function charSquare(x, y, size, paths) {
+// `class="pr"`: tapping it opens the writing practice (the app handles it); `data-char` = position in the word
+function charSquare(x, y, size, paths, i) {
   const cx = x + size / 2, cy = y + size / 2;
-  return `<rect x="${x + 1}" y="${y + 1}" width="${size - 2}" height="${size - 2}" fill="${C.paper}" stroke="${C.red}" stroke-width="2"/>` +
+  return `<g class="pr" data-char="${i}" style="cursor:pointer"><rect x="${x + 1}" y="${y + 1}" width="${size - 2}" height="${size - 2}" fill="${C.paper}" stroke="${C.red}" stroke-width="2"/>` +
     line(x, cy, x + size, cy, C.red, '6,6', 0.5) + line(cx, y, cx, y + size, C.red, '6,6', 0.5) +
     line(x, y, x + size, y + size, C.red, '', 0.28) + line(x + size, y, x, y + size, C.red, '', 0.28) +
-    glyph(paths, cx, cy, size * 0.9);
+    glyph(paths, cx, cy, size * 0.9) + '</g>';
 }
 
 // Box with a small label, a centered value (plus IPA below) and a writing line. `ls` = label size.
@@ -163,7 +164,7 @@ function backLandscape(v, glyphs) {
   const rowsY = H - PAD - (rows * rowH + (rows - 1) * gap);
 
   let s = frame(W, H);
-  v.chars.forEach((c, i) => { s += charSquare(PAD + i * (square + 10), PAD, square, glyphs[c] || []); });
+  v.chars.forEach((c, i) => { s += charSquare(PAD + i * (square + 10), PAD, square, glyphs[c] || [], i); });
 
   const rx = PAD + count * square + (count - 1) * 10 + 16, rw = W - PAD - rx;
   const fieldGap = count === 3 ? 8 : 12, avail = square - fieldGap;
@@ -199,7 +200,7 @@ function backPortrait(v, glyphs, target) {
 
   let s = frame(W, H), y = PAD;
   const x0 = (W - (count * sq + (count - 1) * 10)) / 2;
-  v.chars.forEach((c, i) => { s += charSquare(x0 + i * (sq + 10), y, sq, glyphs[c] || []); });
+  v.chars.forEach((c, i) => { s += charSquare(x0 + i * (sq + 10), y, sq, glyphs[c] || [], i); });
   y += sq + gap;
   s += field(v.ipa ? L.pinyin_ipa : L.pinyin, v.pinyin, PAD, y, inner, pinH, 46, 18, v.ipa, 26, 'word');
   y += pinH + gap;
