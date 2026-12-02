@@ -6,7 +6,6 @@
    "pinyin": "nǐ",
    "ipa": "ni˧˩˧",
    "labels": [
-    "lesson1",
     "pronouns"
    ],
    "lang": {
@@ -65,7 +64,6 @@
    "pinyin": "hǎo",
    "ipa": "xɑʊ˧˩˧",
    "labels": [
-    "lesson1",
     "adjectives"
    ],
    "lang": {
@@ -124,7 +122,6 @@
    "pinyin": "nǐ hǎo",
    "ipa": "ni˧˥ xɑʊ˧˩˧",
    "labels": [
-    "lesson1",
     "phrases"
    ],
    "lang": {
@@ -183,7 +180,6 @@
    "pinyin": "shì",
    "ipa": "ʂɨ˥˩",
    "labels": [
-    "lesson1",
     "verbs"
    ],
    "lang": {
@@ -242,8 +238,6 @@
    "pinyin": "nǎ",
    "ipa": "na˧˩˧",
    "labels": [
-    "lesson1",
-    "lesson7",
     "questions"
    ],
    "lang": {
@@ -302,8 +296,6 @@
    "pinyin": "guó",
    "ipa": "kwɔ˧˥",
    "labels": [
-    "lesson1",
-    "lesson7",
     "nouns"
    ],
    "lang": {
@@ -362,8 +354,6 @@
    "pinyin": "rén",
    "ipa": "ʐən˧˥",
    "labels": [
-    "lesson1",
-    "lesson7",
     "nouns",
     "people"
    ],
@@ -423,7 +413,6 @@
    "pinyin": "jiào",
    "ipa": "tɕjɑʊ˥˩",
    "labels": [
-    "lesson1",
     "verbs"
    ],
    "lang": {
@@ -482,7 +471,6 @@
    "pinyin": "shénme",
    "ipa": "ʂən˧˥ mɤ",
    "labels": [
-    "lesson1",
     "questions",
     "pronouns"
    ],
@@ -542,7 +530,6 @@
    "pinyin": "míngzi",
    "ipa": "miŋ˧˥ tsɯ",
    "labels": [
-    "lesson1",
     "nouns"
    ],
    "lang": {
@@ -601,7 +588,6 @@
    "pinyin": "xièxie",
    "ipa": "ɕjɛ˥˩ ɕjɛ",
    "labels": [
-    "lesson1",
     "phrases"
    ],
    "lang": {
@@ -660,7 +646,6 @@
    "pinyin": "Xībānyá",
    "ipa": "ɕi˥ pan˥ ja˧˥",
    "labels": [
-    "lesson1",
     "countries",
     "nouns"
    ],
@@ -720,7 +705,6 @@
    "pinyin": "Mǎdīng",
    "ipa": "ma˧˩˧ tiŋ˥",
    "labels": [
-    "lesson1",
     "names"
    ],
    "lang": {
@@ -779,7 +763,6 @@
    "pinyin": "líng",
    "ipa": "liŋ˧˥",
    "labels": [
-    "section3",
     "numbers"
    ],
    "lang": {
@@ -838,7 +821,6 @@
    "pinyin": "yī / yāo",
    "ipa": "i˥; jɑʊ˥",
    "labels": [
-    "section3",
     "numbers"
    ],
    "lang": {
@@ -897,7 +879,6 @@
    "pinyin": "èr",
    "ipa": "ɑɻ˥˩",
    "labels": [
-    "section3",
     "numbers"
    ],
    "lang": {
@@ -956,7 +937,6 @@
    "pinyin": "sān",
    "ipa": "san˥",
    "labels": [
-    "section3",
     "numbers"
    ],
    "lang": {
@@ -1015,7 +995,6 @@
    "pinyin": "sì",
    "ipa": "sɯ˥˩",
    "labels": [
-    "section3",
     "numbers"
    ],
    "lang": {
@@ -1074,7 +1053,6 @@
    "pinyin": "wǔ",
    "ipa": "u˧˩˧",
    "labels": [
-    "section3",
     "numbers"
    ],
    "lang": {
@@ -1133,7 +1111,6 @@
    "pinyin": "liù",
    "ipa": "ljoʊ˥˩",
    "labels": [
-    "section3",
     "numbers"
    ],
    "lang": {
@@ -1192,7 +1169,6 @@
    "pinyin": "qī",
    "ipa": "tɕʰi˥",
    "labels": [
-    "section3",
     "numbers"
    ],
    "lang": {
@@ -1251,7 +1227,6 @@
    "pinyin": "bā",
    "ipa": "pa˥",
    "labels": [
-    "section3",
     "numbers"
    ],
    "lang": {
@@ -1310,7 +1285,6 @@
    "pinyin": "jiǔ",
    "ipa": "tɕjoʊ˧˩˧",
    "labels": [
-    "section3",
     "numbers"
    ],
    "lang": {
@@ -1369,7 +1343,6 @@
    "pinyin": "shí",
    "ipa": "ʂɨ˧˥",
    "labels": [
-    "section3",
     "numbers"
    ],
    "lang": {
@@ -1428,7 +1401,6 @@
    "pinyin": "wǒ",
    "ipa": "wɔ˧˩˧",
    "labels": [
-    "lesson6",
     "pronouns"
    ],
    "lang": {
@@ -1487,7 +1459,6 @@
    "pinyin": "bù",
    "ipa": "pu˥˩",
    "labels": [
-    "lesson6",
     "adverbs"
    ],
    "lang": {
@@ -1546,7 +1517,6 @@
    "pinyin": "ma",
    "ipa": "ma",
    "labels": [
-    "lesson6",
     "particles"
    ],
    "lang": {
@@ -1605,7 +1575,6 @@
    "pinyin": "duì",
    "ipa": "tweɪ˥˩",
    "labels": [
-    "lesson6",
     "adjectives"
    ],
    "lang": {
@@ -1664,7 +1633,6 @@
    "pinyin": "xuéxí",
    "ipa": "ɕɥœ˧˥ ɕi˧˥",
    "labels": [
-    "lesson6",
     "verbs"
    ],
    "lang": {
@@ -1723,7 +1691,6 @@
    "pinyin": "xuésheng",
    "ipa": "ɕɥœ˧˥ ʂɤŋ",
    "labels": [
-    "lesson6",
     "nouns",
     "people"
    ],
@@ -1783,7 +1750,6 @@
    "pinyin": "Wáng Dàwěi",
    "ipa": "wɑŋ˧˥ ta˥˩ weɪ˧˩˧",
    "labels": [
-    "lesson6",
     "names"
    ],
    "lang": {
@@ -1842,7 +1808,6 @@
    "pinyin": "Zhōngguó",
    "ipa": "ʈʂʊŋ˥ kwɔ˧˥",
    "labels": [
-    "lesson6",
     "countries"
    ],
    "lang": {
@@ -1901,7 +1866,6 @@
    "pinyin": "Mòxīgē",
    "ipa": "mwɔ˥˩ ɕi˥ kɤ˥",
    "labels": [
-    "lesson6",
     "countries"
    ],
    "lang": {
@@ -1960,7 +1924,6 @@
    "pinyin": "Měiguó",
    "ipa": "meɪ˧˩˧ kwɔ˧˥",
    "labels": [
-    "lesson6",
     "countries"
    ],
    "lang": {
@@ -2019,7 +1982,6 @@
    "pinyin": "Yīngguó",
    "ipa": "iŋ˥ kwɔ˧˥",
    "labels": [
-    "lesson6",
     "countries"
    ],
    "lang": {
@@ -2078,7 +2040,6 @@
    "pinyin": "Fǎguó",
    "ipa": "fa˧˩˧ kwɔ˧˥",
    "labels": [
-    "lesson6",
     "countries"
    ],
    "lang": {
@@ -2137,7 +2098,6 @@
    "pinyin": "Déguó",
    "ipa": "tɤ˧˥ kwɔ˧˥",
    "labels": [
-    "lesson6",
     "countries"
    ],
    "lang": {
@@ -2196,7 +2156,6 @@
    "pinyin": "Yìdàlì",
    "ipa": "i˥˩ ta˥˩ li˥˩",
    "labels": [
-    "lesson6",
     "countries"
    ],
    "lang": {
@@ -2255,7 +2214,6 @@
    "pinyin": "Rìběn",
    "ipa": "ʐɨ˥˩ pən˧˩˧",
    "labels": [
-    "lesson6",
     "countries"
    ],
    "lang": {
@@ -2314,7 +2272,6 @@
    "pinyin": "Hànyǔ",
    "ipa": "xan˥˩ y˧˩˧",
    "labels": [
-    "lesson6",
     "languages"
    ],
    "lang": {
@@ -2373,7 +2330,6 @@
    "pinyin": "Yīngyǔ",
    "ipa": "iŋ˥ y˧˩˧",
    "labels": [
-    "lesson6",
     "languages"
    ],
    "lang": {
@@ -2432,7 +2388,6 @@
    "pinyin": "Fǎyǔ",
    "ipa": "fa˧˥ y˧˩˧",
    "labels": [
-    "lesson6",
     "languages"
    ],
    "lang": {
@@ -2491,7 +2446,6 @@
    "pinyin": "Déyǔ",
    "ipa": "tɤ˧˥ y˧˩˧",
    "labels": [
-    "lesson6",
     "languages"
    ],
    "lang": {
@@ -2550,7 +2504,6 @@
    "pinyin": "Rìyǔ",
    "ipa": "ʐɨ˥˩ y˧˩˧",
    "labels": [
-    "lesson6",
     "languages"
    ],
    "lang": {
@@ -2609,7 +2562,6 @@
    "pinyin": "zhè",
    "ipa": "ʈʂɤ˥˩",
    "labels": [
-    "lesson7",
     "pronouns"
    ],
    "lang": {
@@ -2668,7 +2620,6 @@
    "pinyin": "tā",
    "ipa": "tʰa˥",
    "labels": [
-    "lesson7",
     "pronouns"
    ],
    "lang": {
@@ -2727,7 +2678,6 @@
    "pinyin": "tā",
    "ipa": "tʰa˥",
    "labels": [
-    "lesson7",
     "pronouns"
    ],
    "lang": {
@@ -2786,7 +2736,6 @@
    "pinyin": "wǒmen",
    "ipa": "wɔ˧˩˧ mən",
    "labels": [
-    "lesson7",
     "pronouns"
    ],
    "lang": {
@@ -2845,7 +2794,6 @@
    "pinyin": "nǐmen",
    "ipa": "ni˧˩˧ mən",
    "labels": [
-    "lesson7",
     "pronouns"
    ],
    "lang": {
@@ -2904,7 +2852,6 @@
    "pinyin": "tāmen",
    "ipa": "tʰa˥ mən",
    "labels": [
-    "lesson7",
     "pronouns"
    ],
    "lang": {
@@ -2963,7 +2910,6 @@
    "pinyin": "tāmen",
    "ipa": "tʰa˥ mən",
    "labels": [
-    "lesson7",
     "pronouns"
    ],
    "lang": {
@@ -3022,7 +2968,6 @@
    "pinyin": "péngyou",
    "ipa": "pʰɤŋ˧˥ joʊ",
    "labels": [
-    "lesson7",
     "nouns",
     "people"
    ],
@@ -3082,9 +3027,9 @@
    "pinyin": "lǎoshī",
    "ipa": "lɑʊ˧˩˧ ʂɨ˥",
    "labels": [
-    "lesson7",
     "nouns",
-    "people"
+    "people",
+    "professions"
    ],
    "lang": {
     "es": {
@@ -3142,7 +3087,6 @@
    "pinyin": "yě",
    "ipa": "jɛ˧˩˧",
    "labels": [
-    "lesson7",
     "adverbs"
    ],
    "lang": {
@@ -3201,7 +3145,6 @@
    "pinyin": "jiāo",
    "ipa": "tɕjɑʊ˥",
    "labels": [
-    "lesson7",
     "verbs"
    ],
    "lang": {
@@ -3260,7 +3203,6 @@
    "pinyin": "dà",
    "ipa": "ta˥˩",
    "labels": [
-    "lesson7",
     "adjectives"
    ],
    "lang": {
@@ -3319,7 +3261,6 @@
    "pinyin": "Àilínnà",
    "ipa": "aɪ˥˩ lin˧˥ na˥˩",
    "labels": [
-    "lesson7",
     "names"
    ],
    "lang": {
@@ -3378,7 +3319,6 @@
    "pinyin": "bàba",
    "ipa": "pa˥˩ pa",
    "labels": [
-    "lesson8",
     "nouns",
     "family"
    ],
@@ -3438,7 +3378,6 @@
    "pinyin": "māma",
    "ipa": "ma˥ ma",
    "labels": [
-    "lesson8",
     "nouns",
     "family"
    ],
@@ -3498,7 +3437,6 @@
    "pinyin": "yéye",
    "ipa": "jɛ˧˥ jɛ",
    "labels": [
-    "lesson8",
     "nouns",
     "family"
    ],
@@ -3558,7 +3496,6 @@
    "pinyin": "nǎinai",
    "ipa": "naɪ˧˩˧ naɪ",
    "labels": [
-    "lesson8",
     "nouns",
     "family"
    ],
@@ -3618,7 +3555,6 @@
    "pinyin": "gēge",
    "ipa": "kɤ˥ kɤ",
    "labels": [
-    "lesson8",
     "nouns",
     "family"
    ],
@@ -3678,7 +3614,6 @@
    "pinyin": "jiějie",
    "ipa": "tɕjɛ˧˩˧ tɕjɛ",
    "labels": [
-    "lesson8",
     "nouns",
     "family"
    ],
@@ -3738,7 +3673,6 @@
    "pinyin": "dìdi",
    "ipa": "ti˥˩ ti",
    "labels": [
-    "lesson8",
     "nouns",
     "family"
    ],
@@ -3798,7 +3732,6 @@
    "pinyin": "mèimei",
    "ipa": "meɪ˥˩ meɪ",
    "labels": [
-    "lesson8",
     "nouns",
     "family"
    ],
@@ -3858,7 +3791,6 @@
    "pinyin": "āyí",
    "ipa": "a˥ i˧˥",
    "labels": [
-    "lesson8",
     "nouns",
     "family"
    ],
@@ -3918,7 +3850,6 @@
    "pinyin": "shūshu",
    "ipa": "ʂu˥ ʂu",
    "labels": [
-    "lesson8",
     "nouns",
     "family"
    ],
@@ -3978,7 +3909,6 @@
    "pinyin": "zài",
    "ipa": "tsaɪ˥˩",
    "labels": [
-    "lesson8",
     "verbs",
     "prepositions"
    ],
@@ -4038,7 +3968,6 @@
    "pinyin": "nǎr",
    "ipa": "nɑɻ˧˩˧",
    "labels": [
-    "lesson8",
     "questions",
     "pronouns"
    ],
@@ -4098,7 +4027,6 @@
    "pinyin": "shéi",
    "ipa": "ʂeɪ˧˥",
    "labels": [
-    "lesson8",
     "questions",
     "pronouns"
    ],
@@ -4158,7 +4086,6 @@
    "pinyin": "ne",
    "ipa": "nɤ",
    "labels": [
-    "lesson8",
     "particles"
    ],
    "lang": {
@@ -4217,7 +4144,6 @@
    "pinyin": "gōngzuò",
    "ipa": "kʊŋ˥ tswɔ˥˩",
    "labels": [
-    "lesson8",
     "verbs",
     "nouns"
    ],
@@ -4277,7 +4203,6 @@
    "pinyin": "yǒu",
    "ipa": "joʊ˧˩˧",
    "labels": [
-    "lesson8",
     "verbs"
    ],
    "lang": {
@@ -4336,7 +4261,6 @@
    "pinyin": "gè",
    "ipa": "kɤ˥˩",
    "labels": [
-    "lesson8",
     "measure-words"
    ],
    "lang": {
@@ -4395,7 +4319,6 @@
    "pinyin": "yīyuàn",
    "ipa": "i˥ ɥœn˥˩",
    "labels": [
-    "lesson8",
     "nouns",
     "places"
    ],
@@ -4455,9 +4378,9 @@
    "pinyin": "yīshēng",
    "ipa": "i˥ ʂɤŋ˥",
    "labels": [
-    "lesson8",
     "nouns",
-    "people"
+    "people",
+    "professions"
    ],
    "lang": {
     "es": {
@@ -4515,9 +4438,9 @@
    "pinyin": "jiàoshòu",
    "ipa": "tɕjɑʊ˥˩ ʂoʊ˥˩",
    "labels": [
-    "lesson8",
     "nouns",
-    "people"
+    "people",
+    "professions"
    ],
    "lang": {
     "es": {
@@ -4575,7 +4498,6 @@
    "pinyin": "xì",
    "ipa": "ɕi˥˩",
    "labels": [
-    "lesson8",
     "nouns"
    ],
    "lang": {
@@ -4634,7 +4556,6 @@
    "pinyin": "dàxué",
    "ipa": "ta˥˩ ɕɥœ˧˥",
    "labels": [
-    "lesson8",
     "nouns",
     "places"
    ],
@@ -4694,7 +4615,6 @@
    "pinyin": "dàxuésheng",
    "ipa": "ta˥˩ ɕɥœ˧˥ ʂɤŋ",
    "labels": [
-    "lesson8",
     "nouns",
     "people"
    ],
@@ -4754,7 +4674,6 @@
    "pinyin": "Lǐ Fāng",
    "ipa": "li˧˩˧ fɑŋ˥",
    "labels": [
-    "lesson8",
     "names"
    ],
    "lang": {
@@ -4813,7 +4732,6 @@
    "pinyin": "Mǎlìyà",
    "ipa": "ma˧˩˧ li˥˩ ja˥˩",
    "labels": [
-    "lesson8",
     "names"
    ],
    "lang": {
@@ -4863,6 +4781,1075 @@
       "zh": "{玛丽亚}是我妈妈。",
       "pinyin": "{Mǎlìyà} shì wǒ māma.",
       "text": "{Maria} è mia madre."
+     }
+    }
+   }
+  },
+  {
+   "chars": "和",
+   "pinyin": "hé",
+   "ipa": "xɤ˧˥",
+   "labels": [
+    "conjunctions"
+   ],
+   "lang": {
+    "es": {
+     "translation": "y; con",
+     "example": {
+      "zh": "我爸爸{和}妈妈在医院工作。",
+      "pinyin": "Wǒ bàba {hé} māma zài yīyuàn gōngzuò.",
+      "text": "Mi padre {y} mi madre trabajan en el hospital."
+     }
+    },
+    "en": {
+     "translation": "and; with",
+     "example": {
+      "zh": "我爸爸{和}妈妈在医院工作。",
+      "pinyin": "Wǒ bàba {hé} māma zài yīyuàn gōngzuò.",
+      "text": "My father {and} mother work at the hospital."
+     }
+    },
+    "fr": {
+     "translation": "et; avec",
+     "example": {
+      "zh": "我爸爸{和}妈妈在医院工作。",
+      "pinyin": "Wǒ bàba {hé} māma zài yīyuàn gōngzuò.",
+      "text": "Mon père {et} ma mère travaillent à l'hôpital."
+     }
+    },
+    "pt": {
+     "translation": "e; com",
+     "example": {
+      "zh": "我爸爸{和}妈妈在医院工作。",
+      "pinyin": "Wǒ bàba {hé} māma zài yīyuàn gōngzuò.",
+      "text": "Meu pai {e} minha mãe trabalham no hospital."
+     }
+    },
+    "de": {
+     "translation": "und; mit",
+     "example": {
+      "zh": "我爸爸{和}妈妈在医院工作。",
+      "pinyin": "Wǒ bàba {hé} māma zài yīyuàn gōngzuò.",
+      "text": "Mein Vater {und} meine Mutter arbeiten im Krankenhaus."
+     }
+    },
+    "it": {
+     "translation": "e; con",
+     "example": {
+      "zh": "我爸爸{和}妈妈在医院工作。",
+      "pinyin": "Wǒ bàba {hé} māma zài yīyuàn gōngzuò.",
+      "text": "Mio padre {e} mia madre lavorano in ospedale."
+     }
+    }
+   },
+   "tts": "河"
+  },
+  {
+   "chars": "都",
+   "pinyin": "dōu",
+   "ipa": "toʊ˥",
+   "labels": [
+    "adverbs"
+   ],
+   "lang": {
+    "es": {
+     "translation": "todos; todas",
+     "example": {
+      "zh": "我们{都}是学生。",
+      "pinyin": "Wǒmen {dōu} shì xuésheng.",
+      "text": "{Todos} somos estudiantes."
+     }
+    },
+    "en": {
+     "translation": "all; both",
+     "example": {
+      "zh": "我们{都}是学生。",
+      "pinyin": "Wǒmen {dōu} shì xuésheng.",
+      "text": "We are {all} students."
+     }
+    },
+    "fr": {
+     "translation": "tous; toutes",
+     "example": {
+      "zh": "我们{都}是学生。",
+      "pinyin": "Wǒmen {dōu} shì xuésheng.",
+      "text": "Nous sommes {tous} étudiants."
+     }
+    },
+    "pt": {
+     "translation": "todos; todas",
+     "example": {
+      "zh": "我们{都}是学生。",
+      "pinyin": "Wǒmen {dōu} shì xuésheng.",
+      "text": "{Todos} somos estudantes."
+     }
+    },
+    "de": {
+     "translation": "alle",
+     "example": {
+      "zh": "我们{都}是学生。",
+      "pinyin": "Wǒmen {dōu} shì xuésheng.",
+      "text": "Wir sind {alle} Studenten."
+     }
+    },
+    "it": {
+     "translation": "tutti; tutte",
+     "example": {
+      "zh": "我们{都}是学生。",
+      "pinyin": "Wǒmen {dōu} shì xuésheng.",
+      "text": "Siamo {tutti} studenti."
+     }
+    }
+   },
+   "tts": "兜"
+  },
+  {
+   "chars": "很",
+   "pinyin": "hěn",
+   "ipa": "xən˧˩˧",
+   "labels": [
+    "adverbs"
+   ],
+   "lang": {
+    "es": {
+     "translation": "muy",
+     "example": {
+      "zh": "中国{很}大。",
+      "pinyin": "Zhōngguó {hěn} dà.",
+      "text": "China es {muy} grande."
+     }
+    },
+    "en": {
+     "translation": "very",
+     "example": {
+      "zh": "中国{很}大。",
+      "pinyin": "Zhōngguó {hěn} dà.",
+      "text": "China is {very} big."
+     }
+    },
+    "fr": {
+     "translation": "très",
+     "example": {
+      "zh": "中国{很}大。",
+      "pinyin": "Zhōngguó {hěn} dà.",
+      "text": "La Chine est {très} grande."
+     }
+    },
+    "pt": {
+     "translation": "muito",
+     "example": {
+      "zh": "中国{很}大。",
+      "pinyin": "Zhōngguó {hěn} dà.",
+      "text": "A China é {muito} grande."
+     }
+    },
+    "de": {
+     "translation": "sehr",
+     "example": {
+      "zh": "中国{很}大。",
+      "pinyin": "Zhōngguó {hěn} dà.",
+      "text": "China ist {sehr} groß."
+     }
+    },
+    "it": {
+     "translation": "molto",
+     "example": {
+      "zh": "中国{很}大。",
+      "pinyin": "Zhōngguó {hěn} dà.",
+      "text": "La Cina è {molto} grande."
+     }
+    }
+   }
+  },
+  {
+   "chars": "漂亮",
+   "pinyin": "piàoliang",
+   "ipa": "pʰjɑʊ˥˩ ljɑŋ",
+   "labels": [
+    "adjectives"
+   ],
+   "lang": {
+    "es": {
+     "translation": "guapo; hermoso; bonito",
+     "example": {
+      "zh": "罗莎很{漂亮}。",
+      "pinyin": "Luóshā hěn {piàoliang}.",
+      "text": "Rosa es muy {guapa}."
+     }
+    },
+    "en": {
+     "translation": "beautiful; pretty",
+     "example": {
+      "zh": "罗莎很{漂亮}。",
+      "pinyin": "Luóshā hěn {piàoliang}.",
+      "text": "Rosa is very {pretty}."
+     }
+    },
+    "fr": {
+     "translation": "beau; joli",
+     "example": {
+      "zh": "罗莎很{漂亮}。",
+      "pinyin": "Luóshā hěn {piàoliang}.",
+      "text": "Rosa est très {jolie}."
+     }
+    },
+    "pt": {
+     "translation": "bonito; lindo",
+     "example": {
+      "zh": "罗莎很{漂亮}。",
+      "pinyin": "Luóshā hěn {piàoliang}.",
+      "text": "Rosa é muito {bonita}."
+     }
+    },
+    "de": {
+     "translation": "schön; hübsch",
+     "example": {
+      "zh": "罗莎很{漂亮}。",
+      "pinyin": "Luóshā hěn {piàoliang}.",
+      "text": "Rosa ist sehr {hübsch}."
+     }
+    },
+    "it": {
+     "translation": "bello; carino",
+     "example": {
+      "zh": "罗莎很{漂亮}。",
+      "pinyin": "Luóshā hěn {piàoliang}.",
+      "text": "Rosa è molto {bella}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "做",
+   "pinyin": "zuò",
+   "ipa": "tswɔ˥˩",
+   "labels": [
+    "verbs"
+   ],
+   "lang": {
+    "es": {
+     "translation": "hacer",
+     "example": {
+      "zh": "你{做}什么工作？",
+      "pinyin": "Nǐ {zuò} shénme gōngzuò?",
+      "text": "¿Qué trabajo {haces}?"
+     }
+    },
+    "en": {
+     "translation": "to do; to make",
+     "example": {
+      "zh": "你{做}什么工作？",
+      "pinyin": "Nǐ {zuò} shénme gōngzuò?",
+      "text": "What job do you {do}?"
+     }
+    },
+    "fr": {
+     "translation": "faire",
+     "example": {
+      "zh": "你{做}什么工作？",
+      "pinyin": "Nǐ {zuò} shénme gōngzuò?",
+      "text": "Quel travail {fais}-tu ?"
+     }
+    },
+    "pt": {
+     "translation": "fazer",
+     "example": {
+      "zh": "你{做}什么工作？",
+      "pinyin": "Nǐ {zuò} shénme gōngzuò?",
+      "text": "Que trabalho você {faz}?"
+     }
+    },
+    "de": {
+     "translation": "machen; tun",
+     "example": {
+      "zh": "你{做}什么工作？",
+      "pinyin": "Nǐ {zuò} shénme gōngzuò?",
+      "text": "Was {machst} du beruflich?"
+     }
+    },
+    "it": {
+     "translation": "fare",
+     "example": {
+      "zh": "你{做}什么工作？",
+      "pinyin": "Nǐ {zuò} shénme gōngzuò?",
+      "text": "Che lavoro {fai}?"
+     }
+    }
+   }
+  },
+  {
+   "chars": "护士",
+   "pinyin": "hùshi",
+   "ipa": "xu˥˩ ʂɨ",
+   "labels": [
+    "nouns",
+    "people",
+    "professions"
+   ],
+   "lang": {
+    "es": {
+     "translation": "enfermero",
+     "example": {
+      "zh": "我妹妹是{护士}。",
+      "pinyin": "Wǒ mèimei shì {hùshi}.",
+      "text": "Mi hermana menor es {enfermera}."
+     }
+    },
+    "en": {
+     "translation": "nurse",
+     "example": {
+      "zh": "我妹妹是{护士}。",
+      "pinyin": "Wǒ mèimei shì {hùshi}.",
+      "text": "My younger sister is a {nurse}."
+     }
+    },
+    "fr": {
+     "translation": "infirmier",
+     "example": {
+      "zh": "我妹妹是{护士}。",
+      "pinyin": "Wǒ mèimei shì {hùshi}.",
+      "text": "Ma petite sœur est {infirmière}."
+     }
+    },
+    "pt": {
+     "translation": "enfermeiro",
+     "example": {
+      "zh": "我妹妹是{护士}。",
+      "pinyin": "Wǒ mèimei shì {hùshi}.",
+      "text": "Minha irmã mais nova é {enfermeira}."
+     }
+    },
+    "de": {
+     "translation": "Krankenpfleger",
+     "example": {
+      "zh": "我妹妹是{护士}。",
+      "pinyin": "Wǒ mèimei shì {hùshi}.",
+      "text": "Meine jüngere Schwester ist {Krankenpflegerin}."
+     }
+    },
+    "it": {
+     "translation": "infermiere",
+     "example": {
+      "zh": "我妹妹是{护士}。",
+      "pinyin": "Wǒ mèimei shì {hùshi}.",
+      "text": "Mia sorella minore è {infermiera}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "忙",
+   "pinyin": "máng",
+   "ipa": "mɑŋ˧˥",
+   "labels": [
+    "adjectives"
+   ],
+   "lang": {
+    "es": {
+     "translation": "ocupado",
+     "example": {
+      "zh": "我妈妈很{忙}。",
+      "pinyin": "Wǒ māma hěn {máng}.",
+      "text": "Mi madre está muy {ocupada}."
+     }
+    },
+    "en": {
+     "translation": "busy",
+     "example": {
+      "zh": "我妈妈很{忙}。",
+      "pinyin": "Wǒ māma hěn {máng}.",
+      "text": "My mother is very {busy}."
+     }
+    },
+    "fr": {
+     "translation": "occupé",
+     "example": {
+      "zh": "我妈妈很{忙}。",
+      "pinyin": "Wǒ māma hěn {máng}.",
+      "text": "Ma mère est très {occupée}."
+     }
+    },
+    "pt": {
+     "translation": "ocupado",
+     "example": {
+      "zh": "我妈妈很{忙}。",
+      "pinyin": "Wǒ māma hěn {máng}.",
+      "text": "Minha mãe está muito {ocupada}."
+     }
+    },
+    "de": {
+     "translation": "beschäftigt",
+     "example": {
+      "zh": "我妈妈很{忙}。",
+      "pinyin": "Wǒ māma hěn {máng}.",
+      "text": "Meine Mutter ist sehr {beschäftigt}."
+     }
+    },
+    "it": {
+     "translation": "occupato",
+     "example": {
+      "zh": "我妈妈很{忙}。",
+      "pinyin": "Wǒ māma hěn {máng}.",
+      "text": "Mia madre è molto {occupata}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "罗莎",
+   "pinyin": "Luóshā",
+   "ipa": "lwɔ˧˥ ʂa˥",
+   "labels": [
+    "names"
+   ],
+   "lang": {
+    "es": {
+     "translation": "Rosa",
+     "example": {
+      "zh": "{罗莎}是我朋友。",
+      "pinyin": "{Luóshā} shì wǒ péngyou.",
+      "text": "{Rosa} es mi amiga."
+     }
+    },
+    "en": {
+     "translation": "Rosa",
+     "example": {
+      "zh": "{罗莎}是我朋友。",
+      "pinyin": "{Luóshā} shì wǒ péngyou.",
+      "text": "{Rosa} is my friend."
+     }
+    },
+    "fr": {
+     "translation": "Rosa",
+     "example": {
+      "zh": "{罗莎}是我朋友。",
+      "pinyin": "{Luóshā} shì wǒ péngyou.",
+      "text": "{Rosa} est mon amie."
+     }
+    },
+    "pt": {
+     "translation": "Rosa",
+     "example": {
+      "zh": "{罗莎}是我朋友。",
+      "pinyin": "{Luóshā} shì wǒ péngyou.",
+      "text": "{Rosa} é minha amiga."
+     }
+    },
+    "de": {
+     "translation": "Rosa",
+     "example": {
+      "zh": "{罗莎}是我朋友。",
+      "pinyin": "{Luóshā} shì wǒ péngyou.",
+      "text": "{Rosa} ist meine Freundin."
+     }
+    },
+    "it": {
+     "translation": "Rosa",
+     "example": {
+      "zh": "{罗莎}是我朋友。",
+      "pinyin": "{Luóshā} shì wǒ péngyou.",
+      "text": "{Rosa} è mia amica."
+     }
+    }
+   },
+   "tts": "罗沙"
+  },
+  {
+   "chars": "教师",
+   "pinyin": "jiàoshī",
+   "ipa": "tɕjɑʊ˥˩ ʂɨ˥",
+   "labels": [
+    "nouns",
+    "people",
+    "professions"
+   ],
+   "lang": {
+    "es": {
+     "translation": "profesor; maestro",
+     "example": {
+      "zh": "我哥哥是汉语{教师}。",
+      "pinyin": "Wǒ gēge shì Hànyǔ {jiàoshī}.",
+      "text": "Mi hermano mayor es {profesor} de chino."
+     }
+    },
+    "en": {
+     "translation": "teacher",
+     "example": {
+      "zh": "我哥哥是汉语{教师}。",
+      "pinyin": "Wǒ gēge shì Hànyǔ {jiàoshī}.",
+      "text": "My older brother is a Chinese {teacher}."
+     }
+    },
+    "fr": {
+     "translation": "enseignant",
+     "example": {
+      "zh": "我哥哥是汉语{教师}。",
+      "pinyin": "Wǒ gēge shì Hànyǔ {jiàoshī}.",
+      "text": "Mon grand frère est {enseignant} de chinois."
+     }
+    },
+    "pt": {
+     "translation": "professor; docente",
+     "example": {
+      "zh": "我哥哥是汉语{教师}。",
+      "pinyin": "Wǒ gēge shì Hànyǔ {jiàoshī}.",
+      "text": "Meu irmão mais velho é {professor} de chinês."
+     }
+    },
+    "de": {
+     "translation": "Lehrer",
+     "example": {
+      "zh": "我哥哥是汉语{教师}。",
+      "pinyin": "Wǒ gēge shì Hànyǔ {jiàoshī}.",
+      "text": "Mein älterer Bruder ist {Lehrer} für Chinesisch."
+     }
+    },
+    "it": {
+     "translation": "insegnante; maestro",
+     "example": {
+      "zh": "我哥哥是汉语{教师}。",
+      "pinyin": "Wǒ gēge shì Hànyǔ {jiàoshī}.",
+      "text": "Mio fratello maggiore è {insegnante} di cinese."
+     }
+    }
+   }
+  },
+  {
+   "chars": "工程师",
+   "pinyin": "gōngchéngshī",
+   "ipa": "kʊŋ˥ ʈʂʰɤŋ˧˥ ʂɨ˥",
+   "labels": [
+    "nouns",
+    "people",
+    "professions"
+   ],
+   "lang": {
+    "es": {
+     "translation": "ingeniero",
+     "example": {
+      "zh": "我叔叔是{工程师}。",
+      "pinyin": "Wǒ shūshu shì {gōngchéngshī}.",
+      "text": "Mi tío es {ingeniero}."
+     }
+    },
+    "en": {
+     "translation": "engineer",
+     "example": {
+      "zh": "我叔叔是{工程师}。",
+      "pinyin": "Wǒ shūshu shì {gōngchéngshī}.",
+      "text": "My uncle is an {engineer}."
+     }
+    },
+    "fr": {
+     "translation": "ingénieur",
+     "example": {
+      "zh": "我叔叔是{工程师}。",
+      "pinyin": "Wǒ shūshu shì {gōngchéngshī}.",
+      "text": "Mon oncle est {ingénieur}."
+     }
+    },
+    "pt": {
+     "translation": "engenheiro",
+     "example": {
+      "zh": "我叔叔是{工程师}。",
+      "pinyin": "Wǒ shūshu shì {gōngchéngshī}.",
+      "text": "Meu tio é {engenheiro}."
+     }
+    },
+    "de": {
+     "translation": "Ingenieur",
+     "example": {
+      "zh": "我叔叔是{工程师}。",
+      "pinyin": "Wǒ shūshu shì {gōngchéngshī}.",
+      "text": "Mein Onkel ist {Ingenieur}."
+     }
+    },
+    "it": {
+     "translation": "ingegnere",
+     "example": {
+      "zh": "我叔叔是{工程师}。",
+      "pinyin": "Wǒ shūshu shì {gōngchéngshī}.",
+      "text": "Mio zio è {ingegnere}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "经理",
+   "pinyin": "jīnglǐ",
+   "ipa": "tɕiŋ˥ li˧˩˧",
+   "labels": [
+    "nouns",
+    "people",
+    "professions"
+   ],
+   "lang": {
+    "es": {
+     "translation": "gerente; administrador",
+     "example": {
+      "zh": "我爸爸是{经理}。",
+      "pinyin": "Wǒ bàba shì {jīnglǐ}.",
+      "text": "Mi padre es {gerente}."
+     }
+    },
+    "en": {
+     "translation": "manager",
+     "example": {
+      "zh": "我爸爸是{经理}。",
+      "pinyin": "Wǒ bàba shì {jīnglǐ}.",
+      "text": "My father is a {manager}."
+     }
+    },
+    "fr": {
+     "translation": "directeur; gérant",
+     "example": {
+      "zh": "我爸爸是{经理}。",
+      "pinyin": "Wǒ bàba shì {jīnglǐ}.",
+      "text": "Mon père est {directeur}."
+     }
+    },
+    "pt": {
+     "translation": "gerente; administrador",
+     "example": {
+      "zh": "我爸爸是{经理}。",
+      "pinyin": "Wǒ bàba shì {jīnglǐ}.",
+      "text": "Meu pai é {gerente}."
+     }
+    },
+    "de": {
+     "translation": "Manager; Geschäftsführer",
+     "example": {
+      "zh": "我爸爸是{经理}。",
+      "pinyin": "Wǒ bàba shì {jīnglǐ}.",
+      "text": "Mein Vater ist {Manager}."
+     }
+    },
+    "it": {
+     "translation": "direttore; manager",
+     "example": {
+      "zh": "我爸爸是{经理}。",
+      "pinyin": "Wǒ bàba shì {jīnglǐ}.",
+      "text": "Mio padre è {direttore}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "律师",
+   "pinyin": "lǜshī",
+   "ipa": "ly˥˩ ʂɨ˥",
+   "labels": [
+    "nouns",
+    "people",
+    "professions"
+   ],
+   "lang": {
+    "es": {
+     "translation": "abogado",
+     "example": {
+      "zh": "玛丽亚是{律师}。",
+      "pinyin": "Mǎlìyà shì {lǜshī}.",
+      "text": "María es {abogada}."
+     }
+    },
+    "en": {
+     "translation": "lawyer",
+     "example": {
+      "zh": "玛丽亚是{律师}。",
+      "pinyin": "Mǎlìyà shì {lǜshī}.",
+      "text": "Maria is a {lawyer}."
+     }
+    },
+    "fr": {
+     "translation": "avocat",
+     "example": {
+      "zh": "玛丽亚是{律师}。",
+      "pinyin": "Mǎlìyà shì {lǜshī}.",
+      "text": "Maria est {avocate}."
+     }
+    },
+    "pt": {
+     "translation": "advogado",
+     "example": {
+      "zh": "玛丽亚是{律师}。",
+      "pinyin": "Mǎlìyà shì {lǜshī}.",
+      "text": "Maria é {advogada}."
+     }
+    },
+    "de": {
+     "translation": "Rechtsanwalt; Anwalt",
+     "example": {
+      "zh": "玛丽亚是{律师}。",
+      "pinyin": "Mǎlìyà shì {lǜshī}.",
+      "text": "Maria ist {Anwältin}."
+     }
+    },
+    "it": {
+     "translation": "avvocato",
+     "example": {
+      "zh": "玛丽亚是{律师}。",
+      "pinyin": "Mǎlìyà shì {lǜshī}.",
+      "text": "Maria è {avvocata}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "记者",
+   "pinyin": "jìzhě",
+   "ipa": "tɕi˥˩ ʈʂɤ˧˩˧",
+   "labels": [
+    "nouns",
+    "people",
+    "professions"
+   ],
+   "lang": {
+    "es": {
+     "translation": "periodista",
+     "example": {
+      "zh": "李芳是{记者}。",
+      "pinyin": "Lǐ Fāng shì {jìzhě}.",
+      "text": "Li Fang es {periodista}."
+     }
+    },
+    "en": {
+     "translation": "journalist; reporter",
+     "example": {
+      "zh": "李芳是{记者}。",
+      "pinyin": "Lǐ Fāng shì {jìzhě}.",
+      "text": "Li Fang is a {journalist}."
+     }
+    },
+    "fr": {
+     "translation": "journaliste",
+     "example": {
+      "zh": "李芳是{记者}。",
+      "pinyin": "Lǐ Fāng shì {jìzhě}.",
+      "text": "Li Fang est {journaliste}."
+     }
+    },
+    "pt": {
+     "translation": "jornalista",
+     "example": {
+      "zh": "李芳是{记者}。",
+      "pinyin": "Lǐ Fāng shì {jìzhě}.",
+      "text": "Li Fang é {jornalista}."
+     }
+    },
+    "de": {
+     "translation": "Journalist",
+     "example": {
+      "zh": "李芳是{记者}。",
+      "pinyin": "Lǐ Fāng shì {jìzhě}.",
+      "text": "Li Fang ist {Journalistin}."
+     }
+    },
+    "it": {
+     "translation": "giornalista",
+     "example": {
+      "zh": "李芳是{记者}。",
+      "pinyin": "Lǐ Fāng shì {jìzhě}.",
+      "text": "Li Fang è {giornalista}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "编辑",
+   "pinyin": "biānjí",
+   "ipa": "pjɛn˥ tɕi˧˥",
+   "labels": [
+    "nouns",
+    "people",
+    "professions"
+   ],
+   "lang": {
+    "es": {
+     "translation": "editor",
+     "example": {
+      "zh": "我姐姐是{编辑}。",
+      "pinyin": "Wǒ jiějie shì {biānjí}.",
+      "text": "Mi hermana mayor es {editora}."
+     }
+    },
+    "en": {
+     "translation": "editor",
+     "example": {
+      "zh": "我姐姐是{编辑}。",
+      "pinyin": "Wǒ jiějie shì {biānjí}.",
+      "text": "My older sister is an {editor}."
+     }
+    },
+    "fr": {
+     "translation": "éditeur",
+     "example": {
+      "zh": "我姐姐是{编辑}。",
+      "pinyin": "Wǒ jiějie shì {biānjí}.",
+      "text": "Ma grande sœur est {éditrice}."
+     }
+    },
+    "pt": {
+     "translation": "editor",
+     "example": {
+      "zh": "我姐姐是{编辑}。",
+      "pinyin": "Wǒ jiějie shì {biānjí}.",
+      "text": "Minha irmã mais velha é {editora}."
+     }
+    },
+    "de": {
+     "translation": "Redakteur; Lektor",
+     "example": {
+      "zh": "我姐姐是{编辑}。",
+      "pinyin": "Wǒ jiějie shì {biānjí}.",
+      "text": "Meine ältere Schwester ist {Redakteurin}."
+     }
+    },
+    "it": {
+     "translation": "redattore; editor",
+     "example": {
+      "zh": "我姐姐是{编辑}。",
+      "pinyin": "Wǒ jiějie shì {biānjí}.",
+      "text": "Mia sorella maggiore è {redattrice}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "演员",
+   "pinyin": "yǎnyuán",
+   "ipa": "jɛn˧˩˧ ɥœn˧˥",
+   "labels": [
+    "nouns",
+    "people",
+    "professions"
+   ],
+   "lang": {
+    "es": {
+     "translation": "actor",
+     "example": {
+      "zh": "我阿姨是{演员}。",
+      "pinyin": "Wǒ āyí shì {yǎnyuán}.",
+      "text": "Mi tía es {actriz}."
+     }
+    },
+    "en": {
+     "translation": "actor",
+     "example": {
+      "zh": "我阿姨是{演员}。",
+      "pinyin": "Wǒ āyí shì {yǎnyuán}.",
+      "text": "My aunt is an {actress}."
+     }
+    },
+    "fr": {
+     "translation": "acteur",
+     "example": {
+      "zh": "我阿姨是{演员}。",
+      "pinyin": "Wǒ āyí shì {yǎnyuán}.",
+      "text": "Ma tante est {actrice}."
+     }
+    },
+    "pt": {
+     "translation": "ator",
+     "example": {
+      "zh": "我阿姨是{演员}。",
+      "pinyin": "Wǒ āyí shì {yǎnyuán}.",
+      "text": "Minha tia é {atriz}."
+     }
+    },
+    "de": {
+     "translation": "Schauspieler",
+     "example": {
+      "zh": "我阿姨是{演员}。",
+      "pinyin": "Wǒ āyí shì {yǎnyuán}.",
+      "text": "Meine Tante ist {Schauspielerin}."
+     }
+    },
+    "it": {
+     "translation": "attore",
+     "example": {
+      "zh": "我阿姨是{演员}。",
+      "pinyin": "Wǒ āyí shì {yǎnyuán}.",
+      "text": "Mia zia è {attrice}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "公务员",
+   "pinyin": "gōngwùyuán",
+   "ipa": "kʊŋ˥ u˥˩ ɥœn˧˥",
+   "labels": [
+    "nouns",
+    "people",
+    "professions"
+   ],
+   "lang": {
+    "es": {
+     "translation": "funcionario",
+     "example": {
+      "zh": "我爷爷是{公务员}。",
+      "pinyin": "Wǒ yéye shì {gōngwùyuán}.",
+      "text": "Mi abuelo es {funcionario}."
+     }
+    },
+    "en": {
+     "translation": "civil servant",
+     "example": {
+      "zh": "我爷爷是{公务员}。",
+      "pinyin": "Wǒ yéye shì {gōngwùyuán}.",
+      "text": "My grandfather is a {civil servant}."
+     }
+    },
+    "fr": {
+     "translation": "fonctionnaire",
+     "example": {
+      "zh": "我爷爷是{公务员}。",
+      "pinyin": "Wǒ yéye shì {gōngwùyuán}.",
+      "text": "Mon grand-père est {fonctionnaire}."
+     }
+    },
+    "pt": {
+     "translation": "funcionário público",
+     "example": {
+      "zh": "我爷爷是{公务员}。",
+      "pinyin": "Wǒ yéye shì {gōngwùyuán}.",
+      "text": "Meu avô é {funcionário público}."
+     }
+    },
+    "de": {
+     "translation": "Beamter",
+     "example": {
+      "zh": "我爷爷是{公务员}。",
+      "pinyin": "Wǒ yéye shì {gōngwùyuán}.",
+      "text": "Mein Großvater ist {Beamter}."
+     }
+    },
+    "it": {
+     "translation": "funzionario",
+     "example": {
+      "zh": "我爷爷是{公务员}。",
+      "pinyin": "Wǒ yéye shì {gōngwùyuán}.",
+      "text": "Mio nonno è {funzionario}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "运动员",
+   "pinyin": "yùndòngyuán",
+   "ipa": "yn˥˩ tʊŋ˥˩ ɥœn˧˥",
+   "labels": [
+    "nouns",
+    "people",
+    "professions"
+   ],
+   "lang": {
+    "es": {
+     "translation": "deportista; atleta",
+     "example": {
+      "zh": "我弟弟是{运动员}。",
+      "pinyin": "Wǒ dìdi shì {yùndòngyuán}.",
+      "text": "Mi hermano menor es {deportista}."
+     }
+    },
+    "en": {
+     "translation": "athlete",
+     "example": {
+      "zh": "我弟弟是{运动员}。",
+      "pinyin": "Wǒ dìdi shì {yùndòngyuán}.",
+      "text": "My younger brother is an {athlete}."
+     }
+    },
+    "fr": {
+     "translation": "sportif; athlète",
+     "example": {
+      "zh": "我弟弟是{运动员}。",
+      "pinyin": "Wǒ dìdi shì {yùndòngyuán}.",
+      "text": "Mon petit frère est {sportif}."
+     }
+    },
+    "pt": {
+     "translation": "atleta; desportista",
+     "example": {
+      "zh": "我弟弟是{运动员}。",
+      "pinyin": "Wǒ dìdi shì {yùndòngyuán}.",
+      "text": "Meu irmão mais novo é {atleta}."
+     }
+    },
+    "de": {
+     "translation": "Sportler; Athlet",
+     "example": {
+      "zh": "我弟弟是{运动员}。",
+      "pinyin": "Wǒ dìdi shì {yùndòngyuán}.",
+      "text": "Mein jüngerer Bruder ist {Sportler}."
+     }
+    },
+    "it": {
+     "translation": "sportivo; atleta",
+     "example": {
+      "zh": "我弟弟是{运动员}。",
+      "pinyin": "Wǒ dìdi shì {yùndòngyuán}.",
+      "text": "Mio fratello minore è {sportivo}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "职员",
+   "pinyin": "zhíyuán",
+   "ipa": "ʈʂɨ˧˥ ɥœn˧˥",
+   "labels": [
+    "nouns",
+    "people",
+    "professions"
+   ],
+   "lang": {
+    "es": {
+     "translation": "empleado",
+     "example": {
+      "zh": "王大伟是{职员}。",
+      "pinyin": "Wáng Dàwěi shì {zhíyuán}.",
+      "text": "Wang Dawei es {empleado}."
+     }
+    },
+    "en": {
+     "translation": "employee; office worker",
+     "example": {
+      "zh": "王大伟是{职员}。",
+      "pinyin": "Wáng Dàwěi shì {zhíyuán}.",
+      "text": "Wang Dawei is an {employee}."
+     }
+    },
+    "fr": {
+     "translation": "employé",
+     "example": {
+      "zh": "王大伟是{职员}。",
+      "pinyin": "Wáng Dàwěi shì {zhíyuán}.",
+      "text": "Wang Dawei est {employé}."
+     }
+    },
+    "pt": {
+     "translation": "empregado; funcionário",
+     "example": {
+      "zh": "王大伟是{职员}。",
+      "pinyin": "Wáng Dàwěi shì {zhíyuán}.",
+      "text": "Wang Dawei é {funcionário}."
+     }
+    },
+    "de": {
+     "translation": "Angestellter",
+     "example": {
+      "zh": "王大伟是{职员}。",
+      "pinyin": "Wáng Dàwěi shì {zhíyuán}.",
+      "text": "Wang Dawei ist {Angestellter}."
+     }
+    },
+    "it": {
+     "translation": "impiegato",
+     "example": {
+      "zh": "王大伟是{职员}。",
+      "pinyin": "Wáng Dàwěi shì {zhíyuán}.",
+      "text": "Wang Dawei è {impiegato}."
      }
     }
    }
