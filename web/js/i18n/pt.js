@@ -62,4 +62,5 @@ export default {
   rankSum: (n, a, b) => `${n} cartões · ${a} vistos · ${b} com memória baixa`,
   tagHint: "Toque numa ou mais etiquetas ou listas para ver os seus cartões. #all mostra todos por ordem aleatória.",
   loadError: "Não foi possível carregar o baralho (deck.json).",
+  deckInfo: (date) => `Última atualização: ${date}`,
 };

@@ -62,4 +62,5 @@ export default {
   rankSum: (n, a, b) => `${n} cards · ${a} seen · ${b} low`,
   tagHint: "Tap one or more labels or lists to see their cards. #all shows every card in random order.",
   loadError: "Could not load the deck (deck.json).",
+  deckInfo: (date) => `Last updated on ${date}`,
 };

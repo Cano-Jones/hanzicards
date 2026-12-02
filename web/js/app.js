@@ -19,7 +19,9 @@ async function init() {
     $('hint').textContent = t('loadError');
     return;
   }
-  $('version').textContent = `deck ${deck.version}`;
+  // build.json is written when the site is published (time of the commit); locally there is none, so the deck's date is used
+  const build = await fetch('build.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  deck.stamp = build?.updated || deck.updated;
   loadState(deck, { buildIndex });
   applyUiTexts();
   showCard(pickNext(), false);

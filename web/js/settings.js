@@ -46,6 +46,11 @@ export function renderSettings() {
     lists.map((l) => `<button type="button" class="chip star${settings.lists.includes(l.id) ? ' on' : ''}" data-slist="${l.id}">★ ${esc(l.name)}</button>`).join('');
   renderAudioSettings();
   $('active-count').textContent = t('active', activeCards().length, deck.cards.filter((c) => c.lang[settings.lang]).length);
+  // Date of the last update of the app (or of the deck, when run locally), in the device's time zone and the interface language
+  const when = deck.stamp ? new Date(deck.stamp) : null;
+  $('version').textContent = when && !isNaN(when)
+    ? t('deckInfo', when.toLocaleString(uiLang(), { dateStyle: 'medium', timeStyle: 'short' }))
+    : '';
 }
 // A change that alters which cards are active, or how the card looks
 function applySettings() {

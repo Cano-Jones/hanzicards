@@ -62,4 +62,5 @@ export default {
   rankSum: (n, a, b) => `${n} carte · ${a} viste · ${b} basse`,
   tagHint: "Tocca una o più etichette o liste per vedere le loro carte. #all mostra tutte le carte in ordine casuale.",
   loadError: "Impossibile caricare il mazzo (deck.json).",
+  deckInfo: (date) => `Ultimo aggiornamento: ${date}`,
 };

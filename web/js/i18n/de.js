@@ -62,4 +62,5 @@ export default {
   rankSum: (n, a, b) => `${n} Karten · ${a} gesehen · ${b} niedrig`,
   tagHint: "Tippe auf ein oder mehrere Labels oder Listen, um ihre Karten zu sehen. #all zeigt alle Karten in zufälliger Reihenfolge.",
   loadError: "Das Kartenset (deck.json) konnte nicht geladen werden.",
+  deckInfo: (date) => `Zuletzt aktualisiert: ${date}`,
 };

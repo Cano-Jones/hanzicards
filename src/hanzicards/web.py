@@ -2,6 +2,7 @@
 character, and the design constants (so the app never duplicates colors or texts)."""
 import hashlib
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 from .config import COLORS, DEFAULT_LANG, MOUNTAINS, field_texts
@@ -22,5 +23,17 @@ def write_deck_json(cards: list[Card], folder: Path, default_lang: str, texts: d
     data["version"] = hashlib.md5(json.dumps(data, sort_keys=True).encode()).hexdigest()[:8]
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / "deck.json"
+    data["updated"] = _updated(path, data["version"])
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return path
+
+
+def _updated(path: Path, version: str) -> str:
+    """UTC time (ISO 8601) of the last change of the deck: kept while the content (its version) is the same."""
+    try:
+        old = json.loads(path.read_text(encoding="utf-8"))
+        if old.get("version") == version and old.get("updated"):
+            return old["updated"]
+    except (OSError, ValueError):
+        pass
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

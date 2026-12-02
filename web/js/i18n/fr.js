@@ -62,4 +62,5 @@ export default {
   rankSum: (n, a, b) => `${n} cartes · ${a} vues · ${b} faibles`,
   tagHint: "Touchez une ou plusieurs étiquettes ou listes pour voir leurs cartes. #all montre toutes les cartes dans un ordre aléatoire.",
   loadError: "Impossible de charger le paquet (deck.json).",
+  deckInfo: (date) => `Dernière mise à jour : ${date}`,
 };

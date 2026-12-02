@@ -62,4 +62,5 @@ export default {
   rankSum: (n, a, b) => `${n} tarjetas · ${a} vistas · ${b} con recuerdo bajo`,
   tagHint: "Toca una o varias etiquetas o listas para ver sus tarjetas. #all muestra todas en orden aleatorio.",
   loadError: "No se pudo cargar el mazo (deck.json).",
+  deckInfo: (date) => `Última actualización: ${date}`,
 };
