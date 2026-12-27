@@ -646,8 +646,7 @@
    "pinyin": "Xībānyá",
    "ipa": "ɕi˥ pan˥ ja˧˥",
    "labels": [
-    "countries",
-    "nouns"
+    "countries"
    ],
    "lang": {
     "es": {
@@ -3196,7 +3195,8 @@
       "text": "Elena {insegna} cinese."
      }
     }
-   }
+   },
+   "tts": "交"
   },
   {
    "chars": "大",
@@ -5581,11 +5581,11 @@
      }
     },
     "fr": {
-     "translation": "éditeur",
+     "translation": "rédacteur",
      "example": {
       "zh": "我姐姐是{编辑}。",
       "pinyin": "Wǒ jiějie shì {biānjí}.",
-      "text": "Ma grande sœur est {éditrice}."
+      "text": "Ma grande sœur est {rédactrice}."
      }
     },
     "pt": {
@@ -5850,6 +5850,1177 @@
       "zh": "王大伟是{职员}。",
       "pinyin": "Wáng Dàwěi shì {zhíyuán}.",
       "text": "Wang Dawei è {impiegato}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "的",
+   "pinyin": "de",
+   "ipa": "tɤ",
+   "labels": [
+    "particles"
+   ],
+   "lang": {
+    "es": {
+     "translation": "partícula estructural (de)",
+     "example": {
+      "zh": "这是马丁{的}衣服。",
+      "pinyin": "Zhè shì Mǎdīng {de} yīfu.",
+      "text": "Esta es la ropa {de} Martín."
+     }
+    },
+    "en": {
+     "translation": "structural particle ('s; of)",
+     "example": {
+      "zh": "这是马丁{的}衣服。",
+      "pinyin": "Zhè shì Mǎdīng {de} yīfu.",
+      "text": "These are Martin{'s} clothes."
+     }
+    },
+    "fr": {
+     "translation": "particule structurale (de)",
+     "example": {
+      "zh": "这是马丁{的}衣服。",
+      "pinyin": "Zhè shì Mǎdīng {de} yīfu.",
+      "text": "Ce sont les vêtements {de} Martin."
+     }
+    },
+    "pt": {
+     "translation": "partícula estrutural (de)",
+     "example": {
+      "zh": "这是马丁{的}衣服。",
+      "pinyin": "Zhè shì Mǎdīng {de} yīfu.",
+      "text": "Esta é a roupa {de} Martin."
+     }
+    },
+    "de": {
+     "translation": "Strukturpartikel (von)",
+     "example": {
+      "zh": "这是马丁{的}衣服。",
+      "pinyin": "Zhè shì Mǎdīng {de} yīfu.",
+      "text": "Das ist die Kleidung {von} Martin."
+     }
+    },
+    "it": {
+     "translation": "particella strutturale (di)",
+     "example": {
+      "zh": "这是马丁{的}衣服。",
+      "pinyin": "Zhè shì Mǎdīng {de} yīfu.",
+      "text": "Questi sono i vestiti {di} Martino."
+     }
+    }
+   }
+  },
+  {
+   "chars": "衣服",
+   "pinyin": "yīfu",
+   "ipa": "i˥ fu",
+   "labels": [
+    "nouns",
+    "clothes"
+   ],
+   "lang": {
+    "es": {
+     "translation": "ropa",
+     "example": {
+      "zh": "罗莎的{衣服}很漂亮。",
+      "pinyin": "Luóshā de {yīfu} hěn piàoliang.",
+      "text": "La {ropa} de Rosa es muy bonita."
+     }
+    },
+    "en": {
+     "translation": "clothes",
+     "example": {
+      "zh": "罗莎的{衣服}很漂亮。",
+      "pinyin": "Luóshā de {yīfu} hěn piàoliang.",
+      "text": "Rosa's {clothes} are very pretty."
+     }
+    },
+    "fr": {
+     "translation": "vêtements",
+     "example": {
+      "zh": "罗莎的{衣服}很漂亮。",
+      "pinyin": "Luóshā de {yīfu} hěn piàoliang.",
+      "text": "Les {vêtements} de Rosa sont très jolis."
+     }
+    },
+    "pt": {
+     "translation": "roupa",
+     "example": {
+      "zh": "罗莎的{衣服}很漂亮。",
+      "pinyin": "Luóshā de {yīfu} hěn piàoliang.",
+      "text": "A {roupa} de Rosa é muito bonita."
+     }
+    },
+    "de": {
+     "translation": "Kleidung",
+     "example": {
+      "zh": "罗莎的{衣服}很漂亮。",
+      "pinyin": "Luóshā de {yīfu} hěn piàoliang.",
+      "text": "Die {Kleidung} von Rosa ist sehr schön."
+     }
+    },
+    "it": {
+     "translation": "vestiti",
+     "example": {
+      "zh": "罗莎的{衣服}很漂亮。",
+      "pinyin": "Luóshā de {yīfu} hěn piàoliang.",
+      "text": "I {vestiti} di Rosa sono molto belli."
+     }
+    }
+   }
+  },
+  {
+   "chars": "脏",
+   "pinyin": "zāng",
+   "ipa": "tsɑŋ˥",
+   "labels": [
+    "adjectives"
+   ],
+   "lang": {
+    "es": {
+     "translation": "sucio",
+     "example": {
+      "zh": "我的衣服很{脏}。",
+      "pinyin": "Wǒ de yīfu hěn {zāng}.",
+      "text": "Mi ropa está muy {sucia}."
+     }
+    },
+    "en": {
+     "translation": "dirty",
+     "example": {
+      "zh": "我的衣服很{脏}。",
+      "pinyin": "Wǒ de yīfu hěn {zāng}.",
+      "text": "My clothes are very {dirty}."
+     }
+    },
+    "fr": {
+     "translation": "sale",
+     "example": {
+      "zh": "我的衣服很{脏}。",
+      "pinyin": "Wǒ de yīfu hěn {zāng}.",
+      "text": "Mes vêtements sont très {sales}."
+     }
+    },
+    "pt": {
+     "translation": "sujo",
+     "example": {
+      "zh": "我的衣服很{脏}。",
+      "pinyin": "Wǒ de yīfu hěn {zāng}.",
+      "text": "Minha roupa está muito {suja}."
+     }
+    },
+    "de": {
+     "translation": "schmutzig",
+     "example": {
+      "zh": "我的衣服很{脏}。",
+      "pinyin": "Wǒ de yīfu hěn {zāng}.",
+      "text": "Meine Kleidung ist sehr {schmutzig}."
+     }
+    },
+    "it": {
+     "translation": "sporco",
+     "example": {
+      "zh": "我的衣服很{脏}。",
+      "pinyin": "Wǒ de yīfu hěn {zāng}.",
+      "text": "I miei vestiti sono molto {sporchi}."
+     }
+    }
+   },
+   "tts": "赃"
+  },
+  {
+   "chars": "别",
+   "pinyin": "bié",
+   "ipa": "pjɛ˧˥",
+   "labels": [
+    "adverbs"
+   ],
+   "lang": {
+    "es": {
+     "translation": "no (imperativo)",
+     "example": {
+      "zh": "{别}说英语！",
+      "pinyin": "{Bié} shuō Yīngyǔ!",
+      "text": "¡{No} hables inglés!"
+     }
+    },
+    "en": {
+     "translation": "don't",
+     "example": {
+      "zh": "{别}说英语！",
+      "pinyin": "{Bié} shuō Yīngyǔ!",
+      "text": "{Don't} speak English!"
+     }
+    },
+    "fr": {
+     "translation": "ne… pas (impératif)",
+     "example": {
+      "zh": "{别}说英语！",
+      "pinyin": "{Bié} shuō Yīngyǔ!",
+      "text": "{Ne parle pas} anglais !"
+     }
+    },
+    "pt": {
+     "translation": "não (imperativo)",
+     "example": {
+      "zh": "{别}说英语！",
+      "pinyin": "{Bié} shuō Yīngyǔ!",
+      "text": "{Não} fale inglês!"
+     }
+    },
+    "de": {
+     "translation": "nicht; kein (Imperativ)",
+     "example": {
+      "zh": "{别}说英语！",
+      "pinyin": "{Bié} shuō Yīngyǔ!",
+      "text": "Sprich {kein} Englisch!"
+     }
+    },
+    "it": {
+     "translation": "non (imperativo)",
+     "example": {
+      "zh": "{别}说英语！",
+      "pinyin": "{Bié} shuō Yīngyǔ!",
+      "text": "{Non} parlare inglese!"
+     }
+    }
+   }
+  },
+  {
+   "chars": "放",
+   "pinyin": "fàng",
+   "ipa": "fɑŋ˥˩",
+   "labels": [
+    "verbs"
+   ],
+   "lang": {
+    "es": {
+     "translation": "poner; colocar",
+     "example": {
+      "zh": "别{放}在这儿！",
+      "pinyin": "Bié {fàng} zài zhèr!",
+      "text": "¡No lo {pongas} aquí!"
+     }
+    },
+    "en": {
+     "translation": "to put; to place",
+     "example": {
+      "zh": "别{放}在这儿！",
+      "pinyin": "Bié {fàng} zài zhèr!",
+      "text": "Don't {put} it here!"
+     }
+    },
+    "fr": {
+     "translation": "mettre; poser",
+     "example": {
+      "zh": "别{放}在这儿！",
+      "pinyin": "Bié {fàng} zài zhèr!",
+      "text": "Ne le {mets} pas ici !"
+     }
+    },
+    "pt": {
+     "translation": "pôr; colocar",
+     "example": {
+      "zh": "别{放}在这儿！",
+      "pinyin": "Bié {fàng} zài zhèr!",
+      "text": "Não {coloque} isso aqui!"
+     }
+    },
+    "de": {
+     "translation": "legen; stellen",
+     "example": {
+      "zh": "别{放}在这儿！",
+      "pinyin": "Bié {fàng} zài zhèr!",
+      "text": "{Leg} es nicht hierher!"
+     }
+    },
+    "it": {
+     "translation": "mettere; posare",
+     "example": {
+      "zh": "别{放}在这儿！",
+      "pinyin": "Bié {fàng} zài zhèr!",
+      "text": "Non lo {mettere} qui!"
+     }
+    }
+   }
+  },
+  {
+   "chars": "这儿",
+   "pinyin": "zhèr",
+   "ipa": "ʈʂɤɻ˥˩",
+   "labels": [
+    "pronouns"
+   ],
+   "lang": {
+    "es": {
+     "translation": "aquí",
+     "example": {
+      "zh": "你的鞋在{这儿}。",
+      "pinyin": "Nǐ de xié zài {zhèr}.",
+      "text": "Tus zapatos están {aquí}."
+     }
+    },
+    "en": {
+     "translation": "here",
+     "example": {
+      "zh": "你的鞋在{这儿}。",
+      "pinyin": "Nǐ de xié zài {zhèr}.",
+      "text": "Your shoes are {here}."
+     }
+    },
+    "fr": {
+     "translation": "ici",
+     "example": {
+      "zh": "你的鞋在{这儿}。",
+      "pinyin": "Nǐ de xié zài {zhèr}.",
+      "text": "Tes chaussures sont {ici}."
+     }
+    },
+    "pt": {
+     "translation": "aqui",
+     "example": {
+      "zh": "你的鞋在{这儿}。",
+      "pinyin": "Nǐ de xié zài {zhèr}.",
+      "text": "Seus sapatos estão {aqui}."
+     }
+    },
+    "de": {
+     "translation": "hier",
+     "example": {
+      "zh": "你的鞋在{这儿}。",
+      "pinyin": "Nǐ de xié zài {zhèr}.",
+      "text": "Deine Schuhe sind {hier}."
+     }
+    },
+    "it": {
+     "translation": "qui",
+     "example": {
+      "zh": "你的鞋在{这儿}。",
+      "pinyin": "Nǐ de xié zài {zhèr}.",
+      "text": "Le tue scarpe sono {qui}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "洗衣机",
+   "pinyin": "xǐyījī",
+   "ipa": "ɕi˧˩˧ i˥ tɕi˥",
+   "labels": [
+    "nouns"
+   ],
+   "lang": {
+    "es": {
+     "translation": "lavadora",
+     "example": {
+      "zh": "脏衣服在{洗衣机}里。",
+      "pinyin": "Zāng yīfu zài {xǐyījī} lǐ.",
+      "text": "La ropa sucia está en la {lavadora}."
+     }
+    },
+    "en": {
+     "translation": "washing machine",
+     "example": {
+      "zh": "脏衣服在{洗衣机}里。",
+      "pinyin": "Zāng yīfu zài {xǐyījī} lǐ.",
+      "text": "The dirty clothes are in the {washing machine}."
+     }
+    },
+    "fr": {
+     "translation": "machine à laver",
+     "example": {
+      "zh": "脏衣服在{洗衣机}里。",
+      "pinyin": "Zāng yīfu zài {xǐyījī} lǐ.",
+      "text": "Les vêtements sales sont dans la {machine à laver}."
+     }
+    },
+    "pt": {
+     "translation": "máquina de lavar",
+     "example": {
+      "zh": "脏衣服在{洗衣机}里。",
+      "pinyin": "Zāng yīfu zài {xǐyījī} lǐ.",
+      "text": "A roupa suja está na {máquina de lavar}."
+     }
+    },
+    "de": {
+     "translation": "Waschmaschine",
+     "example": {
+      "zh": "脏衣服在{洗衣机}里。",
+      "pinyin": "Zāng yīfu zài {xǐyījī} lǐ.",
+      "text": "Die schmutzige Kleidung ist in der {Waschmaschine}."
+     }
+    },
+    "it": {
+     "translation": "lavatrice",
+     "example": {
+      "zh": "脏衣服在{洗衣机}里。",
+      "pinyin": "Zāng yīfu zài {xǐyījī} lǐ.",
+      "text": "I vestiti sporchi sono nella {lavatrice}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "里",
+   "pinyin": "lǐ",
+   "ipa": "li˧˩˧",
+   "labels": [
+    "positions"
+   ],
+   "lang": {
+    "es": {
+     "translation": "dentro de; en",
+     "example": {
+      "zh": "你的裤子在洗衣机{里}。",
+      "pinyin": "Nǐ de kùzi zài xǐyījī {lǐ}.",
+      "text": "Tus pantalones están {dentro de} la lavadora."
+     }
+    },
+    "en": {
+     "translation": "in; inside",
+     "example": {
+      "zh": "你的裤子在洗衣机{里}。",
+      "pinyin": "Nǐ de kùzi zài xǐyījī {lǐ}.",
+      "text": "Your pants are {in} the washing machine."
+     }
+    },
+    "fr": {
+     "translation": "dans; à l'intérieur de",
+     "example": {
+      "zh": "你的裤子在洗衣机{里}。",
+      "pinyin": "Nǐ de kùzi zài xǐyījī {lǐ}.",
+      "text": "Ton pantalon est {dans} la machine à laver."
+     }
+    },
+    "pt": {
+     "translation": "dentro de; em",
+     "example": {
+      "zh": "你的裤子在洗衣机{里}。",
+      "pinyin": "Nǐ de kùzi zài xǐyījī {lǐ}.",
+      "text": "Sua calça está {dentro da} máquina de lavar."
+     }
+    },
+    "de": {
+     "translation": "in; im Inneren",
+     "example": {
+      "zh": "你的裤子在洗衣机{里}。",
+      "pinyin": "Nǐ de kùzi zài xǐyījī {lǐ}.",
+      "text": "Deine Hose ist {in} der Waschmaschine."
+     }
+    },
+    "it": {
+     "translation": "dentro; in",
+     "example": {
+      "zh": "你的裤子在洗衣机{里}。",
+      "pinyin": "Nǐ de kùzi zài xǐyījī {lǐ}.",
+      "text": "I tuoi pantaloni sono {dentro} la lavatrice."
+     }
+    }
+   }
+  },
+  {
+   "chars": "裤子",
+   "pinyin": "kùzi",
+   "ipa": "kʰu˥˩ tsɯ",
+   "labels": [
+    "nouns",
+    "clothes"
+   ],
+   "lang": {
+    "es": {
+     "translation": "pantalones",
+     "example": {
+      "zh": "我弟弟的{裤子}很脏。",
+      "pinyin": "Wǒ dìdi de {kùzi} hěn zāng.",
+      "text": "Los {pantalones} de mi hermano menor están muy sucios."
+     }
+    },
+    "en": {
+     "translation": "pants; trousers",
+     "example": {
+      "zh": "我弟弟的{裤子}很脏。",
+      "pinyin": "Wǒ dìdi de {kùzi} hěn zāng.",
+      "text": "My younger brother's {pants} are very dirty."
+     }
+    },
+    "fr": {
+     "translation": "pantalon",
+     "example": {
+      "zh": "我弟弟的{裤子}很脏。",
+      "pinyin": "Wǒ dìdi de {kùzi} hěn zāng.",
+      "text": "Le {pantalon} de mon petit frère est très sale."
+     }
+    },
+    "pt": {
+     "translation": "calça",
+     "example": {
+      "zh": "我弟弟的{裤子}很脏。",
+      "pinyin": "Wǒ dìdi de {kùzi} hěn zāng.",
+      "text": "A {calça} do meu irmão mais novo está muito suja."
+     }
+    },
+    "de": {
+     "translation": "Hose",
+     "example": {
+      "zh": "我弟弟的{裤子}很脏。",
+      "pinyin": "Wǒ dìdi de {kùzi} hěn zāng.",
+      "text": "Die {Hose} meines jüngeren Bruders ist sehr schmutzig."
+     }
+    },
+    "it": {
+     "translation": "pantaloni",
+     "example": {
+      "zh": "我弟弟的{裤子}很脏。",
+      "pinyin": "Wǒ dìdi de {kùzi} hěn zāng.",
+      "text": "I {pantaloni} di mio fratello minore sono molto sporchi."
+     }
+    }
+   }
+  },
+  {
+   "chars": "夹克衫",
+   "pinyin": "jiākèshān",
+   "ipa": "tɕja˥ kʰɤ˥˩ ʂan˥",
+   "labels": [
+    "nouns",
+    "clothes"
+   ],
+   "lang": {
+    "es": {
+     "translation": "chaqueta; cazadora",
+     "example": {
+      "zh": "你的{夹克衫}在哪儿？",
+      "pinyin": "Nǐ de {jiākèshān} zài nǎr?",
+      "text": "¿Dónde está tu {chaqueta}?"
+     }
+    },
+    "en": {
+     "translation": "jacket",
+     "example": {
+      "zh": "你的{夹克衫}在哪儿？",
+      "pinyin": "Nǐ de {jiākèshān} zài nǎr?",
+      "text": "Where is your {jacket}?"
+     }
+    },
+    "fr": {
+     "translation": "blouson; veste",
+     "example": {
+      "zh": "你的{夹克衫}在哪儿？",
+      "pinyin": "Nǐ de {jiākèshān} zài nǎr?",
+      "text": "Où est ton {blouson} ?"
+     }
+    },
+    "pt": {
+     "translation": "jaqueta",
+     "example": {
+      "zh": "你的{夹克衫}在哪儿？",
+      "pinyin": "Nǐ de {jiākèshān} zài nǎr?",
+      "text": "Onde está sua {jaqueta}?"
+     }
+    },
+    "de": {
+     "translation": "Jacke",
+     "example": {
+      "zh": "你的{夹克衫}在哪儿？",
+      "pinyin": "Nǐ de {jiākèshān} zài nǎr?",
+      "text": "Wo ist deine {Jacke}?"
+     }
+    },
+    "it": {
+     "translation": "giubbotto; giacca",
+     "example": {
+      "zh": "你的{夹克衫}在哪儿？",
+      "pinyin": "Nǐ de {jiākèshān} zài nǎr?",
+      "text": "Dov'è il tuo {giubbotto}?"
+     }
+    }
+   }
+  },
+  {
+   "chars": "大衣",
+   "pinyin": "dàyī",
+   "ipa": "ta˥˩ i˥",
+   "labels": [
+    "nouns",
+    "clothes"
+   ],
+   "lang": {
+    "es": {
+     "translation": "abrigo",
+     "example": {
+      "zh": "这是谁的{大衣}？",
+      "pinyin": "Zhè shì shéi de {dàyī}?",
+      "text": "¿De quién es este {abrigo}?"
+     }
+    },
+    "en": {
+     "translation": "coat; overcoat",
+     "example": {
+      "zh": "这是谁的{大衣}？",
+      "pinyin": "Zhè shì shéi de {dàyī}?",
+      "text": "Whose {coat} is this?"
+     }
+    },
+    "fr": {
+     "translation": "manteau",
+     "example": {
+      "zh": "这是谁的{大衣}？",
+      "pinyin": "Zhè shì shéi de {dàyī}?",
+      "text": "À qui est ce {manteau} ?"
+     }
+    },
+    "pt": {
+     "translation": "casaco; sobretudo",
+     "example": {
+      "zh": "这是谁的{大衣}？",
+      "pinyin": "Zhè shì shéi de {dàyī}?",
+      "text": "De quem é este {casaco}?"
+     }
+    },
+    "de": {
+     "translation": "Mantel",
+     "example": {
+      "zh": "这是谁的{大衣}？",
+      "pinyin": "Zhè shì shéi de {dàyī}?",
+      "text": "Wem gehört dieser {Mantel}?"
+     }
+    },
+    "it": {
+     "translation": "cappotto",
+     "example": {
+      "zh": "这是谁的{大衣}？",
+      "pinyin": "Zhè shì shéi de {dàyī}?",
+      "text": "Di chi è questo {cappotto}?"
+     }
+    }
+   }
+  },
+  {
+   "chars": "西服",
+   "pinyin": "xīfú",
+   "ipa": "ɕi˥ fu˧˥",
+   "labels": [
+    "nouns",
+    "clothes"
+   ],
+   "lang": {
+    "es": {
+     "translation": "traje",
+     "example": {
+      "zh": "王大伟的{西服}很漂亮。",
+      "pinyin": "Wáng Dàwěi de {xīfú} hěn piàoliang.",
+      "text": "El {traje} de Wang Dawei es muy bonito."
+     }
+    },
+    "en": {
+     "translation": "suit",
+     "example": {
+      "zh": "王大伟的{西服}很漂亮。",
+      "pinyin": "Wáng Dàwěi de {xīfú} hěn piàoliang.",
+      "text": "Wang Dawei's {suit} is very nice."
+     }
+    },
+    "fr": {
+     "translation": "costume",
+     "example": {
+      "zh": "王大伟的{西服}很漂亮。",
+      "pinyin": "Wáng Dàwěi de {xīfú} hěn piàoliang.",
+      "text": "Le {costume} de Wang Dawei est très beau."
+     }
+    },
+    "pt": {
+     "translation": "terno",
+     "example": {
+      "zh": "王大伟的{西服}很漂亮。",
+      "pinyin": "Wáng Dàwěi de {xīfú} hěn piàoliang.",
+      "text": "O {terno} de Wang Dawei é muito bonito."
+     }
+    },
+    "de": {
+     "translation": "Anzug",
+     "example": {
+      "zh": "王大伟的{西服}很漂亮。",
+      "pinyin": "Wáng Dàwěi de {xīfú} hěn piàoliang.",
+      "text": "Der {Anzug} von Wang Dawei ist sehr schön."
+     }
+    },
+    "it": {
+     "translation": "completo; abito",
+     "example": {
+      "zh": "王大伟的{西服}很漂亮。",
+      "pinyin": "Wáng Dàwěi de {xīfú} hěn piàoliang.",
+      "text": "Il {completo} di Wang Dawei è molto bello."
+     }
+    }
+   }
+  },
+  {
+   "chars": "毛衣",
+   "pinyin": "máoyī",
+   "ipa": "mɑʊ˧˥ i˥",
+   "labels": [
+    "nouns",
+    "clothes"
+   ],
+   "lang": {
+    "es": {
+     "translation": "jersey",
+     "example": {
+      "zh": "你的{毛衣}在洗衣机里吗？",
+      "pinyin": "Nǐ de {máoyī} zài xǐyījī lǐ ma?",
+      "text": "¿Está tu {jersey} en la lavadora?"
+     }
+    },
+    "en": {
+     "translation": "sweater",
+     "example": {
+      "zh": "你的{毛衣}在洗衣机里吗？",
+      "pinyin": "Nǐ de {máoyī} zài xǐyījī lǐ ma?",
+      "text": "Is your {sweater} in the washing machine?"
+     }
+    },
+    "fr": {
+     "translation": "pull",
+     "example": {
+      "zh": "你的{毛衣}在洗衣机里吗？",
+      "pinyin": "Nǐ de {máoyī} zài xǐyījī lǐ ma?",
+      "text": "Ton {pull} est dans la machine à laver ?"
+     }
+    },
+    "pt": {
+     "translation": "suéter",
+     "example": {
+      "zh": "你的{毛衣}在洗衣机里吗？",
+      "pinyin": "Nǐ de {máoyī} zài xǐyījī lǐ ma?",
+      "text": "Seu {suéter} está na máquina de lavar?"
+     }
+    },
+    "de": {
+     "translation": "Pullover",
+     "example": {
+      "zh": "你的{毛衣}在洗衣机里吗？",
+      "pinyin": "Nǐ de {máoyī} zài xǐyījī lǐ ma?",
+      "text": "Ist dein {Pullover} in der Waschmaschine?"
+     }
+    },
+    "it": {
+     "translation": "maglione",
+     "example": {
+      "zh": "你的{毛衣}在洗衣机里吗？",
+      "pinyin": "Nǐ de {máoyī} zài xǐyījī lǐ ma?",
+      "text": "Il tuo {maglione} è nella lavatrice?"
+     }
+    }
+   }
+  },
+  {
+   "chars": "衬衣",
+   "pinyin": "chènyī",
+   "ipa": "ʈʂʰən˥˩ i˥",
+   "labels": [
+    "nouns",
+    "clothes"
+   ],
+   "lang": {
+    "es": {
+     "translation": "camisa",
+     "example": {
+      "zh": "我爸爸的{衬衣}不脏。",
+      "pinyin": "Wǒ bàba de {chènyī} bù zāng.",
+      "text": "La {camisa} de mi padre no está sucia."
+     }
+    },
+    "en": {
+     "translation": "shirt",
+     "example": {
+      "zh": "我爸爸的{衬衣}不脏。",
+      "pinyin": "Wǒ bàba de {chènyī} bù zāng.",
+      "text": "My father's {shirt} is not dirty."
+     }
+    },
+    "fr": {
+     "translation": "chemise",
+     "example": {
+      "zh": "我爸爸的{衬衣}不脏。",
+      "pinyin": "Wǒ bàba de {chènyī} bù zāng.",
+      "text": "La {chemise} de mon père n'est pas sale."
+     }
+    },
+    "pt": {
+     "translation": "camisa",
+     "example": {
+      "zh": "我爸爸的{衬衣}不脏。",
+      "pinyin": "Wǒ bàba de {chènyī} bù zāng.",
+      "text": "A {camisa} do meu pai não está suja."
+     }
+    },
+    "de": {
+     "translation": "Hemd",
+     "example": {
+      "zh": "我爸爸的{衬衣}不脏。",
+      "pinyin": "Wǒ bàba de {chènyī} bù zāng.",
+      "text": "Das {Hemd} meines Vaters ist nicht schmutzig."
+     }
+    },
+    "it": {
+     "translation": "camicia",
+     "example": {
+      "zh": "我爸爸的{衬衣}不脏。",
+      "pinyin": "Wǒ bàba de {chènyī} bù zāng.",
+      "text": "La {camicia} di mio padre non è sporca."
+     }
+    }
+   }
+  },
+  {
+   "chars": "T恤衫",
+   "pinyin": "T xùshān",
+   "ipa": "tʰi˥ ɕy˥˩ ʂan˥",
+   "labels": [
+    "nouns",
+    "clothes"
+   ],
+   "lang": {
+    "es": {
+     "translation": "camiseta",
+     "example": {
+      "zh": "这是你的{T恤衫}吗？",
+      "pinyin": "Zhè shì nǐ de {T xùshān} ma?",
+      "text": "¿Es esta tu {camiseta}?"
+     }
+    },
+    "en": {
+     "translation": "T-shirt",
+     "example": {
+      "zh": "这是你的{T恤衫}吗？",
+      "pinyin": "Zhè shì nǐ de {T xùshān} ma?",
+      "text": "Is this your {T-shirt}?"
+     }
+    },
+    "fr": {
+     "translation": "tee-shirt",
+     "example": {
+      "zh": "这是你的{T恤衫}吗？",
+      "pinyin": "Zhè shì nǐ de {T xùshān} ma?",
+      "text": "C'est ton {tee-shirt} ?"
+     }
+    },
+    "pt": {
+     "translation": "camiseta",
+     "example": {
+      "zh": "这是你的{T恤衫}吗？",
+      "pinyin": "Zhè shì nǐ de {T xùshān} ma?",
+      "text": "Esta é sua {camiseta}?"
+     }
+    },
+    "de": {
+     "translation": "T-Shirt",
+     "example": {
+      "zh": "这是你的{T恤衫}吗？",
+      "pinyin": "Zhè shì nǐ de {T xùshān} ma?",
+      "text": "Ist das dein {T-Shirt}?"
+     }
+    },
+    "it": {
+     "translation": "maglietta",
+     "example": {
+      "zh": "这是你的{T恤衫}吗？",
+      "pinyin": "Zhè shì nǐ de {T xùshān} ma?",
+      "text": "Questa è la tua {maglietta}?"
+     }
+    }
+   }
+  },
+  {
+   "chars": "鞋",
+   "pinyin": "xié",
+   "ipa": "ɕjɛ˧˥",
+   "labels": [
+    "nouns",
+    "clothes"
+   ],
+   "lang": {
+    "es": {
+     "translation": "zapatos",
+     "example": {
+      "zh": "李芳的{鞋}很大。",
+      "pinyin": "Lǐ Fāng de {xié} hěn dà.",
+      "text": "Los {zapatos} de Li Fang son muy grandes."
+     }
+    },
+    "en": {
+     "translation": "shoes",
+     "example": {
+      "zh": "李芳的{鞋}很大。",
+      "pinyin": "Lǐ Fāng de {xié} hěn dà.",
+      "text": "Li Fang's {shoes} are very big."
+     }
+    },
+    "fr": {
+     "translation": "chaussures",
+     "example": {
+      "zh": "李芳的{鞋}很大。",
+      "pinyin": "Lǐ Fāng de {xié} hěn dà.",
+      "text": "Les {chaussures} de Li Fang sont très grandes."
+     }
+    },
+    "pt": {
+     "translation": "sapatos",
+     "example": {
+      "zh": "李芳的{鞋}很大。",
+      "pinyin": "Lǐ Fāng de {xié} hěn dà.",
+      "text": "Os {sapatos} de Li Fang são muito grandes."
+     }
+    },
+    "de": {
+     "translation": "Schuhe",
+     "example": {
+      "zh": "李芳的{鞋}很大。",
+      "pinyin": "Lǐ Fāng de {xié} hěn dà.",
+      "text": "Die {Schuhe} von Li Fang sind sehr groß."
+     }
+    },
+    "it": {
+     "translation": "scarpe",
+     "example": {
+      "zh": "李芳的{鞋}很大。",
+      "pinyin": "Lǐ Fāng de {xié} hěn dà.",
+      "text": "Le {scarpe} di Li Fang sono molto grandi."
+     }
+    }
+   }
+  },
+  {
+   "chars": "岁",
+   "pinyin": "suì",
+   "ipa": "sweɪ˥˩",
+   "labels": [
+    "nouns",
+    "measure-words"
+   ],
+   "lang": {
+    "es": {
+     "translation": "años (de edad)",
+     "example": {
+      "zh": "我妹妹八{岁}。",
+      "pinyin": "Wǒ mèimei bā {suì}.",
+      "text": "Mi hermana menor tiene ocho {años}."
+     }
+    },
+    "en": {
+     "translation": "years old",
+     "example": {
+      "zh": "我妹妹八{岁}。",
+      "pinyin": "Wǒ mèimei bā {suì}.",
+      "text": "My younger sister is eight {years old}."
+     }
+    },
+    "fr": {
+     "translation": "ans (âge)",
+     "example": {
+      "zh": "我妹妹八{岁}。",
+      "pinyin": "Wǒ mèimei bā {suì}.",
+      "text": "Ma petite sœur a huit {ans}."
+     }
+    },
+    "pt": {
+     "translation": "anos (de idade)",
+     "example": {
+      "zh": "我妹妹八{岁}。",
+      "pinyin": "Wǒ mèimei bā {suì}.",
+      "text": "Minha irmã mais nova tem oito {anos}."
+     }
+    },
+    "de": {
+     "translation": "Jahre (alt)",
+     "example": {
+      "zh": "我妹妹八{岁}。",
+      "pinyin": "Wǒ mèimei bā {suì}.",
+      "text": "Meine jüngere Schwester ist acht {Jahre alt}."
+     }
+    },
+    "it": {
+     "translation": "anni (di età)",
+     "example": {
+      "zh": "我妹妹八{岁}。",
+      "pinyin": "Wǒ mèimei bā {suì}.",
+      "text": "Mia sorella minore ha otto {anni}."
+     }
+    }
+   }
+  },
+  {
+   "chars": "问",
+   "pinyin": "wèn",
+   "ipa": "wən˥˩",
+   "labels": [
+    "verbs"
+   ],
+   "lang": {
+    "es": {
+     "translation": "preguntar",
+     "example": {
+      "zh": "别{问}我！",
+      "pinyin": "Bié {wèn} wǒ!",
+      "text": "¡No me {preguntes}!"
+     }
+    },
+    "en": {
+     "translation": "to ask",
+     "example": {
+      "zh": "别{问}我！",
+      "pinyin": "Bié {wèn} wǒ!",
+      "text": "Don't {ask} me!"
+     }
+    },
+    "fr": {
+     "translation": "demander",
+     "example": {
+      "zh": "别{问}我！",
+      "pinyin": "Bié {wèn} wǒ!",
+      "text": "Ne me {demande} pas !"
+     }
+    },
+    "pt": {
+     "translation": "perguntar",
+     "example": {
+      "zh": "别{问}我！",
+      "pinyin": "Bié {wèn} wǒ!",
+      "text": "Não me {pergunte}!"
+     }
+    },
+    "de": {
+     "translation": "fragen",
+     "example": {
+      "zh": "别{问}我！",
+      "pinyin": "Bié {wèn} wǒ!",
+      "text": "{Frag} mich nicht!"
+     }
+    },
+    "it": {
+     "translation": "chiedere; domandare",
+     "example": {
+      "zh": "别{问}我！",
+      "pinyin": "Bié {wèn} wǒ!",
+      "text": "Non {chiedere} a me!"
+     }
+    }
+   }
+  },
+  {
+   "chars": "说",
+   "pinyin": "shuō",
+   "ipa": "ʂwɔ˥",
+   "labels": [
+    "verbs"
+   ],
+   "lang": {
+    "es": {
+     "translation": "decir; hablar",
+     "example": {
+      "zh": "她{说}什么？",
+      "pinyin": "Tā {shuō} shénme?",
+      "text": "¿Qué {dice} ella?"
+     }
+    },
+    "en": {
+     "translation": "to say; to speak",
+     "example": {
+      "zh": "她{说}什么？",
+      "pinyin": "Tā {shuō} shénme?",
+      "text": "What is she {saying}?"
+     }
+    },
+    "fr": {
+     "translation": "dire; parler",
+     "example": {
+      "zh": "她{说}什么？",
+      "pinyin": "Tā {shuō} shénme?",
+      "text": "Que {dit}-elle ?"
+     }
+    },
+    "pt": {
+     "translation": "dizer; falar",
+     "example": {
+      "zh": "她{说}什么？",
+      "pinyin": "Tā {shuō} shénme?",
+      "text": "O que ela {diz}?"
+     }
+    },
+    "de": {
+     "translation": "sagen; sprechen",
+     "example": {
+      "zh": "她{说}什么？",
+      "pinyin": "Tā {shuō} shénme?",
+      "text": "Was {sagt} sie?"
+     }
+    },
+    "it": {
+     "translation": "dire; parlare",
+     "example": {
+      "zh": "她{说}什么？",
+      "pinyin": "Tā {shuō} shénme?",
+      "text": "Che cosa {dice} lei?"
+     }
+    }
+   }
+  },
+  {
+   "chars": "那",
+   "pinyin": "nà",
+   "ipa": "na˥˩",
+   "labels": [
+    "pronouns"
+   ],
+   "lang": {
+    "es": {
+     "translation": "aquel; aquella; aquello",
+     "example": {
+      "zh": "{那}是李芳的大衣。",
+      "pinyin": "{Nà} shì Lǐ Fāng de dàyī.",
+      "text": "{Aquel} es el abrigo de Li Fang."
+     }
+    },
+    "en": {
+     "translation": "that",
+     "example": {
+      "zh": "{那}是李芳的大衣。",
+      "pinyin": "{Nà} shì Lǐ Fāng de dàyī.",
+      "text": "{That} is Li Fang's coat."
+     }
+    },
+    "fr": {
+     "translation": "ce…-là; cela",
+     "example": {
+      "zh": "{那}是李芳的大衣。",
+      "pinyin": "{Nà} shì Lǐ Fāng de dàyī.",
+      "text": "{Voilà} le manteau de Li Fang."
+     }
+    },
+    "pt": {
+     "translation": "aquele; aquela; aquilo",
+     "example": {
+      "zh": "{那}是李芳的大衣。",
+      "pinyin": "{Nà} shì Lǐ Fāng de dàyī.",
+      "text": "{Aquele} é o casaco de Li Fang."
+     }
+    },
+    "de": {
+     "translation": "das da; jener",
+     "example": {
+      "zh": "{那}是李芳的大衣。",
+      "pinyin": "{Nà} shì Lǐ Fāng de dàyī.",
+      "text": "{Das da} ist der Mantel von Li Fang."
+     }
+    },
+    "it": {
+     "translation": "quello",
+     "example": {
+      "zh": "{那}是李芳的大衣。",
+      "pinyin": "{Nà} shì Lǐ Fāng de dàyī.",
+      "text": "{Quello} è il cappotto di Li Fang."
      }
     }
    }
