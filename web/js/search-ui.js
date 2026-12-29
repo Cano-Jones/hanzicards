@@ -6,20 +6,23 @@ import { on, emit } from './events.js';
 import { t } from './i18n.js';
 import { view, cardLang, isMarked } from './cards.js';
 import { audioOn, stopSound, bindSoundButtons } from './sound.js';
-import { takeLongPress } from './lists.js';
-import { panel, open, close } from './panels.js';
+import { takeLongPress, openLists } from './lists.js';
+import { labelName, labelGroups } from './labels.js';
+import { cardTheme } from './theme.js';
+import { panel, open, isOpen } from './panels.js';
 
-/* Search screen (hanzi, pinyin, translations, #labels, #all), recent searches and the full-screen card viewer */
+/* Library: every card, narrowed by the chips (lists and labels) and the search box (hanzi, pinyin, translations). The
+   shortcuts #label and #all show the cards drawn in full instead of rows. Also the full-screen card viewer */
 const BOOKMARK_HTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 7v14l-6 -4l-6 4v-14a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4z"/></svg>';
 let tagSel = [], tagLists = [], allOrder = null, lazy = null, viewing = null;
 
 function cardBack(c, availW, availH) {
   const lang = cardLang(c);
-  return { ...renderCard(view(c, lang), state.deck.glyphs, state.deck.theme, lang, availW, availH, { back: audioOn(), mark: true, marked: isMarked(c.id) }), lang };
+  return { ...renderCard(view(c, lang), state.deck.glyphs, cardTheme(), lang, availW, availH, { back: audioOn(), mark: true, marked: isMarked(c.id) }), lang };
 }
 function resultRow({ card, hit }) {
   const lang = cardLang(card), tr = view(card, lang).translation;
-  const why = hit.kind === 'tr' && hit.lang !== lang ? `${hit.lang}: ${hit.text}` : '';
+  const why = hit && hit.kind === 'tr' && hit.lang !== lang ? `${hit.lang}: ${hit.text}` : '';
   return `<div class="srow" role="button" tabindex="0" data-id="${esc(card.id)}"><span class="hz">${esc(card.chars.join(''))}</span>
     <span><div class="py">${esc(card.pinyin)}</div><div class="tr">${esc(tr)}</div></span><span class="why">${esc(why)}</span>
     <button type="button" class="rmark${isMarked(card.id) ? ' on' : ''}" data-mark="${esc(card.id)}" aria-label="${esc(t('lists'))}">${BOOKMARK_HTML}</button></div>`;
@@ -55,42 +58,57 @@ function renderAll() {
   }
   $('search-body').innerHTML = head(`${t('cardsCount', allOrder.length)} · ${t('random')}`) + stack(allOrder);
 }
+// The cards with any of the chosen labels or lists
+function chosen() {
+  const own = new Set(state.lists.filter((l) => tagLists.includes(l.id)).flatMap((l) => l.ids));
+  return state.deck.cards.filter((c) => c.labels.some((l) => tagSel.includes(l)) || own.has(c.id));
+}
+function renderChips() {
+  const { topics, grammar } = labelGroups(state.deck.labels), row = $('lib-chips'), left = row.scrollLeft;
+  const chip = (cls, attr, on, name) => `<button type="button" class="chip${cls}${on ? ' on' : ''}" aria-pressed="${on}" ${attr}>${esc(name)}</button>`;
+  row.innerHTML = chip('', 'data-everything="1"', !tagSel.length && !tagLists.length, t('allCards')) +
+    state.lists.map((l) => chip(' star', `data-tlist="${l.id}"`, tagLists.includes(l.id), `★ ${l.name}`)).join('') +
+    [...topics, ...grammar].map((l) => chip('', `data-tag="${esc(l)}"`, tagSel.includes(l), labelName(l))).join('');
+  row.scrollLeft = left;
+}
 // "#" lists the labels and the personal lists; the cards that have any of the chosen ones appear below
 function renderTags(text) {
-  const { deck, lists } = state, q = fold(text);
-  const own = new Set(lists.filter((l) => tagLists.includes(l.id)).flatMap((l) => l.ids));
-  const cards = deck.cards.filter((c) => c.labels.some((l) => tagSel.includes(l)) || own.has(c.id));
+  const { deck, lists } = state, q = fold(text), cards = chosen();
   const chip = (cls, attr, label, count) => `<button type="button" class="chip${cls}" ${attr}>${label} <small>${count}</small></button>`;
   const chips = (fold('all').includes(q) ? chip('', 'data-all="1"', '#all', deck.cards.length) : '') +
     lists.filter((l) => tagLists.includes(l.id) || fold(l.name).includes(q)).map((l) =>
       chip(` star${tagLists.includes(l.id) ? ' on' : ''}`, `data-tlist="${l.id}"`, `★ ${esc(l.name)}`, l.ids.length)).join('') +
-    deck.labels.filter((l) => tagSel.includes(l) || fold(l).includes(q)).map((l) =>
-      chip(tagSel.includes(l) ? ' on' : '', `data-tag="${esc(l)}"`, `#${esc(l)}`, deck.cards.filter((c) => c.labels.includes(l)).length)).join('');
+    deck.labels.filter((l) => tagSel.includes(l) || fold(l).includes(q) || fold(labelName(l)).includes(q)).map((l) =>
+      chip(tagSel.includes(l) ? ' on' : '', `data-tag="${esc(l)}"`, `#${esc(labelName(l))}`, deck.cards.filter((c) => c.labels.includes(l)).length)).join('');
   $('search-body').innerHTML = (cards.length ? '' : `<p class="note">${esc(t('tagHint'))}</p>`) + `<div id="tag-chips">${chips}</div>` +
     (cards.length ? head(t('cardsCount', cards.length)) + stack(cards) : '');
 }
 function drawSearch() {
   stopSound();
-  const body = $('search-body'), q = $('q').value.trim();
+  const body = $('search-body'), q = $('q').value.trim(), any = tagSel.length || tagLists.length;
+  $('q-clear').hidden = !q;
+  $('lib-chips').hidden = q.startsWith('#');
   if (/^#\s*all$/i.test(q)) return renderAll();
   allOrder = null;
   if (q.startsWith('#')) return renderTags(q.slice(1).trim());
+  const cards = any ? chosen() : state.deck.cards;
   if (q) {
-    const found = search(state.searchIndex, q, state.settings.lang);
+    const allowed = new Set(cards.map((c) => c.id));
+    const found = search(state.searchIndex, q, state.settings.lang, Infinity).filter((r) => allowed.has(r.card.id)).slice(0, 60);
     body.innerHTML = found.length ? found.map(resultRow).join('') : `<p class="snone">${esc(t('noResults'))}</p>`;
     return;
   }
-  const cards = state.recentIds.map((id) => state.cardsById.get(id)).filter(Boolean);
-  body.innerHTML = cards.length ? head(t('recentTitle'), `<button type="button" id="recent-clear">${esc(t('clearRecent'))}</button>`) + stack(cards) : '';
+  const recent = any ? [] : state.recentIds.map((id) => state.cardsById.get(id)).filter(Boolean);
+  body.innerHTML = (recent.length ? head(t('recentTitle'), `<button type="button" id="recent-clear">${esc(t('clearRecent'))}</button>`) +
+    `<div class="chips recents">${recent.map((c) => `<button type="button" class="chip" data-recent="${esc(c.id)}">${esc(c.chars.join(''))}</button>`).join('')}</div>` : '') +
+    head(t('cardsCount', cards.length)) + cards.map((card) => resultRow({ card })).join('');
 }
 function renderSearch() { drawSearch(); fillCards(); }
-
-function openSearch() {
-  $('q').value = '';
-  tagSel = []; tagLists = [];
-  open('search');
+// Called each time the tab opens (nav.js): the search and the chips are as they were left
+export function drawLibrary() {
+  tagLists = tagLists.filter((id) => state.lists.some((l) => l.id === id));
+  renderChips();
   renderSearch();
-  $('q').focus();
 }
 panel('search', { backdrop: false, closed: () => { stopSound(); $('q').blur(); } });
 
@@ -116,12 +134,23 @@ function layoutViewer(c = viewing) {
 panel('viewer', { closed: () => { stopSound(); viewing = null; } });
 
 /* ── Events ── */
-$('btn-search').addEventListener('click', openSearch);
-$('q').addEventListener('input', renderSearch);
-$('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('search-body').querySelector('.srow')?.click(); });
+$('btn-lists').addEventListener('click', () => openLists(null));
+$('q').addEventListener('input', () => { renderSearch(); $('search-body').scrollTop = 0; });
+$('q-clear').addEventListener('click', () => { $('q').value = ''; renderSearch(); $('q').focus(); });
+$('lib-chips').addEventListener('click', (e) => {
+  const { everything, tag, tlist } = e.target.closest('.chip')?.dataset || {};
+  if (everything) { tagSel = []; tagLists = []; }
+  else if (tlist) tagLists = toggle(tagLists, tlist);
+  else if (tag) tagSel = toggle(tagSel, tag);
+  else return;
+  drawLibrary();
+  $('search-body').scrollTop = 0;
+});
+$('q').addEventListener('keydown', (e) => { if (e.key === 'Enter' && $('q').value.trim()) $('search-body').querySelector('.srow')?.click(); });
 $('search-body').addEventListener('click', (e) => {
   const body = $('search-body'), at = (sel) => e.target.closest(sel);
   if (at('#recent-clear')) { state.recentIds = []; save('recent'); return renderSearch(); }
+  if (at('[data-recent]')) return openViewer(state.cardsById.get(at('[data-recent]').dataset.recent), false);
   if (at('[data-all]')) { $('q').value = '#all'; return renderSearch(); }
   if (takeLongPress() || at('.rmark, .mk')) return;
   const tag = at('[data-tag], [data-tlist]');
@@ -129,6 +158,7 @@ $('search-body').addEventListener('click', (e) => {
     const top = body.scrollTop;
     if (tag.dataset.tlist) tagLists = toggle(tagLists, tag.dataset.tlist);
     else tagSel = toggle(tagSel, tag.dataset.tag);
+    renderChips();
     renderSearch();
     body.scrollTop = top;
     return;
@@ -144,9 +174,15 @@ $('viewer-card').addEventListener('click', (e) => {   // the character square of
   const square = e.target.closest('.pr');
   if (square && viewing) emit('practice', viewing, Number(square.dataset.char));
 });
+$('search-body').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('.srow')) e.target.click(); });
+// Something changed while the library is on screen: redraw it where it was
+const redraw = () => { if (isOpen('search')) { const top = $('search-body').scrollTop; drawLibrary(); $('search-body').scrollTop = top; } };
 on('list-deleted', (id) => { tagLists = tagLists.filter((x) => x !== id); });
+on('lists-changed', redraw);
+on('theme', () => { redraw(); if (viewing) layoutViewer(); });
+on('show-list', (id) => { $('q').value = ''; tagSel = []; tagLists = [id]; drawLibrary(); $('search-body').scrollTop = 0; });
 window.addEventListener('resize', () => setTimeout(() => {
   const q = $('q').value.trim();
-  if (!$('viewer').hidden) layoutViewer();
-  else if (!$('search').hidden && (!q || q.startsWith('#'))) renderSearch();
+  if (isOpen('viewer')) layoutViewer();
+  else if (isOpen('search') && q.startsWith('#')) renderSearch();
 }, 100));

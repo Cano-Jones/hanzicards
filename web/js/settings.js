@@ -1,14 +1,15 @@
 import * as audio from './audio.js';
-import { $, esc, toggle } from './dom.js';
+import { $, esc } from './dom.js';
 import { state, saveSettings } from './state.js';
 import { on } from './events.js';
 import { t, uiLang } from './i18n.js';
-import { activeCards } from './cards.js';
 import { audioOn } from './sound.js';
 import { refreshStudy } from './study.js';
-import { panel, open } from './panels.js';
+import { panel, open, isOpen } from './panels.js';
+import { renderPills } from './filter.js';
+import { applyTheme } from './theme.js';
 
-/* Settings panel: card language, label / list filter, audio. The backup buttons live in backup.js */
+/* Settings sheet: language, appearance, audio. The data buttons live in backup.js, the study filter in filter.js */
 const { settings } = state;
 
 // Writes the texts of the chosen interface language into the page
@@ -18,8 +19,7 @@ export function applyUiTexts() {
   document.querySelectorAll('[data-i18n-label]').forEach((el) => { const label = t(el.dataset.i18nLabel).replace(/^[✓✗]\s*/, ''); el.setAttribute('aria-label', label); el.title = label; });
   $('q').placeholder = t('searchPlaceholder');
   $('newlist').placeholder = t('newList');
-  $('lists-title').textContent = t('lists');
-  $('hint').textContent = '';
+  renderPills();
 }
 
 export function renderAudioSettings() {
@@ -36,16 +36,12 @@ export function renderAudioSettings() {
   $('audio-status').hidden = audio.supported && !settings.audio;
 }
 export function renderSettings() {
-  const { deck, lists } = state, names = new Intl.DisplayNames([uiLang()], { type: 'language' });
+  const { deck } = state, names = new Intl.DisplayNames([uiLang()], { type: 'language' });
   $('lang-box').hidden = deck.languages.length < 2;
   $('lang-select').innerHTML = deck.languages.map((l) =>
     `<option value="${esc(l)}"${l === settings.lang ? ' selected' : ''}>${esc(names.of(l) || l)}</option>`).join('');
-  $('labels-box').hidden = !deck.labels.length && !lists.length;
-  $('label-chips').innerHTML = deck.labels.map((l) =>
-    `<button type="button" class="chip${settings.labels.includes(l) ? ' on' : ''}" data-label="${esc(l)}">#${esc(l)}</button>`).join('') +
-    lists.map((l) => `<button type="button" class="chip star${settings.lists.includes(l.id) ? ' on' : ''}" data-slist="${l.id}">★ ${esc(l.name)}</button>`).join('');
+  $('theme-select').value = settings.theme;
   renderAudioSettings();
-  $('active-count').textContent = t('active', activeCards().length, deck.cards.filter((c) => c.lang[settings.lang]).length);
   // Date of the last update of the app (or of the deck, when run locally), in the device's time zone and the interface language
   const when = deck.stamp ? new Date(deck.stamp) : null;
   $('version').textContent = when && !isNaN(when)
@@ -63,18 +59,11 @@ function applySettings() {
 panel('settings');
 $('btn-settings').addEventListener('click', () => { renderSettings(); open('settings'); });
 $('lang-select').addEventListener('change', (e) => { settings.lang = e.target.value; applySettings(); });
-$('label-chips').addEventListener('click', (e) => {
-  const list = e.target.closest('[data-slist]')?.dataset.slist, label = e.target.dataset.label;
-  if (list) settings.lists = toggle(settings.lists, list);
-  else if (label) settings.labels = toggle(settings.labels, label);
-  else return;
-  applySettings();
-});
-$('labels-clear').addEventListener('click', () => { settings.labels = []; settings.lists = []; applySettings(); });
+$('theme-select').addEventListener('change', (e) => { settings.theme = e.target.value; saveSettings(); applyTheme(); refreshStudy(); });
+on('theme', refreshStudy);
 $('audio-on').addEventListener('change', (e) => { settings.audio = e.target.checked; applySettings(); });
 $('audio-front').addEventListener('change', (e) => { settings.soundFront = e.target.checked; applySettings(); });
 $('audio-auto').addEventListener('change', (e) => { settings.autoplay = e.target.checked; saveSettings(); });
 $('audio-rate').addEventListener('change', (e) => { settings.rate = Number(e.target.value); saveSettings(); });
 $('audio-voice').addEventListener('change', (e) => { settings.voice = e.target.value; saveSettings(); });
-on('list-deleted', (id) => { settings.lists = settings.lists.filter((x) => x !== id); applySettings(); });
-audio.watchVoices(() => { if (!$('settings').hidden) renderAudioSettings(); });
+audio.watchVoices(() => { if (isOpen('settings')) renderAudioSettings(); });

@@ -1,23 +1,19 @@
 import * as audio from './audio.js';
-import { $ } from './dom.js';
+import { cardTheme } from './theme.js';
+import { toast } from './dialog.js';
 import { state } from './state.js';
 import { t } from './i18n.js';
 import { view } from './cards.js';
 
 export const audioOn = () => audio.supported && state.settings.audio;
-let playing = null, token = 0, hintTimer;
-const paint = (el, on) => el && el.querySelector('.ico')?.setAttribute('stroke', state.deck.theme.colors[on ? 'sound_on' : 'sound']);
+let playing = null, token = 0;
+const paint = (el, on) => el && el.querySelector('.ico')?.setAttribute('stroke', cardTheme().colors[on ? 'sound_on' : 'sound']);
 
 export function stopSound() {
   token++;
   audio.stop();
   paint(playing, false);
   playing = null;
-}
-export function flashHint(text) {
-  $('hint').textContent = text;
-  clearTimeout(hintTimer);
-  hintTimer = setTimeout(() => { $('hint').textContent = ''; }, 4000);
 }
 // `el` is the .snd button of a card; the second tap on the one that is sounding stops it
 export function play(el, card, lang = state.settings.lang) {
@@ -32,7 +28,7 @@ export function play(el, card, lang = state.settings.lang) {
     if (mine !== token) return;
     paint(el, false);
     playing = null;
-    if (error && !/interrupted|canceled/.test(error)) flashHint(t('noVoice'));
+    if (error && !/interrupted|canceled/.test(error)) toast(t('noVoice'));
   };
   if (!audio.speak(text, { rate: Number(state.settings.rate) || 1, voiceURI: state.settings.voice, onEnd: done })) done();
 }

@@ -1,5 +1,6 @@
 // Draws the two sides of a card as SVG. The layout follows the screen: landscape screens get the
-// 7:5 playing-card layout, portrait screens a taller card (640 wide, 820-1320 high) that fills them.
+// 7:5 playing-card layout, portrait screens a taller card (640 wide, 920-1320 high) that fills them.
+// The size depends only on the screen, never on the card.
 // Colors, mountains and fixed texts come from deck.json ("theme"), written by the Python package.
 
 const FONT_CJK = "'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei','Hiragino Sans GB',sans-serif";
@@ -12,7 +13,7 @@ const IPA_FONT = { 1: 20, 2: 18, 3: 15 };
 
 let C;   // theme colors of the card being drawn
 let L;   // fixed texts (labels) in the card language
-let SND = {};   // which buttons to draw: {back, front} sound, {mark, marked} list bookmark
+let SND = {};   // what to add: {back, front} sound buttons, {mark, marked} list bookmark, {tip} faint text on the front
 
 /* ───────────── SVG helpers ───────────── */
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -182,21 +183,33 @@ function backLandscape(v, glyphs) {
   return { W, H, svg: svgWrap(W, H, s) };
 }
 
-// Portrait: the height adapts to the screen (`target`); spare room goes to the gaps and the example box
-function backPortrait(v, glyphs, target) {
-  const W = 640, PAD = 32, inner = W - 2 * PAD;
+// Portrait. The card is always `H` high, whatever it holds: every card has the same size on a given screen. Spare room
+// goes to the gaps and the example box; when there is too little (three characters), the stroke boxes get smaller
+// (more per row) and the boxes above them tighten just as much as needed.
+const mix = (max, min, tight) => max - (max - min) * tight;
+function portraitSizes(count, stepCounts, hasIpa, H, PAD, inner) {
+  const upper = (tight) => ({ sq: mix({ 1: 230, 2: 200, 3: 168 }[count], { 1: 190, 2: 160, 3: 132 }[count], tight),
+    pinH: hasIpa ? mix(134, 108, tight) : mix(98, 82, tight), trH: mix(92, 76, tight), exMin: mix(250, 196, tight), minGap: mix(14, 8, tight) });
+  const height = (u) => 2 * PAD + u.sq + u.pinH + u.trH + u.exMin + 4 * u.minGap;
+  let size;
+  for (let cols = 6; cols <= MAX_STEPS; cols++) {
+    const cell = (inner - (cols - 1) * 8) / cols;
+    const blocks = stepCounts.map((n) => { const r = Math.ceil((n || MAX_STEPS) / cols); return 34 + r * cell + (r - 1) * 8; });
+    const strokesH = blocks.reduce((x, y) => x + y, 0) + (blocks.length - 1) * 10;
+    const loose = height(upper(0)) + strokesH, tightest = height(upper(1)) + strokesH;
+    const tight = Math.min(1, Math.max(0, (loose - H) / (loose - tightest)));
+    size = { cols, cell, blocks, strokesH, ...upper(tight) };
+    if (tightest <= H) break;
+  }
+  return size;
+}
+function backPortrait(v, glyphs, H) {
+  const W = 640, PAD = 32, inner = W - 2 * PAD, exMax = 340;
   const count = v.chars.length, unique = [...new Set(v.chars)];
-  const sq = { 1: 230, 2: 200, 3: 168 }[count];
-  const pinH = v.ipa ? 134 : 98, trH = 92, cell = (inner - 5 * 8) / 6;
-  const blocks = unique.map((c) => {   // each character: label + 1 or 2 rows of boxes
-    const rowsNeeded = Math.ceil((groupSteps((glyphs[c] || []).length).length || MAX_STEPS) / 6);
-    return 26 + rowsNeeded * cell + (rowsNeeded - 1) * 8 + 8;
-  });
-  const strokesH = blocks.reduce((a, b) => a + b, 0) + (unique.length - 1) * 10;
-  const exMin = 250, exMax = 340, baseGap = 14;
-  const fixed = PAD + sq + pinH + trH + strokesH + PAD;
-  const H = Math.max(target, fixed + exMin + 4 * baseGap);
-  const free = H - fixed - 4 * baseGap, exH = Math.min(exMax, free), gap = baseGap + (free - exH) / 4;
+  const steps = unique.map((c) => groupSteps((glyphs[c] || []).length).length);
+  const { cols, cell, blocks, strokesH, sq, pinH, trH, minGap } = portraitSizes(count, steps, Boolean(v.ipa), H, PAD, inner);
+  const free = H - 2 * PAD - sq - pinH - trH - strokesH - 4 * minGap;
+  const exH = Math.min(exMax, free), gap = minGap + (free - exH) / 4;
 
   let s = frame(W, H), y = PAD;
   const x0 = (W - (count * sq + (count - 1) * 10)) / 2;
@@ -209,7 +222,7 @@ function backPortrait(v, glyphs, target) {
   s += exampleBox(PAD, y, inner, exH, v.example, 18, [34, 23, 23]);
   y += exH + gap;
   unique.forEach((c, i) => {
-    s += text(PAD, y + 16, strokeLabel(unique.length, i), 18, C.label) + stepGrid(PAD, y + 26, cell, 6, glyphs[c] || []);
+    s += text(PAD, y + 16, strokeLabel(unique.length, i), 18, C.label) + stepGrid(PAD, y + 26, cell, cols, glyphs[c] || []);
     y += blocks[i] + 10;
   });
   return { W, H, svg: svgWrap(W, H, s) };
@@ -230,6 +243,7 @@ function front(v, glyphs, theme, W, H) {
     `<g transform="translate(0,${n2(H - 640 * k)}) scale(${n2(k)})">` +
     theme.mountains.map(([color, d]) => `<path d="${d}" fill="${color}"/>`).join('') + '</g></g>' + frame(W, H, false);
   v.chars.forEach((c, i) => { s += glyph(glyphs[c] || [], W / 2 + (i - (count - 1) / 2) * pitch, cy, size); });
+  if (SND.tip) s += `<g opacity=".5">${text(W / 2, H - (landscape ? 34 : 38), SND.tip, landscape ? 17 : 22, C.ink, 'middle')}</g>`;
   if (SND.front) s += speaker(W - 58, H - 58, landscape ? 30 : 38, 'word');
   return svgWrap(W, H, s);
 }
@@ -239,7 +253,7 @@ function front(v, glyphs, theme, W, H) {
  * @param v      {chars, pinyin, ipa, translation, example: {zh, pinyin, text}}
  * @param glyphs character -> stroke paths
  * @param theme  deck.theme ({colors, mountains, labels})
- * @param sound  {back, front}: draw the sound buttons on that side
+ * @param sound  {back, front, mark, marked, tip}: buttons and faint text to add (see SND)
  * @returns {W, H, back, front}  SVG markup and design size (the card is scaled to fit by the caller)
  */
 export function renderCard(v, glyphs, theme, lang, availW, availH, sound = {}) {
@@ -247,6 +261,6 @@ export function renderCard(v, glyphs, theme, lang, availW, availH, sound = {}) {
   SND = sound;
   L = theme.labels[lang] || theme.labels.en;
   const landscape = availW / availH >= 1.2;
-  const back = landscape ? backLandscape(v, glyphs) : backPortrait(v, glyphs, Math.min(1320, Math.max(820, 640 * availH / availW)));
+  const back = landscape ? backLandscape(v, glyphs) : backPortrait(v, glyphs, Math.round(Math.min(1320, Math.max(920, 640 * availH / availW))));
   return { W: back.W, H: back.H, back: back.svg, front: front(v, glyphs, theme, back.W, back.H) };
 }

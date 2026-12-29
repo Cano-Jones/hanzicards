@@ -1,12 +1,13 @@
 import * as sch from './scheduler.js';
 import { $, esc, toggle } from './dom.js';
-import { state, resetProgress } from './state.js';
+import { state } from './state.js';
 import { t, uiLang } from './i18n.js';
 import { activeCards, view } from './cards.js';
 import { openViewer } from './search-ui.js';
-import { panel, open, close } from './panels.js';
+import { panel, isOpen } from './panels.js';
+import { on } from './events.js';
 
-/* Card info: summary, sort, quick filters and one row per card (tap to open it) */
+/* Progress: summary, sort, quick filters and one row per card (tap to open it) */
 const LOW = 0.5;   // below this chance of remembering a card counts as "low"
 let sortKey = 'soon', filters = [];
 
@@ -24,7 +25,7 @@ const ORDERS = {
   recent: (a, b) => (b.last || 0) - (a.last || 0),
 };
 
-function renderRank() {
+export function renderRank() {
   const now = Date.now(), { stats, sched } = state;
   const all = activeCards().map((c) => {
     const st = stats[c.id] || { ok: 0, ko: 0 }, s = sched[c.id];
@@ -46,10 +47,9 @@ function renderRank() {
       ${n ? `<div class="pct ${cls}">${Math.round(r * 100)} %</div>` : `<div class="pct none">${esc(t('unseen'))}</div>`}</div>`;
   }).join('');
 }
-function openRank() { renderRank(); open('rank'); }
 
-panel('rank');
-$('btn-rank').addEventListener('click', () => { close('settings'); openRank(); });
+panel('rank', { backdrop: false });
+for (const event of ['filter', 'progress-reset']) on(event, () => { if (isOpen('rank')) renderRank(); });
 $('rank-sort').addEventListener('change', (e) => { sortKey = e.target.value; renderRank(); });
 $('rank-filters').addEventListener('click', (e) => {
   const k = e.target.closest('[data-rf]')?.dataset.rf;
@@ -58,9 +58,4 @@ $('rank-filters').addEventListener('click', (e) => {
 $('rank-list').addEventListener('click', (e) => {
   const row = e.target.closest('.row');
   if (row) openViewer(state.cardsById.get(row.dataset.id), false);   // not a search: it does not enter the search history
-});
-$('reset').addEventListener('click', () => {
-  if (!confirm(t('resetAsk'))) return;
-  resetProgress();
-  openRank();
 });

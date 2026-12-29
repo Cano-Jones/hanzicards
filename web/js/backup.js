@@ -1,9 +1,10 @@
 import { $, esc } from './dom.js';
-import { state, KEYS, write, save } from './state.js';
+import { state, KEYS, write, save, resetProgress } from './state.js';
 import { t } from './i18n.js';
 import { download, readFileJson, exportLists } from './files.js';
 import { newListId, refreshMarks } from './lists.js';
-import { renderSettings } from './settings.js';
+import { emit } from './events.js';
+import { ask, toast } from './dialog.js';
 import { panel, open, close } from './panels.js';
 
 /* Backup of everything stored on this device, and import / export of the personal lists (buttons in Settings) */
@@ -18,8 +19,8 @@ $('data-import').addEventListener('click', () => $('data-file').click());
 $('data-file').addEventListener('change', async (e) => {
   const backup = await readFileJson(e.target);
   if (backup === undefined) return;
-  if (!backup || backup.app !== 'hanzicards' || typeof backup.data !== 'object' || !backup.data) return alert(t('importBad'));
-  if (!confirm(t('importAsk'))) return;
+  if (!backup || backup.app !== 'hanzicards' || typeof backup.data !== 'object' || !backup.data) return toast(t('importBad'));
+  if (!await ask(t('importAsk'), t('importBtn'), true)) return;
   for (const key of BACKUP_KEYS) {
     if (backup.data[key] && typeof backup.data[key] === 'object') write(key, backup.data[key]);
     else try { localStorage.removeItem(key); } catch { /* skip */ }
@@ -32,7 +33,7 @@ panel('pick');
 $('pick-cancel').addEventListener('click', () => close('pick'));
 $('lists-export').addEventListener('click', () => {
   const { lists } = state;
-  if (!lists.length) return alert(t('noLists'));
+  if (!lists.length) return toast(t('noLists'));
   if (lists.length === 1) return exportLists(lists);
   $('pick-body').innerHTML = lists.map((l) =>
     `<div class="lrow"><input type="checkbox" id="pk-${l.id}" data-pick="${l.id}" checked><label for="pk-${l.id}">${esc(l.name)} <small>${l.ids.length}</small></label></div>`).join('');
@@ -52,7 +53,7 @@ $('lists-file').addEventListener('change', async (e) => {
   const file = await readFileJson(e.target);
   if (file === undefined) return;
   const source = file && file.app === 'hanzicards' ? (file.type === 'lists' ? file.lists : file.data?.[KEYS.lists]?.lists) : null;
-  if (!Array.isArray(source)) return alert(t('importBad'));
+  if (!Array.isArray(source)) return toast(t('importBad'));
   const { lists, cardsById } = state;
   let created = 0, merged = 0, added = 0, skipped = 0;
   for (const item of source) {
@@ -65,7 +66,14 @@ $('lists-file').addEventListener('change', async (e) => {
     else { lists.push({ id: newListId(), name, ids: valid }); created++; added += valid.length; }
   }
   save('lists');
-  renderSettings();
   refreshMarks();
-  alert(t('listsImported', created, merged, added, skipped));
+  emit('lists-changed');
+  toast(t('listsImported', created, merged, added, skipped));
+});
+
+$('reset').addEventListener('click', async () => {
+  if (!await ask(t('resetAsk'), t('reset'), true)) return;
+  resetProgress();
+  emit('progress-reset');
+  toast(t('resetDone'));
 });

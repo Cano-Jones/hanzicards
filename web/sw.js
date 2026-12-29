@@ -1,7 +1,7 @@
 // Service worker: network first (so updates arrive as soon as the app is opened online),
 // falling back to the cache when offline. Both the install and every request go past the browser's own HTTP cache
 // (GitHub Pages lets browsers keep files for 10 minutes, which would otherwise keep serving old code).
-const CACHE = 'hanzicards-v10';
+const CACHE = 'hanzicards-v13';
 const FILES = ['./', 'index.html', 'style.css', 'deck.json', 'manifest.webmanifest',
                'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
                'js/app.js',
@@ -9,9 +9,11 @@ const FILES = ['./', 'index.html', 'style.css', 'deck.json', 'manifest.webmanife
                'js/backup.js',
                'js/card-svg.js',
                'js/cards.js',
+               'js/dialog.js',
                'js/dom.js',
                'js/events.js',
                'js/files.js',
+               'js/filter.js',
                'js/i18n.js',
                'js/i18n/de.js',
                'js/i18n/en.js',
@@ -19,7 +21,10 @@ const FILES = ['./', 'index.html', 'style.css', 'deck.json', 'manifest.webmanife
                'js/i18n/fr.js',
                'js/i18n/it.js',
                'js/i18n/pt.js',
+               'js/intro.js',
+               'js/labels.js',
                'js/lists.js',
+               'js/nav.js',
                'js/practice.js',
                'js/vendor/hanzi-writer.min.js',
                'js/panels.js',
@@ -30,7 +35,8 @@ const FILES = ['./', 'index.html', 'style.css', 'deck.json', 'manifest.webmanife
                'js/settings.js',
                'js/sound.js',
                'js/state.js',
-               'js/study.js'];
+               'js/study.js',
+               'js/theme.js'];
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();

@@ -1,7 +1,7 @@
 /* Everything the app keeps: one shared object, persisted in localStorage */
 
 export const KEYS = {
-  settings: 'hanzicards-settings-v1',  // { lang, labels, lists, audio, rate, autoplay, soundFront, voice }
+  settings: 'hanzicards-settings-v1',  // { lang, theme, labels, lists, audio, rate, autoplay, soundFront, voice }
   stats: 'hanzicards-progress-v1',     // { cardId: {ok, ko} }
   sched: 'hanzicards-sched-v1',        // { cardId: {S, last} } memory stability of each card (see scheduler.js)
   history: 'hanzicards-history-v1',    // { log: [[time_ms, cardId, 1 right | 0 wrong], …] } every answer
@@ -13,7 +13,7 @@ export const write = (key, value) => { try { localStorage.setItem(key, JSON.stri
 
 export const state = {
   deck: null,
-  settings: { lang: null, labels: [], lists: [], audio: true, rate: 1, autoplay: false, soundFront: false, voice: '' },
+  settings: { lang: null, theme: 'auto', labels: [], lists: [], audio: true, rate: 1, autoplay: false, soundFront: false, voice: '' },
   lists: [], stats: {}, sched: {}, history: [], recentIds: [],
   cardsById: new Map(), searchIndex: [],
 };
@@ -36,6 +36,7 @@ export function loadState(deck, { buildIndex }) {
     .map((l) => ({ id: l.id, name: l.name, ids: (l.ids || []).filter((id) => ids.has(id)) }));
   Object.assign(s.settings, {
     lang: deck.languages.includes(saved.lang) ? saved.lang : deck.default_lang,
+    theme: ['light', 'dark'].includes(saved.theme) ? saved.theme : 'auto',
     labels: (saved.labels || []).filter((l) => deck.labels.includes(l)),
     lists: (saved.lists || []).filter((id) => s.lists.some((l) => l.id === id)),
     audio: saved.audio !== false,
