@@ -5,7 +5,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .config import COLORS, DEFAULT_LANG, MOUNTAINS, field_texts
+from .config import COLORS, COLORS_DARK, DEFAULT_LANG, MOUNTAINS, MOUNTAINS_DARK, field_texts
 from .model import Card
 from .strokes import load_medians, load_strokes
 
@@ -16,7 +16,8 @@ def write_deck_json(cards: list[Card], folder: Path, default_lang: str, texts: d
         "default_lang": default_lang if default_lang in languages else (languages or [DEFAULT_LANG])[0],
         "languages": languages,
         "labels": sorted({label for c in cards for label in c.labels}),
-        "theme": {"colors": COLORS, "mountains": MOUNTAINS, "labels": {code: field_texts(code, texts) for code in languages}},
+        "theme": {"colors": COLORS, "mountains": MOUNTAINS, "dark": {"colors": COLORS_DARK, "mountains": MOUNTAINS_DARK},
+                  "labels": {code: field_texts(code, texts) for code in languages}},
         "cards": [c.to_json() for c in cards],
         "glyphs": {ch: load_strokes(ch) for c in cards for ch in c.chars},
         "medians": {ch: load_medians(ch) for c in cards for ch in c.chars},

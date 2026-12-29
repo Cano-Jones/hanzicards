@@ -35,6 +35,12 @@ MOUNTAINS = [
     ("#b9ae9a", "M0 580 C120 550 220 565 330 580 C450 595 560 555 680 573 C780 585 850 570 896 575 L896 640 L0 640 Z"),
 ]
 
+# Night colors of the cards (web app only; same keys and shapes as above)
+COLORS_DARK = {"bg": "#2b261f", "red": "#df7a6c", "ink": "#efe6d5", "label": "#b8ab94", "box_fill": "#383027",
+               "box_line": "#5b4d3b", "write_line": "#6e5d47", "paper": "#211d18", "cloud": "#3a332a",
+               "sound": "#c9ab90", "sound_on": "#f0907f"}
+MOUNTAINS_DARK = [(color, path) for color, (_, path) in zip(("#352f27", "#40392f", "#4c4437"), MOUNTAINS)]
+
 # Layout tables, keyed by number of characters
 FRONT_SIZE = {1: 340, 2: 260, 3: 200}       # glyph size on the front
 FRONT_GAP = {1: 0, 2: 24, 3: 10}

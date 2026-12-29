@@ -37,19 +37,26 @@ uv run hanzicards data/cards.json --sheet        # build/sheet.pdf, A4, print at
 
 ## What the web app does
 
+- **Four tabs.** *Study*, *Library* (every card, search, lists), *Write* and *Progress*. The back button of the phone closes
+  whatever is on top (a window, a card, a tab) and only leaves the app from the study screen.
 - **Study.** One card at a time. Tap to flip it, then swipe right if you knew it and left if not (or use ✓ / ✗, or the
-  keys space, ← and →). The flow never ends: there are no daily limits, counters or due dates.
+  keys space, ← and →). *Undo* (or the key z) takes back the last answer for a few seconds. The flow never ends: there
+  are no daily limits, counters or due dates. All the cards have the same size on a given screen.
+- **What to study.** The button at the top left shows the labels and lists being studied, and changes them.
 - **Smart order.** The next card is picked at random, more often for the cards you miss and the ones you have not seen
-  for longer. Settings → *Card info* shows, for each card, how likely you are to remember it.
-- **Practice writing.** Tap the square with the character on the info side of any card (while studying, in the search
-  results or in the card viewer) to write it with your finger, mouse or pen. Each stroke is checked, hints appear after
-  mistakes, and "Show strokes" plays the stroke order. It is only practice: it does not change your progress. With a
-  pen (Apple Pencil, for instance), touches that are not the pen are ignored so your palm does not draw.
+  for longer. *Progress* shows, for each card, how likely you are to remember it.
+- **Write.** Its own tab: one word after another, from the ones being studied, to write with your finger, mouse or pen.
+  Tapping the square with the character on any card opens the same screen for that card. Each stroke is checked, hints
+  appear after mistakes, the guide can be hidden, and "Show strokes" plays the stroke order. It is only practice: it
+  does not change your progress. With a pen (Apple Pencil, for instance), touches that are not the pen are ignored so
+  your palm does not draw (Settings).
 - **Sound.** Speaker buttons read the word and the example with the voices your device already has.
-- **Search.** The magnifier finds cards by character, pinyin (with or without tones) or translation in any language of
-  the deck. `#` lists the labels, `#all` shows every card.
-- **Labels and lists.** Labels (`#family`, `#verbs`…) restrict what you study; the bookmark on a card adds it to your
-  own lists, which work like labels.
+- **Library.** All the cards, narrowed by labels or lists and by the search box: character, pinyin (with or without
+  tones) or translation in any language of the deck. `#` lists the labels and draws their cards in full; `#all` shows
+  every card in random order.
+- **Lists.** The bookmark on a card adds it to your own lists, which work like labels. The button next to the search box
+  creates, renames, exports and deletes them.
+- **Light and dark.** Follows the system, or choose it in Settings.
 - **Languages.** Choose the language of translations and examples. The app itself speaks Spanish, English, French,
   Portuguese, German and Italian.
 - **Your data stays on your device** (`localStorage`). Settings → *Data* exports a backup file (progress, history, lists,
@@ -80,7 +87,8 @@ uv run hanzicards data/cards.json --sheet        # build/sheet.pdf, A4, print at
 - `chars`: one to three characters. Characters, pinyin, IPA and strokes are shared by all languages; `lang` holds the
   translation and the example for each language (ISO code). The app only shows the cards that have the chosen language.
 - `{braces}` mark the word being studied in the example (shown in red).
-- `labels` are free tags, with or without `#`.
+- `labels` are free tags, with or without `#`. Their names in the app are in `web/js/i18n/<lang>.js` (`tags`), and
+  `web/js/labels.js` says which are grammar and which are topics; a new label works without either, shown as written.
 - `tts` (optional): text read aloud instead of the characters, for words the speech engine gets wrong (polyphonic
   characters such as 和 or 都; a character that sounds the same works, e.g. `"tts": "河"` for 和).
 - `{"blank": n}`: an empty card of `n` characters for the printed sheets.
@@ -141,11 +149,14 @@ one has to react to another it uses the small event bus in `events.js`.
 | `study.js` | the study card: flip, drag, answers |
 | `scheduler.js` | chooses the next card |
 | `card-svg.js`, `cards.js` | card drawing and card access helpers |
-| `practice.js`, `vendor/` | writing practice, using [hanzi-writer](https://github.com/chanind/hanzi-writer) (MIT) |
-| `search.js`, `search-ui.js` | search logic and the search screen / card viewer |
-| `lists.js`, `rank.js`, `settings.js`, `backup.js` | lists, Card info, Settings, export / import |
+| `practice.js`, `vendor/` | the writing screen, using [hanzi-writer](https://github.com/chanind/hanzi-writer) (MIT) |
+| `search.js`, `search-ui.js` | search logic and the library / card viewer |
+| `nav.js`, `panels.js` | the tabs; every window, the back button and the closing gesture |
+| `filter.js`, `labels.js` | what to study; names and groups of the labels |
+| `lists.js`, `rank.js`, `settings.js`, `backup.js` | lists, Progress, Settings, export / import / reset |
+| `dialog.js`, `intro.js`, `theme.js` | questions and messages, the first-time help, light / dark |
 | `sound.js`, `audio.js` | speech |
-| `panels.js`, `dom.js`, `files.js`, `events.js` | small shared helpers |
+| `dom.js`, `files.js`, `events.js` | small shared helpers |
 | `i18n.js`, `i18n/<lang>.js` | the app's own texts, one file per language (all with the same keys) |
 | `../sw.js` | service worker: makes the app work offline and always asks the server for newer files |
 
